@@ -1039,9 +1039,11 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
   }
 
   @override
-  Widget build(BuildContext context) => PassengerPageFrame(
-    title: 'Adicionar saldo',
-    child: Column(
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    body: PassengerPageFrame(
+      title: 'Adicionar saldo',
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
@@ -1129,7 +1131,9 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
           ],
         ),
       ],
+      ),
     ),
+  );
   );
 
   Widget _paymentOption(String title, String subtitle, IconData icon, String value) {
