@@ -1041,8 +1041,8 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
   @override
   Widget build(BuildContext context) => PassengerPageFrame(
     title: 'Adicionar saldo',
-    child: ListView(
-      padding: EdgeInsets.zero,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
           width: double.infinity,
