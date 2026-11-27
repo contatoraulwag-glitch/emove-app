@@ -71,10 +71,8 @@ class _SplashScreenState extends State<SplashScreen>
         PageRouteBuilder(
           transitionDuration: const Duration(milliseconds: 350),
           pageBuilder: (_, animation, __) => const CreateAccountScreen(),
-          transitionsBuilder: (_, animation, __, child) => FadeTransition(
-            opacity: animation,
-            child: child,
-          ),
+          transitionsBuilder: (_, animation, __, child) =>
+              FadeTransition(opacity: animation, child: child),
         ),
       );
     });
@@ -88,57 +86,335 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        backgroundColor: Colors.white,
-        body: SafeArea(
-          child: AnimatedBuilder(
-            animation: _logoPosition,
-            builder: (context, child) => Align(
-              alignment: Alignment(0, 0.08 - (_logoPosition.value * 0.92)),
-              child: Transform.scale(scale: _logoScale.value, child: child),
-            ),
-            child: const EmoveLogo(width: 340, height: 76),
-          ),
+    backgroundColor: Colors.white,
+    body: SafeArea(
+      child: AnimatedBuilder(
+        animation: _logoPosition,
+        builder: (context, child) => Align(
+          alignment: Alignment(0, 0.08 - (_logoPosition.value * 0.92)),
+          child: Transform.scale(scale: _logoScale.value, child: child),
         ),
-      );
+        child: const EmoveLogo(width: 340, height: 76),
+      ),
+    ),
+  );
 }
 
 class CreateAccountScreen extends StatefulWidget {
   const CreateAccountScreen({super.key});
-  @override State<CreateAccountScreen> createState() => _CreateAccountScreenState();
+  @override
+  State<CreateAccountScreen> createState() => _CreateAccountScreenState();
 }
 
-class _CreateAccountScreenState extends State<CreateAccountScreen> with SingleTickerProviderStateMixin {
-  late final AnimationController controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 3200))..forward();
-  @override void dispose() { controller.dispose(); super.dispose(); }
+class _CreateAccountScreenState extends State<CreateAccountScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 3200),
+  )..forward();
   @override
-  Widget build(BuildContext context) => Scaffold(backgroundColor: Colors.white, body: SafeArea(child: AnimatedBuilder(animation: controller, builder: (context, _) {
-    final route = Curves.easeOut.transform(Interval(.02, .28).transform(controller.value));
-    final person = Curves.easeOutCubic.transform(Interval(.24, .52).transform(controller.value));
-    final car = Curves.easeOutCubic.transform(Interval(.42, .72).transform(controller.value));
-    final actions = Curves.easeOutCubic.transform(Interval(.70, 1).transform(controller.value));
-    return Stack(children: [
-      Positioned.fill(child: Column(children: [const SizedBox(height: 14), const EmoveLogo(width: 240, height: 58), const SizedBox(height: 6), const Text('Mobilidade inteligente\npara o seu dia a dia', textAlign: TextAlign.center, style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700, color: darkGreen)), Expanded(child: Padding(padding: const EdgeInsets.only(top: 8, bottom: 206), child: Opacity(opacity: route, child: Image.asset('assets/onboarding_route.jpeg', fit: BoxFit.contain, width: double.infinity))))])),
-      Positioned(left: -115 + (person * 145), bottom: 194, width: 255, height: 430, child: Opacity(opacity: person, child: Image.asset('assets/onboarding_person.png', fit: BoxFit.contain, alignment: Alignment.bottomLeft))),
-      Positioned(right: -185 + (car * 220), bottom: 210, width: 430, height: 270, child: Opacity(opacity: car, child: Image.asset('assets/onboarding_car.png', fit: BoxFit.contain, alignment: Alignment.bottomRight))),
-      Positioned(left: 24, right: 24, bottom: 40, child: Opacity(opacity: actions, child: Column(children: [SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RegistrationScreen())), icon: const Icon(Icons.person_add_alt_1), label: const Text('Criar sua conta'), style: FilledButton.styleFrom(backgroundColor: green, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(28))))),), const SizedBox(height: 10), SizedBox(width: double.infinity, child: OutlinedButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())), icon: const Icon(Icons.login, color: darkGreen), label: const Text('Entrar na sua conta', style: TextStyle(color: darkGreen)), style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52), side: const BorderSide(color: darkGreen, width: 2), shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(28)))))]))),
-    ]);
-  })));
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    body: SafeArea(
+      child: AnimatedBuilder(
+        animation: controller,
+        builder: (context, _) {
+          final route = Curves.easeOut.transform(
+            Interval(.02, .28).transform(controller.value),
+          );
+          final person = Curves.easeOutCubic.transform(
+            Interval(.24, .52).transform(controller.value),
+          );
+          final car = Curves.easeOutCubic.transform(
+            Interval(.42, .72).transform(controller.value),
+          );
+          final actions = Curves.easeOutCubic.transform(
+            Interval(.70, 1).transform(controller.value),
+          );
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: Column(
+                  children: [
+                    const SizedBox(height: 14),
+                    const EmoveLogo(width: 240, height: 58),
+                    const SizedBox(height: 6),
+                    const Text(
+                      'Mobilidade inteligente\npara o seu dia a dia',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 21,
+                        fontWeight: FontWeight.w700,
+                        color: darkGreen,
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 8, bottom: 206),
+                        child: Opacity(
+                          opacity: route,
+                          child: Image.asset(
+                            'assets/onboarding_route.jpeg',
+                            fit: BoxFit.contain,
+                            width: double.infinity,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Positioned(
+                left: -115 + (person * 145),
+                bottom: 194,
+                width: 255,
+                height: 430,
+                child: Opacity(
+                  opacity: person,
+                  child: Image.asset(
+                    'assets/onboarding_person.png',
+                    fit: BoxFit.contain,
+                    alignment: Alignment.bottomLeft,
+                  ),
+                ),
+              ),
+              Positioned(
+                right: -185 + (car * 220),
+                bottom: 210,
+                width: 430,
+                height: 270,
+                child: Opacity(
+                  opacity: car,
+                  child: Image.asset(
+                    'assets/onboarding_car.png',
+                    fit: BoxFit.contain,
+                    alignment: Alignment.bottomRight,
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 24,
+                right: 24,
+                bottom: 40,
+                child: Opacity(
+                  opacity: actions,
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const RegistrationScreen(),
+                            ),
+                          ),
+                          icon: const Icon(Icons.person_add_alt_1),
+                          label: const Text('Criar sua conta'),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: green,
+                            foregroundColor: Colors.white,
+                            minimumSize: const Size.fromHeight(52),
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(28),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const LoginScreen(),
+                            ),
+                          ),
+                          icon: const Icon(Icons.login, color: darkGreen),
+                          label: const Text(
+                            'Entrar na sua conta',
+                            style: TextStyle(color: darkGreen),
+                          ),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size.fromHeight(52),
+                            side: const BorderSide(color: darkGreen, width: 2),
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(28),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    ),
+  );
 }
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
-  @override State<RegistrationScreen> createState() => _RegistrationScreenState();
+  @override
+  State<RegistrationScreen> createState() => _RegistrationScreenState();
 }
+
 class _RegistrationScreenState extends State<RegistrationScreen> {
   bool obscure = true, accepted = false;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: Colors.white, body: SafeArea(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(22, 16, 22, 24), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Row(children: [IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.arrow_back, color: darkGreen)), const Spacer()]), const Center(child: EmoveLogo()), const SizedBox(height: 12), const Text('Criar sua conta', textAlign: TextAlign.center, style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: darkGreen)), const SizedBox(height: 6), const Text('Preencha seus dados para começar', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54)), const SizedBox(height: 20),
-      const TextField(decoration: InputDecoration(labelText: 'Nome completo', prefixIcon: Icon(Icons.person_outline), border: OutlineInputBorder())), const SizedBox(height: 12), const TextField(keyboardType: TextInputType.phone, decoration: InputDecoration(labelText: 'Telefone', prefixIcon: Icon(Icons.phone_outlined), border: OutlineInputBorder())), const SizedBox(height: 12), const TextField(keyboardType: TextInputType.emailAddress, decoration: InputDecoration(labelText: 'E-mail', prefixIcon: Icon(Icons.mail_outline), border: OutlineInputBorder())), const SizedBox(height: 12),
-      TextField(obscureText: obscure, decoration: InputDecoration(labelText: 'Senha', prefixIcon: const Icon(Icons.lock_outline), suffixIcon: IconButton(onPressed: () => setState(() => obscure = !obscure), icon: Icon(obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined)), border: const OutlineInputBorder())), const SizedBox(height: 12), CheckboxListTile(value: accepted, onChanged: (value) => setState(() => accepted = value ?? false), title: const Text('Li e aceito os Termos de uso e a Política de privacidade.'), controlAffinity: ListTileControlAffinity.leading, contentPadding: EdgeInsets.zero), const SizedBox(height: 8),
-      FilledButton(onPressed: accepted ? () => Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const PassengerShell()), (_) => false) : null, style: FilledButton.styleFrom(backgroundColor: green, minimumSize: const Size.fromHeight(50)), child: const Text('Criar conta')), const SizedBox(height: 16), const OrDivider(), const SizedBox(height: 16), OutlinedButton.icon(onPressed: () {}, icon: const Text('G', style: TextStyle(fontSize: 22, color: Color(0xFF4285F4))), label: const Text('Continuar com Google'), style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50))), const SizedBox(height: 18), Center(child: GestureDetector(onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LoginScreen())), child: const Text('Já possui uma conta? Acesse sua conta', style: TextStyle(color: darkGreen, fontWeight: FontWeight.w700, decoration: TextDecoration.underline))))
-    ]))));
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(22, 16, 22, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  IconButton(
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.arrow_back, color: darkGreen),
+                  ),
+                  const Spacer(),
+                ],
+              ),
+              const Center(child: EmoveLogo()),
+              const SizedBox(height: 12),
+              const Text(
+                'Criar sua conta',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                  color: darkGreen,
+                ),
+              ),
+              const SizedBox(height: 6),
+              const Text(
+                'Preencha seus dados para começar',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.black54),
+              ),
+              const SizedBox(height: 20),
+              const TextField(
+                decoration: InputDecoration(
+                  labelText: 'Nome completo',
+                  prefixIcon: Icon(Icons.person_outline),
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 12),
+              const TextField(
+                keyboardType: TextInputType.phone,
+                decoration: InputDecoration(
+                  labelText: 'Telefone',
+                  prefixIcon: Icon(Icons.phone_outlined),
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 12),
+              const TextField(
+                keyboardType: TextInputType.emailAddress,
+                decoration: InputDecoration(
+                  labelText: 'E-mail',
+                  prefixIcon: Icon(Icons.mail_outline),
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                obscureText: obscure,
+                decoration: InputDecoration(
+                  labelText: 'Senha',
+                  prefixIcon: const Icon(Icons.lock_outline),
+                  suffixIcon: IconButton(
+                    onPressed: () => setState(() => obscure = !obscure),
+                    icon: Icon(
+                      obscure
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                    ),
+                  ),
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 12),
+              CheckboxListTile(
+                value: accepted,
+                onChanged: (value) => setState(() => accepted = value ?? false),
+                title: const Text(
+                  'Li e aceito os Termos de uso e a Política de privacidade.',
+                ),
+                controlAffinity: ListTileControlAffinity.leading,
+                contentPadding: EdgeInsets.zero,
+              ),
+              const SizedBox(height: 8),
+              FilledButton(
+                onPressed: accepted
+                    ? () => Navigator.of(context).pushAndRemoveUntil(
+                        MaterialPageRoute(
+                          builder: (_) => const PassengerShell(),
+                        ),
+                        (_) => false,
+                      )
+                    : null,
+                style: FilledButton.styleFrom(
+                  backgroundColor: green,
+                  minimumSize: const Size.fromHeight(50),
+                ),
+                child: const Text('Criar conta'),
+              ),
+              const SizedBox(height: 16),
+              const OrDivider(),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                onPressed: () {},
+                icon: const Text(
+                  'G',
+                  style: TextStyle(fontSize: 22, color: Color(0xFF4285F4)),
+                ),
+                label: const Text('Continuar com Google'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(50),
+                ),
+              ),
+              const SizedBox(height: 18),
+              Center(
+                child: GestureDetector(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const LoginScreen()),
+                  ),
+                  child: const Text(
+                    'Já possui uma conta? Acesse sua conta',
+                    style: TextStyle(
+                      color: darkGreen,
+                      fontWeight: FontWeight.w700,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -179,6 +455,7 @@ class _LoginScreenState extends State<LoginScreen> {
     _scrollController.dispose();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     resizeToAvoidBottomInset: true,
@@ -324,7 +601,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: TextStyle(color: Colors.black54, fontSize: 15),
                         ),
                         GestureDetector(
-                          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RegistrationScreen())),
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const RegistrationScreen(),
+                            ),
+                          ),
                           child: const Text(
                             'Criar conta',
                             style: TextStyle(
@@ -378,10 +659,22 @@ class _PassengerShellState extends State<PassengerShell> {
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         title: const Text('Permissões do eMove'),
-        content: const Text('Para encontrar corridas próximas, avisar sobre suas viagens e proteger sua conta, o eMove precisa de algumas permissões do aparelho.'),
+        content: const Text(
+          'Para encontrar corridas próximas, avisar sobre suas viagens e proteger sua conta, o eMove precisa de algumas permissões do aparelho.',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Agora não')),
-          FilledButton(style: FilledButton.styleFrom(backgroundColor: darkGreen, foregroundColor: Colors.white), onPressed: () => Navigator.of(context).pop(true), child: const Text('Continuar')),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Agora não'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: darkGreen,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Continuar'),
+          ),
         ],
       ),
     );
@@ -393,19 +686,35 @@ class _PassengerShellState extends State<PassengerShell> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: IndexedStack(index: index, children: pages),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: index,
-          onDestinationSelected: (value) => setState(() => index = value),
-          indicatorColor: green.withValues(alpha: .14),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Início'),
-            NavigationDestination(icon: Icon(Icons.route_outlined), selectedIcon: Icon(Icons.route), label: 'Viagens'),
-            NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), selectedIcon: Icon(Icons.account_balance_wallet), label: 'Carteira'),
-            NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Perfil'),
-          ],
+    body: IndexedStack(index: index, children: pages),
+    bottomNavigationBar: NavigationBar(
+      selectedIndex: index,
+      onDestinationSelected: (value) => setState(() => index = value),
+      indicatorColor: green.withValues(alpha: .14),
+      destinations: const [
+        NavigationDestination(
+          icon: Icon(Icons.home_outlined),
+          selectedIcon: Icon(Icons.home),
+          label: 'Início',
         ),
-      );
+        NavigationDestination(
+          icon: Icon(Icons.route_outlined),
+          selectedIcon: Icon(Icons.route),
+          label: 'Viagens',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.account_balance_wallet_outlined),
+          selectedIcon: Icon(Icons.account_balance_wallet),
+          label: 'Carteira',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.person_outline),
+          selectedIcon: Icon(Icons.person),
+          label: 'Perfil',
+        ),
+      ],
+    ),
+  );
 }
 
 class PassengerHome extends StatefulWidget {
@@ -415,98 +724,302 @@ class PassengerHome extends StatefulWidget {
 }
 
 class _PassengerHomeState extends State<PassengerHome> {
-  final DraggableScrollableController _sheetController = DraggableScrollableController();
+  final DraggableScrollableController _sheetController =
+      DraggableScrollableController();
 
   @override
-  Widget build(BuildContext context) => Column(children: [
-        const PassengerHeader(),
-        Expanded(
-          child: Stack(
-            children: [
-              Container(color: const Color(0xFFE2E5E4), child: const Center(child: Text('Mapa', style: TextStyle(color: Colors.black38, fontSize: 18)))),
-              DraggableScrollableSheet(
-                initialChildSize: .45,
-                minChildSize: .36,
-                maxChildSize: .94,
-                snap: true,
-                snapSizes: const [.36, .94],
-                builder: (context, controller) => Container(
-                    clipBehavior: Clip.hardEdge,
-                    decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(26)), boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 12, offset: Offset(0, -3))]),
-                    child: ListView(
-                      controller: controller,
-                      physics: const ClampingScrollPhysics(),
-                      padding: const EdgeInsets.fromLTRB(22, 10, 22, 24),
-                      children: [
-                      Center(child: Container(width: 42, height: 5, decoration: BoxDecoration(color: Colors.black26, borderRadius: BorderRadius.circular(5)))),
-                      const SizedBox(height: 18),
-                      const Text('Olá, Raul', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w700, color: darkGreen)),
-                      const SizedBox(height: 5),
-                      const Text('Pra onde iremos?', style: TextStyle(fontSize: 17, color: Colors.black54)),
-                      const SizedBox(height: 18),
-                      const PassengerCard(icon: Icons.search, text: 'Digite seu destino'),
-                        const SizedBox(height: 24),
-                        const Text('Locais salvos', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
-                        const SizedBox(height: 12),
-                        const PassengerListTile(icon: Icons.home_outlined, title: 'Casa', subtitle: 'Rua das Flores, 123'),
-                        const PassengerListTile(icon: Icons.work_outline, title: 'Trabalho', subtitle: 'Av. Paulista, 1000'),
-                        const PassengerListTile(icon: Icons.family_restroom_outlined, title: 'Casa da família', subtitle: 'Rua das Palmeiras, 45'),
-                        const PassengerListTile(icon: Icons.school_outlined, title: 'Faculdade', subtitle: 'Av. Universitária, 800'),
-                        const PassengerListTile(icon: Icons.local_grocery_store_outlined, title: 'Supermercado', subtitle: 'Rua do Comércio, 210'),
-                        const PassengerListTile(icon: Icons.fitness_center_outlined, title: 'Academia', subtitle: 'Av. Central, 1500'),
-                      ],
-                    ),
+  Widget build(BuildContext context) => Column(
+    children: [
+      const PassengerHeader(),
+      Expanded(
+        child: Stack(
+          children: [
+            Container(
+              color: const Color(0xFFE2E5E4),
+              child: const Center(
+                child: Text(
+                  'Mapa',
+                  style: TextStyle(color: Colors.black38, fontSize: 18),
                 ),
               ),
-            ],
-          ),
+            ),
+            DraggableScrollableSheet(
+              initialChildSize: .45,
+              minChildSize: .36,
+              maxChildSize: .94,
+              snap: true,
+              snapSizes: const [.36, .94],
+              builder: (context, controller) => Container(
+                clipBehavior: Clip.hardEdge,
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 12,
+                      offset: Offset(0, -3),
+                    ),
+                  ],
+                ),
+                child: ListView(
+                  controller: controller,
+                  physics: const ClampingScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(22, 10, 22, 24),
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 42,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: Colors.black26,
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    const Text(
+                      'Olá, Raul',
+                      style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.w700,
+                        color: darkGreen,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    const Text(
+                      'Pra onde iremos?',
+                      style: TextStyle(fontSize: 17, color: Colors.black54),
+                    ),
+                    const SizedBox(height: 18),
+                    const PassengerCard(
+                      icon: Icons.search,
+                      text: 'Digite seu destino',
+                    ),
+                    const SizedBox(height: 24),
+                    const Text(
+                      'Locais salvos',
+                      style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const PassengerListTile(
+                      icon: Icons.home_outlined,
+                      title: 'Casa',
+                      subtitle: 'Rua das Flores, 123',
+                    ),
+                    const PassengerListTile(
+                      icon: Icons.work_outline,
+                      title: 'Trabalho',
+                      subtitle: 'Av. Paulista, 1000',
+                    ),
+                    const PassengerListTile(
+                      icon: Icons.family_restroom_outlined,
+                      title: 'Casa da família',
+                      subtitle: 'Rua das Palmeiras, 45',
+                    ),
+                    const PassengerListTile(
+                      icon: Icons.school_outlined,
+                      title: 'Faculdade',
+                      subtitle: 'Av. Universitária, 800',
+                    ),
+                    const PassengerListTile(
+                      icon: Icons.local_grocery_store_outlined,
+                      title: 'Supermercado',
+                      subtitle: 'Rua do Comércio, 210',
+                    ),
+                    const PassengerListTile(
+                      icon: Icons.fitness_center_outlined,
+                      title: 'Academia',
+                      subtitle: 'Av. Central, 1500',
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
-      ]);
+      ),
+    ],
+  );
 }
 
 class PassengerTrips extends StatelessWidget {
   const PassengerTrips({super.key});
   @override
   Widget build(BuildContext context) => const PassengerPageFrame(
-        title: 'Minhas viagens',
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Viagens recentes', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
-          SizedBox(height: 14),
-          TripCard(date: 'Ter, 21 de jan de 2025', from: 'Casa', to: 'Shopping Ibirapuera'),
-          TripCard(date: 'Seg, 20 de jan de 2025', from: 'Trabalho', to: 'Aeroporto de Congonhas'),
-          TripCard(date: 'Sex, 17 de jan de 2025', from: 'Av. Faria Lima, 2231', to: 'Casa'),
-          TripCard(date: 'Qui, 16 de jan de 2025', from: 'Casa', to: 'Parque Ibirapuera'),
-          TripCard(date: 'Qua, 15 de jan de 2025', from: 'Shopping Morumbi', to: 'Trabalho'),
-          TripCard(date: 'Ter, 14 de jan de 2025', from: 'Faculdade', to: 'Casa'),
-          TripCard(date: 'Seg, 13 de jan de 2025', from: 'Aeroporto de Congonhas', to: 'Hotel Central'),
-          TripCard(date: 'Dom, 12 de jan de 2025', from: 'Casa', to: 'Restaurante Paulista'),
-        ]),
-      );
+    title: 'Minhas viagens',
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Viagens recentes',
+          style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+        ),
+        SizedBox(height: 14),
+        TripCard(
+          date: 'Ter, 21 de jan de 2025',
+          from: 'Casa',
+          to: 'Shopping Ibirapuera',
+        ),
+        TripCard(
+          date: 'Seg, 20 de jan de 2025',
+          from: 'Trabalho',
+          to: 'Aeroporto de Congonhas',
+        ),
+        TripCard(
+          date: 'Sex, 17 de jan de 2025',
+          from: 'Av. Faria Lima, 2231',
+          to: 'Casa',
+        ),
+        TripCard(
+          date: 'Qui, 16 de jan de 2025',
+          from: 'Casa',
+          to: 'Parque Ibirapuera',
+        ),
+        TripCard(
+          date: 'Qua, 15 de jan de 2025',
+          from: 'Shopping Morumbi',
+          to: 'Trabalho',
+        ),
+        TripCard(date: 'Ter, 14 de jan de 2025', from: 'Faculdade', to: 'Casa'),
+        TripCard(
+          date: 'Seg, 13 de jan de 2025',
+          from: 'Aeroporto de Congonhas',
+          to: 'Hotel Central',
+        ),
+        TripCard(
+          date: 'Dom, 12 de jan de 2025',
+          from: 'Casa',
+          to: 'Restaurante Paulista',
+        ),
+      ],
+    ),
+  );
 }
 
 class PassengerWallet extends StatelessWidget {
   const PassengerWallet({super.key});
   @override
   Widget build(BuildContext context) => PassengerPageFrame(
-        title: 'Carteira',
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Container(width: double.infinity, padding: const EdgeInsets.all(20), decoration: BoxDecoration(color: const Color(0xFFE7F8EC), border: Border.all(color: Colors.black12), borderRadius: BorderRadius.circular(18)), child: Column(children: [const Icon(Icons.account_balance_wallet_outlined, color: darkGreen, size: 38), const SizedBox(height: 6), const Text('Saldo disponível', style: TextStyle(color: Colors.black54, fontSize: 16)), const Text('R\$ 100,00', style: TextStyle(color: darkGreen, fontSize: 30, fontWeight: FontWeight.w700)), const SizedBox(height: 12), SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Recarga de saldo estará disponível nesta etapa.'))), style: ElevatedButton.styleFrom(backgroundColor: green, foregroundColor: Colors.white), child: const Text('Adicionar saldo')))])),
-          const SizedBox(height: 16),
-          PassengerListTile(icon: Icons.credit_card, title: 'Forma de pagamento', subtitle: 'Cartão •••• 4567', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerPaymentMethods()))),
-          const SizedBox(height: 14),
-          const Text('Últimas transações', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: darkGreen)),
-          const SizedBox(height: 10),
-          const PassengerListTile(icon: Icons.directions_car_outlined, title: 'Viagem', subtitle: '20 de jan de 2025   - R\$ 18,90'),
-          const PassengerListTile(icon: Icons.add_circle_outline, title: 'Recarga de saldo', subtitle: '20 de jan de 2025   + R\$ 100,00'),
-          const PassengerListTile(icon: Icons.directions_car_outlined, title: 'Viagem', subtitle: '19 de jan de 2025   - R\$ 24,50'),
-          Center(child: TextButton(onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Histórico completo estará disponível nesta etapa.'))), child: const Text('Ver todas as transações', style: TextStyle(color: darkGreen, fontSize: 16, fontWeight: FontWeight.w600)))),
-        ]),
-      );
+    title: 'Carteira',
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: const Color(0xFFE7F8EC),
+            border: Border.all(color: Colors.black12),
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Column(
+            children: [
+              const Icon(
+                Icons.account_balance_wallet_outlined,
+                color: darkGreen,
+                size: 38,
+              ),
+              const SizedBox(height: 6),
+              const Text(
+                'Saldo disponível',
+                style: TextStyle(color: Colors.black54, fontSize: 16),
+              ),
+              const Text(
+                'R\$ 100,00',
+                style: TextStyle(
+                  color: darkGreen,
+                  fontSize: 30,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'Recarga de saldo estará disponível nesta etapa.',
+                      ),
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: green,
+                    foregroundColor: Colors.white,
+                  ),
+                  child: const Text('Adicionar saldo'),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        PassengerListTile(
+          icon: Icons.credit_card,
+          title: 'Forma de pagamento',
+          subtitle: 'Cartão •••• 4567',
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const PassengerPaymentMethods()),
+          ),
+        ),
+        const SizedBox(height: 14),
+        const Text(
+          'Últimas transações',
+          style: TextStyle(
+            fontSize: 19,
+            fontWeight: FontWeight.w700,
+            color: darkGreen,
+          ),
+        ),
+        const SizedBox(height: 10),
+        const PassengerListTile(
+          icon: Icons.directions_car_outlined,
+          title: 'Viagem',
+          subtitle: '20 de jan de 2025   - R\$ 18,90',
+        ),
+        const PassengerListTile(
+          icon: Icons.add_circle_outline,
+          title: 'Recarga de saldo',
+          subtitle: '20 de jan de 2025   + R\$ 100,00',
+        ),
+        const PassengerListTile(
+          icon: Icons.directions_car_outlined,
+          title: 'Viagem',
+          subtitle: '19 de jan de 2025   - R\$ 24,50',
+        ),
+        Center(
+          child: TextButton(
+            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Histórico completo estará disponível nesta etapa.',
+                ),
+              ),
+            ),
+            child: const Text(
+              'Ver todas as transações',
+              style: TextStyle(
+                color: darkGreen,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class PassengerPaymentMethods extends StatefulWidget {
   const PassengerPaymentMethods({super.key});
-  @override State<PassengerPaymentMethods> createState() => _PassengerPaymentMethodsState();
+  @override
+  State<PassengerPaymentMethods> createState() =>
+      _PassengerPaymentMethodsState();
 }
 
 class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
@@ -516,135 +1029,630 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
   final cvv = TextEditingController();
   bool pixEnabled = false;
   @override
-  void dispose() { cardNumber.dispose(); cardName.dispose(); expiry.dispose(); cvv.dispose(); super.dispose(); }
+  void dispose() {
+    cardNumber.dispose();
+    cardName.dispose();
+    expiry.dispose();
+    cvv.dispose();
+    super.dispose();
+  }
+
   void addCard() {
-    if (cardNumber.text.replaceAll(RegExp(r'\D'), '').length < 13 || cardName.text.trim().isEmpty || expiry.text.trim().isEmpty || cvv.text.trim().length < 3) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Preencha os dados do cartão corretamente.'))); return;
+    if (cardNumber.text.replaceAll(RegExp(r'\D'), '').length < 13 ||
+        cardName.text.trim().isEmpty ||
+        expiry.text.trim().isEmpty ||
+        cvv.text.trim().length < 3) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Preencha os dados do cartão corretamente.'),
+        ),
+      );
+      return;
     }
     Navigator.pop(context);
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Cartão adicionado como forma de pagamento.')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Cartão adicionado como forma de pagamento.'),
+      ),
+    );
   }
-  Widget field(String label, TextEditingController controller, {TextInputType? type}) => Padding(padding: const EdgeInsets.only(bottom: 12), child: TextField(controller: controller, keyboardType: type, decoration: InputDecoration(labelText: label, border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)))));
-  Widget cardForm() => SafeArea(
-    child: SingleChildScrollView(
-      padding: EdgeInsets.only(left: 20, right: 20, top: 22, bottom: MediaQuery.of(context).viewInsets.bottom + 24),
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Text('Adicionar cartão', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: darkGreen)),
-      const SizedBox(height: 16),
-      field('Número do cartão', cardNumber, type: TextInputType.number),
-      field('Nome no cartão', cardName),
-      Row(children: [Expanded(child: field('Validade', expiry, type: TextInputType.datetime)), const SizedBox(width: 10), Expanded(child: field('CVV', cvv, type: TextInputType.number))]),
-      SizedBox(width: double.infinity, child: ElevatedButton(onPressed: addCard, style: ElevatedButton.styleFrom(backgroundColor: green, foregroundColor: Colors.white), child: const Text('Salvar cartão'))),
-      ]),
+
+  Widget field(
+    String label,
+    TextEditingController controller, {
+    TextInputType? type,
+  }) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: TextField(
+      controller: controller,
+      keyboardType: type,
+      decoration: InputDecoration(
+        labelText: label,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      ),
     ),
   );
-  void openCardForm() => showModalBottomSheet(context: context, isScrollControlled: true, builder: (_) => cardForm());
+  Widget cardForm() => SafeArea(
+    child: SingleChildScrollView(
+      padding: EdgeInsets.only(
+        left: 20,
+        right: 20,
+        top: 22,
+        bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Adicionar cartão',
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: darkGreen,
+            ),
+          ),
+          const SizedBox(height: 16),
+          field('Número do cartão', cardNumber, type: TextInputType.number),
+          field('Nome no cartão', cardName),
+          Row(
+            children: [
+              Expanded(
+                child: field('Validade', expiry, type: TextInputType.datetime),
+              ),
+              const SizedBox(width: 10),
+              Expanded(child: field('CVV', cvv, type: TextInputType.number)),
+            ],
+          ),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: addCard,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: green,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text('Salvar cartão'),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+  void openCardForm() => showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    builder: (_) => cardForm(),
+  );
   @override
-  Widget build(BuildContext context) => PassengerSubpage(selectedIndex: 2, title: 'Forma de pagamento', subtitle: 'Gerencie como suas viagens serão pagas', children: [SecurityTile(icon: Icons.credit_card, title: 'Cartão principal', subtitle: '•••• 4567  •  Válido até 12/28', onTap: openCardForm), const SizedBox(height: 10), OutlinedButton.icon(onPressed: openCardForm, icon: const Icon(Icons.add, color: darkGreen), label: const Text('Adicionar cartão', style: TextStyle(color: darkGreen))), const SizedBox(height: 20), const Text('Outras formas de pagamento', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: darkGreen)), SwitchListTile.adaptive(title: const Text('Pix'), subtitle: const Text('Usar Pix quando disponível'), value: pixEnabled, activeColor: green, onChanged: (value) => setState(() => pixEnabled = value)), const Padding(padding: EdgeInsets.only(top: 14), child: Text('Seus dados de pagamento são protegidos e não ficam armazenados diretamente no aplicativo.', style: TextStyle(color: Colors.black54)))]);
+  Widget build(BuildContext context) => PassengerSubpage(
+    selectedIndex: 2,
+    title: 'Forma de pagamento',
+    subtitle: 'Gerencie como suas viagens serão pagas',
+    children: [
+      SecurityTile(
+        icon: Icons.credit_card,
+        title: 'Cartão principal',
+        subtitle: '•••• 4567  •  Válido até 12/28',
+        onTap: openCardForm,
+      ),
+      const SizedBox(height: 10),
+      OutlinedButton.icon(
+        onPressed: openCardForm,
+        icon: const Icon(Icons.add, color: darkGreen),
+        label: const Text(
+          'Adicionar cartão',
+          style: TextStyle(color: darkGreen),
+        ),
+      ),
+      const SizedBox(height: 20),
+      const Text(
+        'Outras formas de pagamento',
+        style: TextStyle(
+          fontSize: 19,
+          fontWeight: FontWeight.w700,
+          color: darkGreen,
+        ),
+      ),
+      SwitchListTile.adaptive(
+        title: const Text('Pix'),
+        subtitle: const Text('Usar Pix quando disponível'),
+        value: pixEnabled,
+        activeColor: green,
+        onChanged: (value) => setState(() => pixEnabled = value),
+      ),
+      const Padding(
+        padding: EdgeInsets.only(top: 14),
+        child: Text(
+          'Seus dados de pagamento são protegidos e não ficam armazenados diretamente no aplicativo.',
+          style: TextStyle(color: Colors.black54),
+        ),
+      ),
+    ],
+  );
 }
 
 class PassengerProfile extends StatelessWidget {
   const PassengerProfile({super.key});
   @override
   Widget build(BuildContext context) => PassengerPageFrame(
-        title: 'Meu perfil',
-        child: Column(children: [
-          const CircleAvatar(radius: 38, backgroundColor: Color(0xFFD9F5E3), child: Icon(Icons.person, size: 42, color: darkGreen)),
-          const SizedBox(height: 10),
-          const Text('Passageiro eMove', style: TextStyle(fontSize: 18, color: Colors.black54)),
-          const SizedBox(height: 22),
-          PassengerListTile(
-            icon: Icons.person_outline,
-            title: 'Dados pessoais',
-            subtitle: 'Nome, telefone e e-mail',
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerPersonalData())),
+    title: 'Meu perfil',
+    child: Column(
+      children: [
+        const CircleAvatar(
+          radius: 38,
+          backgroundColor: Color(0xFFD9F5E3),
+          child: Icon(Icons.person, size: 42, color: darkGreen),
+        ),
+        const SizedBox(height: 10),
+        const Text(
+          'Passageiro eMove',
+          style: TextStyle(fontSize: 18, color: Colors.black54),
+        ),
+        const SizedBox(height: 22),
+        PassengerListTile(
+          icon: Icons.person_outline,
+          title: 'Dados pessoais',
+          subtitle: 'Nome, telefone e e-mail',
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const PassengerPersonalData()),
           ),
-          PassengerListTile(icon: Icons.shield_outlined, title: 'Segurança', subtitle: 'Senha e privacidade', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerSecurity()))),
-          PassengerListTile(icon: Icons.help_outline, title: 'Ajuda', subtitle: 'Fale com o suporte', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerHelp()))),
-          PassengerListTile(icon: Icons.settings_outlined, title: 'Configurações', subtitle: 'Preferências do app', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerSettings()))),
-          const SizedBox(height: 18),
-          TextButton.icon(
-            onPressed: () => Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const SplashScreen()), (_) => false),
-            icon: const Icon(Icons.logout, color: Colors.redAccent),
-            label: const Text('Sair', style: TextStyle(color: Colors.redAccent, fontSize: 16)),
+        ),
+        PassengerListTile(
+          icon: Icons.shield_outlined,
+          title: 'Segurança',
+          subtitle: 'Senha e privacidade',
+          onTap: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const PassengerSecurity())),
+        ),
+        PassengerListTile(
+          icon: Icons.help_outline,
+          title: 'Ajuda',
+          subtitle: 'Fale com o suporte',
+          onTap: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const PassengerHelp())),
+        ),
+        PassengerListTile(
+          icon: Icons.settings_outlined,
+          title: 'Configurações',
+          subtitle: 'Preferências do app',
+          onTap: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const PassengerSettings())),
+        ),
+        const SizedBox(height: 18),
+        TextButton.icon(
+          onPressed: () => Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (_) => const SplashScreen()),
+            (_) => false,
           ),
-        ]),
-      );
+          icon: const Icon(Icons.logout, color: Colors.redAccent),
+          label: const Text(
+            'Sair',
+            style: TextStyle(color: Colors.redAccent, fontSize: 16),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class PassengerHelp extends StatelessWidget {
   const PassengerHelp({super.key});
   @override
-  Widget build(BuildContext context) => PassengerSubpage(title: 'Ajuda', subtitle: 'Como podemos ajudar?', children: [
-    const TextField(decoration: InputDecoration(prefixIcon: Icon(Icons.search, color: green), hintText: 'Busque uma dúvida', border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14))))),
-    const SizedBox(height: 14),
-    SecurityTile(icon: Icons.help_outline, title: 'Central de ajuda', subtitle: 'Encontre respostas para suas dúvidas', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerHelpCenter()))),
-    SecurityTile(icon: Icons.headset_mic_outlined, title: 'Falar com o suporte', subtitle: 'Converse com nossa equipe', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerSupport()))),
-    SecurityTile(icon: Icons.directions_car_outlined, title: 'Viagens e corridas', subtitle: 'Ajuda com solicitações e viagens', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerTripsHelp()))),
-    SecurityTile(icon: Icons.account_balance_wallet_outlined, title: 'Pagamentos', subtitle: 'Valores, carteira e cobranças', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerPaymentHelp()))),
-    SecurityTile(icon: Icons.shield_outlined, title: 'Segurança da conta', subtitle: 'Acesse orientações de segurança', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerAccountSecurity()))),
-    const Center(child: Padding(padding: EdgeInsets.only(top: 12), child: Text('Atendimento eMove\nEstamos aqui para ajudar.', textAlign: TextAlign.center, style: TextStyle(color: darkGreen, fontSize: 16)))),
-  ]);
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Ajuda',
+    subtitle: 'Como podemos ajudar?',
+    children: [
+      const TextField(
+        decoration: InputDecoration(
+          prefixIcon: Icon(Icons.search, color: green),
+          hintText: 'Busque uma dúvida',
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(14)),
+          ),
+        ),
+      ),
+      const SizedBox(height: 14),
+      SecurityTile(
+        icon: Icons.help_outline,
+        title: 'Central de ajuda',
+        subtitle: 'Encontre respostas para suas dúvidas',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerHelpCenter())),
+      ),
+      SecurityTile(
+        icon: Icons.headset_mic_outlined,
+        title: 'Falar com o suporte',
+        subtitle: 'Converse com nossa equipe',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerSupport())),
+      ),
+      SecurityTile(
+        icon: Icons.directions_car_outlined,
+        title: 'Viagens e corridas',
+        subtitle: 'Ajuda com solicitações e viagens',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerTripsHelp())),
+      ),
+      SecurityTile(
+        icon: Icons.account_balance_wallet_outlined,
+        title: 'Pagamentos',
+        subtitle: 'Valores, carteira e cobranças',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerPaymentHelp())),
+      ),
+      SecurityTile(
+        icon: Icons.shield_outlined,
+        title: 'Segurança da conta',
+        subtitle: 'Acesse orientações de segurança',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const PassengerAccountSecurity()),
+        ),
+      ),
+      const Center(
+        child: Padding(
+          padding: EdgeInsets.only(top: 12),
+          child: Text(
+            'Atendimento eMove\nEstamos aqui para ajudar.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: darkGreen, fontSize: 16),
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
-class PassengerSupport extends StatefulWidget { const PassengerSupport({super.key}); @override State<PassengerSupport> createState() => _PassengerSupportState(); }
+class PassengerSupport extends StatefulWidget {
+  const PassengerSupport({super.key});
+  @override
+  State<PassengerSupport> createState() => _PassengerSupportState();
+}
+
 class _PassengerSupportState extends State<PassengerSupport> {
   String? subject;
   final message = TextEditingController();
   XFile? attachment;
   final picker = ImagePicker();
-  final subjects = const ['Problema em uma viagem', 'Cancelamento de viagem', 'Motorista ou passageiro', 'Pagamento ou cobrança', 'Conta e perfil', 'Segurança', 'Aplicativo', 'Outros'];
-  @override void dispose() { message.dispose(); super.dispose(); }
-  void send() { if (subject == null || message.text.trim().isEmpty) { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Selecione um assunto e escreva uma mensagem'))); return; } showDialog(context: context, builder: (_) => AlertDialog(title: const Text('Solicitação enviada'), content: const Text('Recebemos sua mensagem. Nossa equipe responderá assim que possível.'), actions: [TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Fechar'))])); }
-  Future<void> pickAttachment() async { final file = await picker.pickImage(source: ImageSource.gallery, imageQuality: 85); if (file != null && mounted) setState(() => attachment = file); }
-  @override Widget build(BuildContext context) => PassengerSubpage(title: 'Falar com o suporte', subtitle: 'Conte o que aconteceu e nossa equipe ajudará você.', children: [DropdownButtonFormField<String>(value: subject, decoration: const InputDecoration(labelText: 'Assunto', border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14)))), items: [for (final item in subjects) DropdownMenuItem(value: item, child: Text(item))], onChanged: (value) => setState(() => subject = value)), const SizedBox(height: 14), TextField(controller: message, maxLines: 7, decoration: const InputDecoration(labelText: 'Mensagem', hintText: 'Escreva sua mensagem', alignLabelWithHint: true, border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14)))),), const SizedBox(height: 14), OutlinedButton(onPressed: pickAttachment, style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52), foregroundColor: darkGreen), child: Align(alignment: Alignment.centerLeft, child: Text(attachment == null ? 'Anexar arquivo' : 'Anexo: ${attachment!.name}'))), const Padding(padding: EdgeInsets.only(left: 4, top: 6), child: Align(alignment: Alignment.centerLeft, child: Text('Formatos aceitos: JPG, PNG ou PDF', style: TextStyle(color: Colors.black54, fontSize: 13)))), if (attachment != null) Padding(padding: const EdgeInsets.only(top: 10), child: Row(children: [ClipRRect(borderRadius: BorderRadius.circular(8), child: Image.file(File(attachment!.path), width: 62, height: 62, fit: BoxFit.cover)), const SizedBox(width: 10), Expanded(child: Text(attachment!.name, overflow: TextOverflow.ellipsis)), IconButton(onPressed: () => setState(() => attachment = null), icon: const Icon(Icons.close, color: Colors.redAccent))])), const SizedBox(height: 16), SecurityButton(label: 'Enviar mensagem', onPressed: send)]);
+  final subjects = const [
+    'Problema em uma viagem',
+    'Cancelamento de viagem',
+    'Motorista ou passageiro',
+    'Pagamento ou cobrança',
+    'Conta e perfil',
+    'Segurança',
+    'Aplicativo',
+    'Outros',
+  ];
+  @override
+  void dispose() {
+    message.dispose();
+    super.dispose();
+  }
+
+  void send() {
+    if (subject == null || message.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Selecione um assunto e escreva uma mensagem'),
+        ),
+      );
+      return;
+    }
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text('Solicitação enviada'),
+        content: const Text(
+          'Recebemos sua mensagem. Nossa equipe responderá assim que possível.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Fechar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> pickAttachment() async {
+    final file = await picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 85,
+    );
+    if (file != null && mounted) setState(() => attachment = file);
+  }
+
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Falar com o suporte',
+    subtitle: 'Conte o que aconteceu e nossa equipe ajudará você.',
+    children: [
+      DropdownButtonFormField<String>(
+        value: subject,
+        decoration: const InputDecoration(
+          labelText: 'Assunto',
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(14)),
+          ),
+        ),
+        items: [
+          for (final item in subjects)
+            DropdownMenuItem(value: item, child: Text(item)),
+        ],
+        onChanged: (value) => setState(() => subject = value),
+      ),
+      const SizedBox(height: 14),
+      TextField(
+        controller: message,
+        maxLines: 7,
+        decoration: const InputDecoration(
+          labelText: 'Mensagem',
+          hintText: 'Escreva sua mensagem',
+          alignLabelWithHint: true,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(14)),
+          ),
+        ),
+      ),
+      const SizedBox(height: 14),
+      OutlinedButton(
+        onPressed: pickAttachment,
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(52),
+          foregroundColor: darkGreen,
+        ),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            attachment == null
+                ? 'Anexar arquivo'
+                : 'Anexo: ${attachment!.name}',
+          ),
+        ),
+      ),
+      const Padding(
+        padding: EdgeInsets.only(left: 4, top: 6),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            'Formatos aceitos: JPG, PNG ou PDF',
+            style: TextStyle(color: Colors.black54, fontSize: 13),
+          ),
+        ),
+      ),
+      if (attachment != null)
+        Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.file(
+                  File(attachment!.path),
+                  width: 62,
+                  height: 62,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(attachment!.name, overflow: TextOverflow.ellipsis),
+              ),
+              IconButton(
+                onPressed: () => setState(() => attachment = null),
+                icon: const Icon(Icons.close, color: Colors.redAccent),
+              ),
+            ],
+          ),
+        ),
+      const SizedBox(height: 16),
+      SecurityButton(label: 'Enviar mensagem', onPressed: send),
+    ],
+  );
 }
 
 class PassengerTripsHelp extends StatelessWidget {
   const PassengerTripsHelp({super.key});
   @override
-  Widget build(BuildContext context) => PassengerSubpage(title: 'Viagens e corridas', subtitle: 'Encontre respostas sobre suas viagens', children: [
-    _HelpFlowTile(icon: Icons.alt_route_outlined, title: 'Solicitar uma viagem', subtitle: 'Como pedir e acompanhar uma viagem', onTap: () => _openHelpFlow(context, 'Solicitar uma viagem', 'Como solicitar uma viagem', const [
-      ['Como informar o destino?', 'Digite o endereço de destino na tela inicial e escolha uma das sugestões apresentadas.'],
-      ['Como confirmar o local de embarque?', 'Confira o ponto de embarque no mapa e ajuste o endereço antes de confirmar a solicitação.'],
-      ['Como acompanhar a busca por motorista?', 'Depois de solicitar, acompanhe o status da busca na tela da viagem.'],
-      ['Como cancelar uma solicitação?', 'Abra os detalhes da viagem e toque em Cancelar viagem.'],
-      ['O que fazer se não encontrar motorista?', 'Aguarde alguns instantes, confira o local de embarque ou tente solicitar novamente.'],
-    ])),
-    _HelpFlowTile(icon: Icons.directions_car_outlined, title: 'Durante a viagem', subtitle: 'Informações sobre o trajeto e a corrida', onTap: () => _openHelpFlow(context, 'Durante a viagem', 'Acompanhe sua viagem com segurança', const [
-      ['Como acompanhar o trajeto?', 'Acompanhe o deslocamento e o destino pelos detalhes da viagem.'],
-      ['Como confirmar se estou no veículo certo?', 'Confira o nome do motorista, modelo, cor e placa antes de embarcar.'],
-      ['Como compartilhar minha viagem?', 'Use a opção de compartilhar viagem para enviar os dados do trajeto a uma pessoa de confiança.'],
-      ['O que fazer em caso de emergência?', 'Em uma emergência, procure um local seguro e acione os serviços de emergência. Depois, fale com o suporte.'],
-      ['Como entrar em contato com o motorista?', 'Use o botão de contato disponível nos detalhes da viagem ativa.'],
-    ])),
-    _HelpFlowTile(icon: Icons.cancel_outlined, title: 'Cancelar uma viagem', subtitle: 'Veja quando e como cancelar', onTap: () => _openHelpFlow(context, 'Cancelar uma viagem', 'Saiba como cancelar sua viagem', const [
-      ['Como cancelar antes do motorista chegar?', 'Abra a viagem ativa, toque em Cancelar viagem e confirme a ação.'],
-      ['Existe taxa de cancelamento?', 'Quando aplicável, a informação da taxa será mostrada antes da confirmação.'],
-      ['Como informar o motivo do cancelamento?', 'Selecione o motivo apresentado após tocar em Cancelar viagem.'],
-      ['O que fazer se a viagem foi cancelada pelo motorista?', 'Você poderá solicitar outra viagem ou falar com o suporte.'],
-      ['Como contestar uma cobrança de cancelamento?', 'Abra o suporte e envie os detalhes da cobrança para análise.'],
-    ])),
-    _HelpFlowTile(icon: Icons.warning_amber_outlined, title: 'Problemas na viagem', subtitle: 'Relate um problema ou ocorrência', onTap: () => _openHelpFlow(context, 'Problemas na viagem', 'Encontre ajuda para resolver sua viagem', const [
-      ['O motorista não apareceu', 'Confira o ponto de embarque e tente entrar em contato. Se não resolver, relate o problema ao suporte.'],
-      ['O motorista tomou um caminho diferente', 'Registre a ocorrência nos detalhes da viagem e informe o suporte.'],
-      ['Esqueci um objeto no veículo', 'Abra o suporte, escolha a viagem e descreva o objeto esquecido.'],
-      ['Tive um problema durante a viagem', 'Procure um local seguro e relate o ocorrido pelo suporte.'],
-      ['Quero denunciar uma situação', 'Use o suporte para enviar os detalhes da situação e, se possível, anexar arquivos.'],
-      ['Preciso de ajuda com outra situação', 'Escolha esta opção para falar com a equipe e explicar o que aconteceu.'],
-    ])),
-    _HelpFlowTile(icon: Icons.history_outlined, title: 'Histórico de viagens', subtitle: 'Tire dúvidas sobre suas viagens anteriores', onTap: () => _openHelpFlow(context, 'Histórico de viagens', 'Tire suas dúvidas sobre suas viagens anteriores', const [
-      ['Onde encontro minhas viagens anteriores?', 'As viagens concluídas ficam disponíveis na aba Viagens, no histórico.'],
-      ['Como vejo os detalhes de uma viagem?', 'Toque na viagem desejada para consultar seus detalhes.'],
-      ['Como consultar o valor cobrado?', 'O valor aparece nos detalhes da viagem e também no histórico da Carteira.'],
-      ['Por quanto tempo o histórico fica disponível?', 'O histórico permanece disponível enquanto a conta estiver ativa, conforme a política do aplicativo.'],
-      ['O que fazer se uma viagem não aparecer?', 'Confira a conexão e tente novamente. Se continuar, entre em contato com o suporte.'],
-      ['Como contestar uma cobrança?', 'Abra a viagem ou a transação e envie uma solicitação pelo suporte.'],
-    ])),
-  ]);
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Viagens e corridas',
+    subtitle: 'Encontre respostas sobre suas viagens',
+    children: [
+      _HelpFlowTile(
+        icon: Icons.alt_route_outlined,
+        title: 'Solicitar uma viagem',
+        subtitle: 'Como pedir e acompanhar uma viagem',
+        onTap: () => _openHelpFlow(
+          context,
+          'Solicitar uma viagem',
+          'Como solicitar uma viagem',
+          const [
+            [
+              'Como informar o destino?',
+              'Digite o endereço de destino na tela inicial e escolha uma das sugestões apresentadas.',
+            ],
+            [
+              'Como confirmar o local de embarque?',
+              'Confira o ponto de embarque no mapa e ajuste o endereço antes de confirmar a solicitação.',
+            ],
+            [
+              'Como acompanhar a busca por motorista?',
+              'Depois de solicitar, acompanhe o status da busca na tela da viagem.',
+            ],
+            [
+              'Como cancelar uma solicitação?',
+              'Abra os detalhes da viagem e toque em Cancelar viagem.',
+            ],
+            [
+              'O que fazer se não encontrar motorista?',
+              'Aguarde alguns instantes, confira o local de embarque ou tente solicitar novamente.',
+            ],
+          ],
+        ),
+      ),
+      _HelpFlowTile(
+        icon: Icons.directions_car_outlined,
+        title: 'Durante a viagem',
+        subtitle: 'Informações sobre o trajeto e a corrida',
+        onTap: () => _openHelpFlow(
+          context,
+          'Durante a viagem',
+          'Acompanhe sua viagem com segurança',
+          const [
+            [
+              'Como acompanhar o trajeto?',
+              'Acompanhe o deslocamento e o destino pelos detalhes da viagem.',
+            ],
+            [
+              'Como confirmar se estou no veículo certo?',
+              'Confira o nome do motorista, modelo, cor e placa antes de embarcar.',
+            ],
+            [
+              'Como compartilhar minha viagem?',
+              'Use a opção de compartilhar viagem para enviar os dados do trajeto a uma pessoa de confiança.',
+            ],
+            [
+              'O que fazer em caso de emergência?',
+              'Em uma emergência, procure um local seguro e acione os serviços de emergência. Depois, fale com o suporte.',
+            ],
+            [
+              'Como entrar em contato com o motorista?',
+              'Use o botão de contato disponível nos detalhes da viagem ativa.',
+            ],
+          ],
+        ),
+      ),
+      _HelpFlowTile(
+        icon: Icons.cancel_outlined,
+        title: 'Cancelar uma viagem',
+        subtitle: 'Veja quando e como cancelar',
+        onTap: () => _openHelpFlow(
+          context,
+          'Cancelar uma viagem',
+          'Saiba como cancelar sua viagem',
+          const [
+            [
+              'Como cancelar antes do motorista chegar?',
+              'Abra a viagem ativa, toque em Cancelar viagem e confirme a ação.',
+            ],
+            [
+              'Existe taxa de cancelamento?',
+              'Quando aplicável, a informação da taxa será mostrada antes da confirmação.',
+            ],
+            [
+              'Como informar o motivo do cancelamento?',
+              'Selecione o motivo apresentado após tocar em Cancelar viagem.',
+            ],
+            [
+              'O que fazer se a viagem foi cancelada pelo motorista?',
+              'Você poderá solicitar outra viagem ou falar com o suporte.',
+            ],
+            [
+              'Como contestar uma cobrança de cancelamento?',
+              'Abra o suporte e envie os detalhes da cobrança para análise.',
+            ],
+          ],
+        ),
+      ),
+      _HelpFlowTile(
+        icon: Icons.warning_amber_outlined,
+        title: 'Problemas na viagem',
+        subtitle: 'Relate um problema ou ocorrência',
+        onTap: () => _openHelpFlow(
+          context,
+          'Problemas na viagem',
+          'Encontre ajuda para resolver sua viagem',
+          const [
+            [
+              'O motorista não apareceu',
+              'Confira o ponto de embarque e tente entrar em contato. Se não resolver, relate o problema ao suporte.',
+            ],
+            [
+              'O motorista tomou um caminho diferente',
+              'Registre a ocorrência nos detalhes da viagem e informe o suporte.',
+            ],
+            [
+              'Esqueci um objeto no veículo',
+              'Abra o suporte, escolha a viagem e descreva o objeto esquecido.',
+            ],
+            [
+              'Tive um problema durante a viagem',
+              'Procure um local seguro e relate o ocorrido pelo suporte.',
+            ],
+            [
+              'Quero denunciar uma situação',
+              'Use o suporte para enviar os detalhes da situação e, se possível, anexar arquivos.',
+            ],
+            [
+              'Preciso de ajuda com outra situação',
+              'Escolha esta opção para falar com a equipe e explicar o que aconteceu.',
+            ],
+          ],
+        ),
+      ),
+      _HelpFlowTile(
+        icon: Icons.history_outlined,
+        title: 'Histórico de viagens',
+        subtitle: 'Tire dúvidas sobre suas viagens anteriores',
+        onTap: () => _openHelpFlow(
+          context,
+          'Histórico de viagens',
+          'Tire suas dúvidas sobre suas viagens anteriores',
+          const [
+            [
+              'Onde encontro minhas viagens anteriores?',
+              'As viagens concluídas ficam disponíveis na aba Viagens, no histórico.',
+            ],
+            [
+              'Como vejo os detalhes de uma viagem?',
+              'Toque na viagem desejada para consultar seus detalhes.',
+            ],
+            [
+              'Como consultar o valor cobrado?',
+              'O valor aparece nos detalhes da viagem e também no histórico da Carteira.',
+            ],
+            [
+              'Por quanto tempo o histórico fica disponível?',
+              'O histórico permanece disponível enquanto a conta estiver ativa, conforme a política do aplicativo.',
+            ],
+            [
+              'O que fazer se uma viagem não aparecer?',
+              'Confira a conexão e tente novamente. Se continuar, entre em contato com o suporte.',
+            ],
+            [
+              'Como contestar uma cobrança?',
+              'Abra a viagem ou a transação e envie uma solicitação pelo suporte.',
+            ],
+          ],
+        ),
+      ),
+    ],
+  );
 
-  static void _openHelpFlow(BuildContext context, String title, String subtitle, List<List<String>> questions) {
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => PassengerHelpFlowPage(title: title, subtitle: subtitle, questions: questions)));
+  static void _openHelpFlow(
+    BuildContext context,
+    String title,
+    String subtitle,
+    List<List<String>> questions,
+  ) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PassengerHelpFlowPage(
+          title: title,
+          subtitle: subtitle,
+          questions: questions,
+        ),
+      ),
+    );
   }
 }
 
@@ -652,11 +1660,21 @@ class PassengerHelpFlowPage extends StatelessWidget {
   final String title;
   final String subtitle;
   final List<List<String>> questions;
-  const PassengerHelpFlowPage({super.key, required this.title, required this.subtitle, required this.questions});
+  const PassengerHelpFlowPage({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.questions,
+  });
   @override
-  Widget build(BuildContext context) => PassengerSubpage(title: title, subtitle: subtitle, children: [
-    for (final item in questions) _HelpQuestionCard(question: item[0], answer: item[1]),
-  ]);
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: title,
+    subtitle: subtitle,
+    children: [
+      for (final item in questions)
+        _HelpQuestionCard(question: item[0], answer: item[1]),
+    ],
+  );
 }
 
 class _HelpQuestionCard extends StatelessWidget {
@@ -667,100 +1685,549 @@ class _HelpQuestionCard extends StatelessWidget {
   Widget build(BuildContext context) => Card(
     margin: const EdgeInsets.only(bottom: 12),
     elevation: 0,
-    shape: RoundedRectangleBorder(side: const BorderSide(color: Colors.black12), borderRadius: BorderRadius.circular(14)),
-    child: ExpansionTile(title: Text(question, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)), childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16), children: [Align(alignment: Alignment.centerLeft, child: Text(answer, style: const TextStyle(color: Colors.black54, fontSize: 15)))]),
+    shape: RoundedRectangleBorder(
+      side: const BorderSide(color: Colors.black12),
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: ExpansionTile(
+      title: Text(
+        question,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      ),
+      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            answer,
+            style: const TextStyle(color: Colors.black54, fontSize: 15),
+          ),
+        ),
+      ],
+    ),
   );
 }
 
 class PassengerAccountSecurity extends StatelessWidget {
   const PassengerAccountSecurity({super.key});
   @override
-  Widget build(BuildContext context) => PassengerSubpage(title: 'Segurança da conta', subtitle: 'Proteja sua conta e seus dados', children: [
-    _HelpFlowTile(icon: Icons.lock_outline, title: 'Senha', subtitle: 'Altere ou recupere sua senha', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerPassword()))),
-    _HelpFlowTile(icon: Icons.verified_user_outlined, title: 'Verificação em duas etapas', subtitle: 'Adicione uma camada extra de proteção', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerSubpage(title: 'Verificação em duas etapas', subtitle: 'Adicione uma camada extra de proteção', children: [])))),
-    _HelpFlowTile(icon: Icons.devices_outlined, title: 'Dispositivos conectados', subtitle: 'Veja onde sua conta está conectada', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerSubpage(title: 'Dispositivos conectados', subtitle: 'Veja onde sua conta está conectada', children: [])))),
-    _HelpFlowTile(icon: Icons.warning_amber_outlined, title: 'Atividade suspeita', subtitle: 'Saiba o que fazer em caso de acesso não reconhecido', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerSubpage(title: 'Atividade suspeita', subtitle: 'Se você não reconhece um acesso, altere sua senha e fale com o suporte.', children: [])))),
-  ]);
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Segurança da conta',
+    subtitle: 'Proteja sua conta e seus dados',
+    children: [
+      _HelpFlowTile(
+        icon: Icons.lock_outline,
+        title: 'Senha',
+        subtitle: 'Altere ou recupere sua senha',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerPassword())),
+      ),
+      _HelpFlowTile(
+        icon: Icons.verified_user_outlined,
+        title: 'Verificação em duas etapas',
+        subtitle: 'Adicione uma camada extra de proteção',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerSubpage(
+              title: 'Verificação em duas etapas',
+              subtitle: 'Adicione uma camada extra de proteção',
+              children: [],
+            ),
+          ),
+        ),
+      ),
+      _HelpFlowTile(
+        icon: Icons.devices_outlined,
+        title: 'Dispositivos conectados',
+        subtitle: 'Veja onde sua conta está conectada',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerSubpage(
+              title: 'Dispositivos conectados',
+              subtitle: 'Veja onde sua conta está conectada',
+              children: [],
+            ),
+          ),
+        ),
+      ),
+      _HelpFlowTile(
+        icon: Icons.warning_amber_outlined,
+        title: 'Atividade suspeita',
+        subtitle: 'Saiba o que fazer em caso de acesso não reconhecido',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerSubpage(
+              title: 'Atividade suspeita',
+              subtitle:
+                  'Se você não reconhece um acesso, altere sua senha e fale com o suporte.',
+              children: [],
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
 class _HelpFlowTile extends StatelessWidget {
-  final IconData icon; final String title; final String subtitle; final VoidCallback onTap;
-  const _HelpFlowTile({required this.icon, required this.title, required this.subtitle, required this.onTap});
-  @override Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(bottom: 12), child: InkWell(onTap: onTap, borderRadius: BorderRadius.circular(14), child: Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15), decoration: BoxDecoration(border: Border.all(color: Colors.black12), borderRadius: BorderRadius.circular(14)), child: Row(children: [Icon(icon, color: green, size: 25), const SizedBox(width: 14), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)), const SizedBox(height: 3), Text(subtitle, style: const TextStyle(color: Colors.black54, fontSize: 15))])), const Icon(Icons.chevron_right, color: Colors.black45)]))));
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+  const _HelpFlowTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.black12),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: green, size: 25),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(color: Colors.black54, fontSize: 15),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: Colors.black45),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 class PassengerHelpCenter extends StatelessWidget {
   const PassengerHelpCenter({super.key});
   @override
-  Widget build(BuildContext context) => PassengerSubpage(title: 'Central de ajuda', subtitle: 'Encontre respostas para suas dúvidas', children: [
-    const TextField(decoration: InputDecoration(hintText: 'Busque uma dúvida', isDense: true, border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14))))),
-    const SizedBox(height: 18),
-    const Text('Perguntas frequentes', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: darkGreen)),
-    HelpQuestion(question: 'Como solicitar uma viagem?', answer: 'Informe o destino na tela inicial, confira a estimativa e toque em Solicitar viagem.'),
-    HelpQuestion(question: 'Como cancelar uma viagem?', answer: 'Abra os detalhes da viagem ativa e toque em Cancelar viagem. As condições podem variar conforme o andamento da corrida.'),
-    HelpQuestion(question: 'Como acompanhar o motorista?', answer: 'Depois da confirmação, acompanhe a localização e o status do motorista pelo mapa da viagem.'),
-    HelpQuestion(question: 'Como funciona o pagamento?', answer: 'O pagamento é processado pela forma escolhida na Carteira e o histórico fica disponível após a viagem.'),
-    const SizedBox(height: 16),
-    const Text('Categorias', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: darkGreen)),
-    HelpCategory(title: 'Viagens e corridas', questions: const ['Como solicitar uma viagem?', 'Como cancelar uma viagem?', 'Como acompanhar o motorista?', 'O que fazer se o motorista não aparecer?']),
-    HelpCategory(title: 'Pagamentos', questions: const ['Quais formas de pagamento são aceitas?', 'Como adicionar um cartão?', 'Como consultar uma cobrança?', 'Como solicitar reembolso?']),
-    HelpCategory(title: 'Conta e perfil', questions: const ['Como editar meus dados?', 'Como trocar a senha?', 'Como alterar telefone ou e-mail?', 'Como excluir a conta?']),
-    HelpCategory(title: 'Segurança', questions: const ['Como proteger minha conta?', 'Como funciona a verificação em duas etapas?', 'O que fazer se eu perder o celular?', 'Como denunciar uma situação?']),
-  ]);
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Central de ajuda',
+    subtitle: 'Encontre respostas para suas dúvidas',
+    children: [
+      const TextField(
+        decoration: InputDecoration(
+          hintText: 'Busque uma dúvida',
+          isDense: true,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(14)),
+          ),
+        ),
+      ),
+      const SizedBox(height: 18),
+      const Text(
+        'Perguntas frequentes',
+        style: TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+          color: darkGreen,
+        ),
+      ),
+      HelpQuestion(
+        question: 'Como solicitar uma viagem?',
+        answer:
+            'Informe o destino na tela inicial, confira a estimativa e toque em Solicitar viagem.',
+      ),
+      HelpQuestion(
+        question: 'Como cancelar uma viagem?',
+        answer:
+            'Abra os detalhes da viagem ativa e toque em Cancelar viagem. As condições podem variar conforme o andamento da corrida.',
+      ),
+      HelpQuestion(
+        question: 'Como acompanhar o motorista?',
+        answer:
+            'Depois da confirmação, acompanhe a localização e o status do motorista pelo mapa da viagem.',
+      ),
+      HelpQuestion(
+        question: 'Como funciona o pagamento?',
+        answer:
+            'O pagamento é processado pela forma escolhida na Carteira e o histórico fica disponível após a viagem.',
+      ),
+      const SizedBox(height: 16),
+      const Text(
+        'Categorias',
+        style: TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+          color: darkGreen,
+        ),
+      ),
+      HelpCategory(
+        title: 'Viagens e corridas',
+        questions: const [
+          'Como solicitar uma viagem?',
+          'Como cancelar uma viagem?',
+          'Como acompanhar o motorista?',
+          'O que fazer se o motorista não aparecer?',
+        ],
+      ),
+      HelpCategory(
+        title: 'Pagamentos',
+        questions: const [
+          'Quais formas de pagamento são aceitas?',
+          'Como adicionar um cartão?',
+          'Como consultar uma cobrança?',
+          'Como solicitar reembolso?',
+        ],
+      ),
+      HelpCategory(
+        title: 'Conta e perfil',
+        questions: const [
+          'Como editar meus dados?',
+          'Como trocar a senha?',
+          'Como alterar telefone ou e-mail?',
+          'Como excluir a conta?',
+        ],
+      ),
+      HelpCategory(
+        title: 'Segurança',
+        questions: const [
+          'Como proteger minha conta?',
+          'Como funciona a verificação em duas etapas?',
+          'O que fazer se eu perder o celular?',
+          'Como denunciar uma situação?',
+        ],
+      ),
+    ],
+  );
 }
 
 class PassengerPaymentHelp extends StatelessWidget {
   const PassengerPaymentHelp({super.key});
   @override
-  Widget build(BuildContext context) => PassengerSubpage(title: 'Pagamentos', subtitle: 'Encontre respostas sobre pagamentos e cobranças', children: [
-    const _HelpQuestionCard(question: 'Como adicionar uma forma de pagamento?', answer: 'Acesse a Carteira, escolha Forma de pagamento e siga as instruções para adicionar um cartão ou outra opção disponível.'),
-    const _HelpQuestionCard(question: 'Por que meu pagamento foi recusado?', answer: 'Confira os dados da forma de pagamento, o limite disponível e se o cartão está válido. Se o problema continuar, tente outra forma de pagamento.'),
-    const _HelpQuestionCard(question: 'Como consultar uma cobrança?', answer: 'Abra o histórico da viagem ou a Carteira para consultar os detalhes e o valor cobrado.'),
-    const _HelpQuestionCard(question: 'Como solicitar um reembolso?', answer: 'Abra os detalhes da viagem, entre em contato com o suporte e informe o motivo da solicitação.'),
-    const _HelpQuestionCard(question: 'O que fazer se fui cobrado duas vezes?', answer: 'Confira se uma das cobranças está apenas pendente. Se as duas forem confirmadas, envie os dados ao suporte para análise.'),
-    const _HelpQuestionCard(question: 'Como obter o comprovante da viagem?', answer: 'Abra os detalhes da viagem concluída e procure a opção de comprovante.'),
-    const _HelpQuestionCard(question: 'Outra dúvida sobre pagamento?', answer: 'Fale com o suporte pelo formulário de atendimento e descreva o que aconteceu.'),
-  ]);
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Pagamentos',
+    subtitle: 'Encontre respostas sobre pagamentos e cobranças',
+    children: [
+      const _HelpQuestionCard(
+        question: 'Como adicionar uma forma de pagamento?',
+        answer:
+            'Acesse a Carteira, escolha Forma de pagamento e siga as instruções para adicionar um cartão ou outra opção disponível.',
+      ),
+      const _HelpQuestionCard(
+        question: 'Por que meu pagamento foi recusado?',
+        answer:
+            'Confira os dados da forma de pagamento, o limite disponível e se o cartão está válido. Se o problema continuar, tente outra forma de pagamento.',
+      ),
+      const _HelpQuestionCard(
+        question: 'Como consultar uma cobrança?',
+        answer:
+            'Abra o histórico da viagem ou a Carteira para consultar os detalhes e o valor cobrado.',
+      ),
+      const _HelpQuestionCard(
+        question: 'Como solicitar um reembolso?',
+        answer:
+            'Abra os detalhes da viagem, entre em contato com o suporte e informe o motivo da solicitação.',
+      ),
+      const _HelpQuestionCard(
+        question: 'O que fazer se fui cobrado duas vezes?',
+        answer:
+            'Confira se uma das cobranças está apenas pendente. Se as duas forem confirmadas, envie os dados ao suporte para análise.',
+      ),
+      const _HelpQuestionCard(
+        question: 'Como obter o comprovante da viagem?',
+        answer:
+            'Abra os detalhes da viagem concluída e procure a opção de comprovante.',
+      ),
+      const _HelpQuestionCard(
+        question: 'Outra dúvida sobre pagamento?',
+        answer:
+            'Fale com o suporte pelo formulário de atendimento e descreva o que aconteceu.',
+      ),
+    ],
+  );
 }
 
-class HelpQuestion extends StatelessWidget { final String question; final String answer; const HelpQuestion({super.key, required this.question, required this.answer}); @override Widget build(BuildContext context) => ExpansionTile(title: Text(question, style: const TextStyle(fontSize: 16)), childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12), children: [Text(answer, style: const TextStyle(color: Colors.black54, fontSize: 15))]); }
-class HelpCategory extends StatelessWidget { final String title; final List<String> questions; const HelpCategory({super.key, required this.title, required this.questions}); @override Widget build(BuildContext context) => ExpansionTile(title: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)), children: [for (final question in questions) ListTile(dense: true, title: Text(question), trailing: const Icon(Icons.chevron_right, color: Colors.black45), onTap: () {})]); }
+class HelpQuestion extends StatelessWidget {
+  final String question;
+  final String answer;
+  const HelpQuestion({super.key, required this.question, required this.answer});
+  @override
+  Widget build(BuildContext context) => ExpansionTile(
+    title: Text(question, style: const TextStyle(fontSize: 16)),
+    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+    children: [
+      Text(answer, style: const TextStyle(color: Colors.black54, fontSize: 15)),
+    ],
+  );
+}
+
+class HelpCategory extends StatelessWidget {
+  final String title;
+  final List<String> questions;
+  const HelpCategory({super.key, required this.title, required this.questions});
+  @override
+  Widget build(BuildContext context) => ExpansionTile(
+    title: Text(
+      title,
+      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+    ),
+    children: [
+      for (final question in questions)
+        ListTile(
+          dense: true,
+          title: Text(question),
+          trailing: const Icon(Icons.chevron_right, color: Colors.black45),
+          onTap: () {},
+        ),
+    ],
+  );
+}
 
 class PassengerSettings extends StatelessWidget {
   const PassengerSettings({super.key});
   @override
-  Widget build(BuildContext context) => PassengerSubpage(title: 'Configurações', subtitle: 'Personalize sua experiência no eMove', children: [
-    SecurityTile(icon: Icons.tune, title: 'Preferências do app', subtitle: 'Escolha como o aplicativo funciona', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerAppPreferences()))),
-    SecurityTile(icon: Icons.translate, title: 'Idioma', subtitle: 'Português (Brasil)', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerChoicePage(title: 'Idioma', subtitle: 'Escolha o idioma do aplicativo', options: ['Português (Brasil)', 'English', 'Español'])))),
-    SecurityTile(icon: Icons.light_mode_outlined, title: 'Aparência', subtitle: 'Tema claro', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerChoicePage(title: 'Aparência', subtitle: 'Escolha como o eMove será exibido', options: ['Claro', 'Escuro', 'Usar configuração do aparelho'])))),
-    SecurityTile(icon: Icons.volume_up_outlined, title: 'Sons e vibração', subtitle: 'Sons e alertas do aplicativo', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerSoundSettings()))),
-    SecurityTile(icon: Icons.info_outline, title: 'Sobre o eMove', subtitle: 'Versão, termos e informações do app', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerAbout()))),
-    TextButton.icon(onPressed: () => showDialog(context: context, builder: (_) => AlertDialog(title: const Text('Restaurar preferências'), content: const Text('Idioma, aparência, sons e preferências do app voltarão aos valores originais.'), actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')), TextButton(onPressed: () async { final prefs = await SharedPreferences.getInstance(); for (final key in ['confirm_trip', 'show_fare', 'suggestions', 'data_saver', 'selected_language', 'selected_theme', 'app_sounds', 'app_vibration', 'trip_sound', 'trip_alerts']) { await prefs.remove(key); } if (context.mounted) { Navigator.pop(context); ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Preferências restauradas.'))); } }, child: const Text('Restaurar'))])), icon: const Icon(Icons.refresh, color: green), label: const Text('Restaurar preferências', style: TextStyle(color: green, fontSize: 16))),
-  ]);
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Configurações',
+    subtitle: 'Personalize sua experiência no eMove',
+    children: [
+      SecurityTile(
+        icon: Icons.tune,
+        title: 'Preferências do app',
+        subtitle: 'Escolha como o aplicativo funciona',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const PassengerAppPreferences()),
+        ),
+      ),
+      SecurityTile(
+        icon: Icons.translate,
+        title: 'Idioma',
+        subtitle: 'Português (Brasil)',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerChoicePage(
+              title: 'Idioma',
+              subtitle: 'Escolha o idioma do aplicativo',
+              options: ['Português (Brasil)', 'English', 'Español'],
+            ),
+          ),
+        ),
+      ),
+      SecurityTile(
+        icon: Icons.light_mode_outlined,
+        title: 'Aparência',
+        subtitle: 'Tema claro',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerChoicePage(
+              title: 'Aparência',
+              subtitle: 'Escolha como o eMove será exibido',
+              options: ['Claro', 'Escuro', 'Usar configuração do aparelho'],
+            ),
+          ),
+        ),
+      ),
+      SecurityTile(
+        icon: Icons.volume_up_outlined,
+        title: 'Sons e vibração',
+        subtitle: 'Sons e alertas do aplicativo',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const PassengerSoundSettings()),
+        ),
+      ),
+      SecurityTile(
+        icon: Icons.info_outline,
+        title: 'Sobre o eMove',
+        subtitle: 'Versão, termos e informações do app',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerAbout())),
+      ),
+      TextButton.icon(
+        onPressed: () => showDialog(
+          context: context,
+          builder: (_) => AlertDialog(
+            title: const Text('Restaurar preferências'),
+            content: const Text(
+              'Idioma, aparência, sons e preferências do app voltarão aos valores originais.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Cancelar'),
+              ),
+              TextButton(
+                onPressed: () async {
+                  final prefs = await SharedPreferences.getInstance();
+                  for (final key in [
+                    'confirm_trip',
+                    'show_fare',
+                    'suggestions',
+                    'data_saver',
+                    'selected_language',
+                    'selected_theme',
+                    'app_sounds',
+                    'app_vibration',
+                    'trip_sound',
+                    'trip_alerts',
+                  ]) {
+                    await prefs.remove(key);
+                  }
+                  if (context.mounted) {
+                    Navigator.pop(context);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Preferências restauradas.'),
+                      ),
+                    );
+                  }
+                },
+                child: const Text('Restaurar'),
+              ),
+            ],
+          ),
+        ),
+        icon: const Icon(Icons.refresh, color: green),
+        label: const Text(
+          'Restaurar preferências',
+          style: TextStyle(color: green, fontSize: 16),
+        ),
+      ),
+    ],
+  );
 }
 
 class PassengerChoicePage extends StatefulWidget {
-  final String title; final String subtitle; final List<String> options;
-  const PassengerChoicePage({super.key, required this.title, required this.subtitle, required this.options});
-  @override State<PassengerChoicePage> createState() => _PassengerChoicePageState();
+  final String title;
+  final String subtitle;
+  final List<String> options;
+  const PassengerChoicePage({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.options,
+  });
+  @override
+  State<PassengerChoicePage> createState() => _PassengerChoicePageState();
 }
+
 class _PassengerChoicePageState extends State<PassengerChoicePage> {
   late String selected = widget.options.first;
-  @override Widget build(BuildContext context) => PassengerSubpage(title: widget.title, subtitle: widget.subtitle, children: [for (final option in widget.options) Card(elevation: 0, margin: const EdgeInsets.only(bottom: 10), shape: RoundedRectangleBorder(side: const BorderSide(color: Colors.black12), borderRadius: BorderRadius.circular(14)), child: RadioListTile<String>(title: Text(option), value: option, groupValue: selected, activeColor: green, onChanged: (value) => setState(() => selected = value!))) ]);
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: widget.title,
+    subtitle: widget.subtitle,
+    children: [
+      for (final option in widget.options)
+        Card(
+          elevation: 0,
+          margin: const EdgeInsets.only(bottom: 10),
+          shape: RoundedRectangleBorder(
+            side: const BorderSide(color: Colors.black12),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: RadioListTile<String>(
+            title: Text(option),
+            value: option,
+            groupValue: selected,
+            activeColor: green,
+            onChanged: (value) => setState(() => selected = value!),
+          ),
+        ),
+    ],
+  );
 }
 
-class PassengerSoundSettings extends StatefulWidget { const PassengerSoundSettings({super.key}); @override State<PassengerSoundSettings> createState() => _PassengerSoundSettingsState(); }
+class PassengerSoundSettings extends StatefulWidget {
+  const PassengerSoundSettings({super.key});
+  @override
+  State<PassengerSoundSettings> createState() => _PassengerSoundSettingsState();
+}
+
 class _PassengerSoundSettingsState extends State<PassengerSoundSettings> {
   bool sounds = true, vibration = true;
-  @override Widget build(BuildContext context) => PassengerSubpage(title: 'Sons e vibração', subtitle: 'Configure os alertas do aplicativo', children: [SwitchListTile.adaptive(title: const Text('Sons do aplicativo'), subtitle: const Text('Reproduzir sons de confirmação e alertas'), value: sounds, activeColor: green, onChanged: (v) => setState(() => sounds = v)), SwitchListTile.adaptive(title: const Text('Vibração'), subtitle: const Text('Vibrar ao receber alertas importantes'), value: vibration, activeColor: green, onChanged: (v) => setState(() => vibration = v))]);
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Sons e vibração',
+    subtitle: 'Configure os alertas do aplicativo',
+    children: [
+      SwitchListTile.adaptive(
+        title: const Text('Sons do aplicativo'),
+        subtitle: const Text('Reproduzir sons de confirmação e alertas'),
+        value: sounds,
+        activeColor: green,
+        onChanged: (v) => setState(() => sounds = v),
+      ),
+      SwitchListTile.adaptive(
+        title: const Text('Vibração'),
+        subtitle: const Text('Vibrar ao receber alertas importantes'),
+        value: vibration,
+        activeColor: green,
+        onChanged: (v) => setState(() => vibration = v),
+      ),
+    ],
+  );
 }
 
-class PassengerAbout extends StatelessWidget { const PassengerAbout({super.key}); @override Widget build(BuildContext context) => PassengerSubpage(title: 'Sobre o eMove', subtitle: 'Informações do aplicativo', children: [const Center(child: Text('eMove', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: darkGreen))), const SizedBox(height: 12), const Center(child: Text('Versão 1.0.0', style: TextStyle(color: Colors.black54))), const SizedBox(height: 20), SecurityTile(icon: Icons.description_outlined, title: 'Termos de uso', subtitle: 'Leia os termos do eMove', onTap: () {}), SecurityTile(icon: Icons.privacy_tip_outlined, title: 'Política de privacidade', subtitle: 'Saiba como cuidamos dos seus dados', onTap: () {})]); }
+class PassengerAbout extends StatelessWidget {
+  const PassengerAbout({super.key});
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Sobre o eMove',
+    subtitle: 'Informações do aplicativo',
+    children: [
+      const Center(
+        child: Text(
+          'eMove',
+          style: TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.w700,
+            color: darkGreen,
+          ),
+        ),
+      ),
+      const SizedBox(height: 12),
+      const Center(
+        child: Text('Versão 1.0.0', style: TextStyle(color: Colors.black54)),
+      ),
+      const SizedBox(height: 20),
+      SecurityTile(
+        icon: Icons.description_outlined,
+        title: 'Termos de uso',
+        subtitle: 'Leia os termos do eMove',
+        onTap: () {},
+      ),
+      SecurityTile(
+        icon: Icons.privacy_tip_outlined,
+        title: 'Política de privacidade',
+        subtitle: 'Saiba como cuidamos dos seus dados',
+        onTap: () {},
+      ),
+    ],
+  );
+}
 
 class PassengerAppPreferences extends StatefulWidget {
   const PassengerAppPreferences({super.key});
   @override
-  State<PassengerAppPreferences> createState() => _PassengerAppPreferencesState();
+  State<PassengerAppPreferences> createState() =>
+      _PassengerAppPreferencesState();
 }
 
 class _PassengerAppPreferencesState extends State<PassengerAppPreferences> {
@@ -771,29 +2238,58 @@ class _PassengerAppPreferencesState extends State<PassengerAppPreferences> {
     'data_saver': false,
   };
   @override
-  void initState() { super.initState(); _load(); }
+  void initState() {
+    super.initState();
+    _load();
+  }
+
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
-    setState(() { for (final key in values.keys) { values[key] = prefs.getBool(key) ?? values[key]!; } });
+    setState(() {
+      for (final key in values.keys) {
+        values[key] = prefs.getBool(key) ?? values[key]!;
+      }
+    });
   }
+
   Future<void> _set(String key, bool value) async {
     setState(() => values[key] = value);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(key, value);
   }
+
   Future<void> _reset() async {
     final prefs = await SharedPreferences.getInstance();
-    for (final key in values.keys) { await prefs.remove(key); }
-    setState(() { values['confirm_trip'] = true; values['show_fare'] = true; values['suggestions'] = true; values['data_saver'] = false; });
+    for (final key in values.keys) {
+      await prefs.remove(key);
+    }
+    setState(() {
+      values['confirm_trip'] = true;
+      values['show_fare'] = true;
+      values['suggestions'] = true;
+      values['data_saver'] = false;
+    });
   }
-  Widget _toggle({required IconData icon, required String title, required String subtitle, required String key}) => Card(
+
+  Widget _toggle({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required String key,
+  }) => Card(
     margin: const EdgeInsets.only(bottom: 10),
     elevation: 0,
-    shape: RoundedRectangleBorder(side: const BorderSide(color: Colors.black12), borderRadius: BorderRadius.circular(14)),
+    shape: RoundedRectangleBorder(
+      side: const BorderSide(color: Colors.black12),
+      borderRadius: BorderRadius.circular(14),
+    ),
     child: SwitchListTile.adaptive(
       secondary: Icon(icon, color: green, size: 27),
-      title: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+      title: Text(
+        title,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+      ),
       subtitle: Text(subtitle),
       value: values[key]!,
       activeColor: green,
@@ -801,25 +2297,98 @@ class _PassengerAppPreferencesState extends State<PassengerAppPreferences> {
     ),
   );
   @override
-  Widget build(BuildContext context) => PassengerSubpage(title: 'Preferências do app', subtitle: 'Personalize sua experiência', children: [
-    _toggle(icon: Icons.fact_check_outlined, title: 'Confirmação antes de solicitar viagem', subtitle: 'Revise os dados antes de confirmar', key: 'confirm_trip'),
-    _toggle(icon: Icons.payments_outlined, title: 'Mostrar estimativa de valor', subtitle: 'Veja o valor antes de solicitar', key: 'show_fare'),
-    _toggle(icon: Icons.auto_awesome_outlined, title: 'Sugestões de destinos', subtitle: 'Receba recomendações úteis', key: 'suggestions'),
-    SecurityTile(icon: Icons.location_on_outlined, title: 'Locais favoritos', subtitle: 'Casa, trabalho e outros endereços', onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Locais favoritos estará disponível nesta etapa.')))),
-    _toggle(icon: Icons.signal_cellular_alt_outlined, title: 'Modo economia de dados', subtitle: 'Reduza o consumo de internet', key: 'data_saver'),
-    Center(child: TextButton(onPressed: _reset, child: const Text('Restaurar preferências', style: TextStyle(color: green, fontSize: 16)))),
-  ]);
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Preferências do app',
+    subtitle: 'Personalize sua experiência',
+    children: [
+      _toggle(
+        icon: Icons.fact_check_outlined,
+        title: 'Confirmação antes de solicitar viagem',
+        subtitle: 'Revise os dados antes de confirmar',
+        key: 'confirm_trip',
+      ),
+      _toggle(
+        icon: Icons.payments_outlined,
+        title: 'Mostrar estimativa de valor',
+        subtitle: 'Veja o valor antes de solicitar',
+        key: 'show_fare',
+      ),
+      _toggle(
+        icon: Icons.auto_awesome_outlined,
+        title: 'Sugestões de destinos',
+        subtitle: 'Receba recomendações úteis',
+        key: 'suggestions',
+      ),
+      SecurityTile(
+        icon: Icons.location_on_outlined,
+        title: 'Locais favoritos',
+        subtitle: 'Casa, trabalho e outros endereços',
+        onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Locais favoritos estará disponível nesta etapa.'),
+          ),
+        ),
+      ),
+      _toggle(
+        icon: Icons.signal_cellular_alt_outlined,
+        title: 'Modo economia de dados',
+        subtitle: 'Reduza o consumo de internet',
+        key: 'data_saver',
+      ),
+      Center(
+        child: TextButton(
+          onPressed: _reset,
+          child: const Text(
+            'Restaurar preferências',
+            style: TextStyle(color: green, fontSize: 16),
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
 class PassengerSecurity extends StatelessWidget {
   const PassengerSecurity({super.key});
   @override
-  Widget build(BuildContext context) => PassengerSubpage(title: 'Segurança', subtitle: 'Proteja sua conta e controle sua privacidade', children: [
-    SecurityTile(icon: Icons.lock_outline, title: 'Senha', subtitle: 'Altere sua senha de acesso', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerPassword()))),
-    SecurityTile(icon: Icons.privacy_tip_outlined, title: 'Privacidade', subtitle: 'Controle seus dados e permissões', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerPrivacy()))),
-    SecurityTile(icon: Icons.verified_user_outlined, title: 'Verificação em duas etapas', subtitle: 'Adicione uma camada extra de proteção', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerTwoStep()))),
-    SecurityTile(icon: Icons.devices_outlined, title: 'Dispositivos conectados', subtitle: 'Gerencie os aparelhos com acesso à conta', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerDevices()))),
-  ]);
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Segurança',
+    subtitle: 'Proteja sua conta e controle sua privacidade',
+    children: [
+      SecurityTile(
+        icon: Icons.lock_outline,
+        title: 'Senha',
+        subtitle: 'Altere sua senha de acesso',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerPassword())),
+      ),
+      SecurityTile(
+        icon: Icons.privacy_tip_outlined,
+        title: 'Privacidade',
+        subtitle: 'Controle seus dados e permissões',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerPrivacy())),
+      ),
+      SecurityTile(
+        icon: Icons.verified_user_outlined,
+        title: 'Verificação em duas etapas',
+        subtitle: 'Adicione uma camada extra de proteção',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerTwoStep())),
+      ),
+      SecurityTile(
+        icon: Icons.devices_outlined,
+        title: 'Dispositivos conectados',
+        subtitle: 'Gerencie os aparelhos com acesso à conta',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerDevices())),
+      ),
+    ],
+  );
 }
 
 class PassengerPassword extends StatefulWidget {
@@ -846,80 +2415,420 @@ class _PassengerPasswordState extends State<PassengerPassword> {
 
   void updatePassword() {
     setState(() {
-      currentError = current.text.trim().isEmpty || current.text != '12345678' ? 'Senha atual incorreta' : null;
-      nextError = next.text.length < 8 ? 'A nova senha deve ter pelo menos 8 caracteres' : null;
-      confirmationError = confirmation.text != next.text || confirmation.text.isEmpty ? 'As senhas não coincidem' : null;
+      currentError = current.text.trim().isEmpty || current.text != '12345678'
+          ? 'Senha atual incorreta'
+          : null;
+      nextError = next.text.length < 8
+          ? 'A nova senha deve ter pelo menos 8 caracteres'
+          : null;
+      confirmationError =
+          confirmation.text != next.text || confirmation.text.isEmpty
+          ? 'As senhas não coincidem'
+          : null;
     });
-    if (currentError != null || nextError != null || confirmationError != null) return;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Senha atualizada com sucesso')));
+    if (currentError != null || nextError != null || confirmationError != null)
+      return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Senha atualizada com sucesso')),
+    );
   }
 
   @override
-  Widget build(BuildContext context) => PassengerSubpage(title: 'Senha', subtitle: 'Atualize sua senha de acesso', children: [
-        SecurityInput(controller: current, label: 'Senha atual', errorText: currentError, onChanged: (_) { if (currentError != null) setState(() => currentError = null); }),
-        SecurityInput(controller: next, label: 'Nova senha', errorText: nextError, onChanged: (_) { if (nextError != null) setState(() => nextError = null); }),
-        SecurityInput(controller: confirmation, label: 'Confirmar nova senha', errorText: confirmationError, onChanged: (_) { if (confirmationError != null) setState(() => confirmationError = null); }),
-        const Text('Use pelo menos 8 caracteres, com letras e números.', style: TextStyle(color: Colors.black54)),
-        const SizedBox(height: 16),
-        SecurityButton(label: 'Atualizar senha', onPressed: updatePassword),
-      ]);
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Senha',
+    subtitle: 'Atualize sua senha de acesso',
+    children: [
+      SecurityInput(
+        controller: current,
+        label: 'Senha atual',
+        errorText: currentError,
+        onChanged: (_) {
+          if (currentError != null) setState(() => currentError = null);
+        },
+      ),
+      SecurityInput(
+        controller: next,
+        label: 'Nova senha',
+        errorText: nextError,
+        onChanged: (_) {
+          if (nextError != null) setState(() => nextError = null);
+        },
+      ),
+      SecurityInput(
+        controller: confirmation,
+        label: 'Confirmar nova senha',
+        errorText: confirmationError,
+        onChanged: (_) {
+          if (confirmationError != null)
+            setState(() => confirmationError = null);
+        },
+      ),
+      const Text(
+        'Use pelo menos 8 caracteres, com letras e números.',
+        style: TextStyle(color: Colors.black54),
+      ),
+      const SizedBox(height: 16),
+      SecurityButton(label: 'Atualizar senha', onPressed: updatePassword),
+    ],
+  );
 }
+
 class PassengerPrivacy extends StatelessWidget {
   const PassengerPrivacy({super.key});
   @override
   Widget build(BuildContext context) => PassengerSubpage(
-        title: 'Privacidade',
-        subtitle: 'Gerencie como seus dados são usados no app',
-        children: [
-          SecurityTile(icon: Icons.tune, title: 'Permissões do aplicativo', subtitle: 'Localização, câmera e notificações', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerPermissions()))),
-          SecurityTile(icon: Icons.location_on_outlined, title: 'Localização', subtitle: 'Usada para melhorar suas corridas', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerSettingPage(title: 'Localização', items: ['Permissão de localização', 'Localização precisa'])))),
-          SecurityTile(icon: Icons.notifications_none, title: 'Notificações', subtitle: 'Alertas de viagens e segurança', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerSettingPage(title: 'Notificações', items: ['Permitir notificações', 'Alertas de viagens', 'Alertas de segurança', 'Ofertas e novidades'])))),
-          SecurityTile(icon: Icons.storage_outlined, title: 'Dados e personalização', subtitle: 'Escolha como usamos seus dados', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerSettingPage(title: 'Dados e personalização', items: ['Histórico de viagens', 'Sugestões personalizadas', 'Dados de diagnóstico', 'Compartilhamento para melhorias'])))),
-          SecurityTile(icon: Icons.description_outlined, title: 'Política de privacidade', subtitle: 'Leia como protegemos suas informações', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerSettingPage(title: 'Política de privacidade', items: ['Resumo', 'Quais dados coletamos', 'Como usamos seus dados', 'Seus direitos'])))),
-        ],
-      );
+    title: 'Privacidade',
+    subtitle: 'Gerencie como seus dados são usados no app',
+    children: [
+      SecurityTile(
+        icon: Icons.tune,
+        title: 'Permissões do aplicativo',
+        subtitle: 'Localização, câmera e notificações',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerPermissions())),
+      ),
+      SecurityTile(
+        icon: Icons.location_on_outlined,
+        title: 'Localização',
+        subtitle: 'Usada para melhorar suas corridas',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerSettingPage(
+              title: 'Localização',
+              items: ['Permissão de localização', 'Localização precisa'],
+            ),
+          ),
+        ),
+      ),
+      SecurityTile(
+        icon: Icons.notifications_none,
+        title: 'Notificações',
+        subtitle: 'Alertas de viagens e segurança',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerSettingPage(
+              title: 'Notificações',
+              items: [
+                'Permitir notificações',
+                'Alertas de viagens',
+                'Alertas de segurança',
+                'Ofertas e novidades',
+              ],
+            ),
+          ),
+        ),
+      ),
+      SecurityTile(
+        icon: Icons.storage_outlined,
+        title: 'Dados e personalização',
+        subtitle: 'Escolha como usamos seus dados',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerSettingPage(
+              title: 'Dados e personalização',
+              items: [
+                'Histórico de viagens',
+                'Sugestões personalizadas',
+                'Dados de diagnóstico',
+                'Compartilhamento para melhorias',
+              ],
+            ),
+          ),
+        ),
+      ),
+      SecurityTile(
+        icon: Icons.description_outlined,
+        title: 'Política de privacidade',
+        subtitle: 'Leia como protegemos suas informações',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerSettingPage(
+              title: 'Política de privacidade',
+              items: [
+                'Resumo',
+                'Quais dados coletamos',
+                'Como usamos seus dados',
+                'Seus direitos',
+              ],
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
 }
-class PassengerTwoStep extends StatelessWidget { const PassengerTwoStep({super.key}); @override Widget build(BuildContext context) => PassengerSettingPage(title: 'Verificação em duas etapas', items: const ['Ativar verificação em duas etapas', 'Código por SMS', 'Código por e-mail']); }
-class PassengerDevices extends StatelessWidget { const PassengerDevices({super.key}); @override Widget build(BuildContext context) => PassengerSettingPage(title: 'Dispositivos conectados', items: const ['Sua conta está segura', 'Samsung Galaxy — Este dispositivo', 'Nenhum outro dispositivo conectado']); }
-class PassengerPermissions extends StatefulWidget { const PassengerPermissions({super.key}); @override State<PassengerPermissions> createState() => _PassengerPermissionsState(); }
+
+class PassengerTwoStep extends StatelessWidget {
+  const PassengerTwoStep({super.key});
+  @override
+  Widget build(BuildContext context) => PassengerSettingPage(
+    title: 'Verificação em duas etapas',
+    items: const [
+      'Ativar verificação em duas etapas',
+      'Código por SMS',
+      'Código por e-mail',
+    ],
+  );
+}
+
+class PassengerDevices extends StatelessWidget {
+  const PassengerDevices({super.key});
+  @override
+  Widget build(BuildContext context) => PassengerSettingPage(
+    title: 'Dispositivos conectados',
+    items: const [
+      'Sua conta está segura',
+      'Samsung Galaxy — Este dispositivo',
+      'Nenhum outro dispositivo conectado',
+    ],
+  );
+}
+
+class PassengerPermissions extends StatefulWidget {
+  const PassengerPermissions({super.key});
+  @override
+  State<PassengerPermissions> createState() => _PassengerPermissionsState();
+}
+
 class _PassengerPermissionsState extends State<PassengerPermissions> {
   Map<Permission, PermissionStatus> statuses = {};
-  @override void initState() { super.initState(); _refresh(); }
-  Future<void> _refresh() async { final values = await Future.wait([Permission.location.status, Permission.camera.status, Permission.notification.status]); if (mounted) setState(() => statuses = {Permission.location: values[0], Permission.camera: values[1], Permission.notification: values[2]}); }
-  String _label(Permission permission) { final status = statuses[permission]; if (status == null || status!.isDenied) return 'Não permitida'; if (status.isPermanentlyDenied) return 'Bloqueada'; return 'Permitida'; }
-  Future<void> _request(Permission permission) async { final status = await permission.request(); if (status.isPermanentlyDenied) { await AppSettings.openAppSettings(); } await _refresh(); }
-  @override Widget build(BuildContext context) => PassengerSubpage(title: 'Permissões do aplicativo', subtitle: 'Gerencie o acesso do eMove aos recursos do aparelho', children: [SecurityTile(icon: Icons.location_on_outlined, title: 'Localização', subtitle: _label(Permission.location), onTap: () => _request(Permission.location)), SecurityTile(icon: Icons.camera_alt_outlined, title: 'Câmera', subtitle: _label(Permission.camera), onTap: () => _request(Permission.camera)), SecurityTile(icon: Icons.notifications_none, title: 'Notificações', subtitle: _label(Permission.notification), onTap: () => _request(Permission.notification)), const Text('Se uma permissão estiver bloqueada, o Android abrirá as configurações do eMove.', style: TextStyle(color: Colors.black54))]);
+  @override
+  void initState() {
+    super.initState();
+    _refresh();
+  }
+
+  Future<void> _refresh() async {
+    final values = await Future.wait([
+      Permission.location.status,
+      Permission.camera.status,
+      Permission.notification.status,
+    ]);
+    if (mounted)
+      setState(
+        () => statuses = {
+          Permission.location: values[0],
+          Permission.camera: values[1],
+          Permission.notification: values[2],
+        },
+      );
+  }
+
+  String _label(Permission permission) {
+    final status = statuses[permission];
+    if (status == null || status!.isDenied) return 'Não permitida';
+    if (status.isPermanentlyDenied) return 'Bloqueada';
+    return 'Permitida';
+  }
+
+  Future<void> _request(Permission permission) async {
+    final status = await permission.request();
+    if (status.isPermanentlyDenied) {
+      await AppSettings.openAppSettings();
+    }
+    await _refresh();
+  }
+
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Permissões do aplicativo',
+    subtitle: 'Gerencie o acesso do eMove aos recursos do aparelho',
+    children: [
+      SecurityTile(
+        icon: Icons.location_on_outlined,
+        title: 'Localização',
+        subtitle: _label(Permission.location),
+        onTap: () => _request(Permission.location),
+      ),
+      SecurityTile(
+        icon: Icons.camera_alt_outlined,
+        title: 'Câmera',
+        subtitle: _label(Permission.camera),
+        onTap: () => _request(Permission.camera),
+      ),
+      SecurityTile(
+        icon: Icons.notifications_none,
+        title: 'Notificações',
+        subtitle: _label(Permission.notification),
+        onTap: () => _request(Permission.notification),
+      ),
+      const Text(
+        'Se uma permissão estiver bloqueada, o Android abrirá as configurações do eMove.',
+        style: TextStyle(color: Colors.black54),
+      ),
+    ],
+  );
 }
-class PassengerSettingPage extends StatelessWidget { final String title; final List<String> items; const PassengerSettingPage({super.key, required this.title, required this.items}); @override Widget build(BuildContext context) => PassengerSubpage(title: title, subtitle: 'Gerencie suas preferências no eMove', children: [for (final item in items) SecurityTile(icon: Icons.settings_outlined, title: item, subtitle: 'Toque para alterar ou consultar', onTap: () {})]); }
+
+class PassengerSettingPage extends StatelessWidget {
+  final String title;
+  final List<String> items;
+  const PassengerSettingPage({
+    super.key,
+    required this.title,
+    required this.items,
+  });
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: title,
+    subtitle: 'Gerencie suas preferências no eMove',
+    children: [
+      for (final item in items)
+        SecurityTile(
+          icon: Icons.settings_outlined,
+          title: item,
+          subtitle: 'Toque para alterar ou consultar',
+          onTap: () {},
+        ),
+    ],
+  );
+}
 
 class PassengerSubpage extends StatelessWidget {
   final String title;
   final String subtitle;
   final List<Widget> children;
   final int selectedIndex;
-  const PassengerSubpage({super.key, required this.title, required this.subtitle, required this.children, this.selectedIndex = 3});
+  const PassengerSubpage({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.children,
+    this.selectedIndex = 3,
+  });
   @override
   Widget build(BuildContext context) => Scaffold(
-        backgroundColor: Colors.white,
-        body: SafeArea(child: Column(children: [
+    backgroundColor: Colors.white,
+    body: SafeArea(
+      child: Column(
+        children: [
           const PassengerHeader(),
-          Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(22, 8, 22, 24), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [IconButton(onPressed: () => Navigator.of(context).pop(), icon: const Icon(Icons.arrow_back, color: darkGreen)), Expanded(child: Text(title, style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w700, color: darkGreen)))]),
-            Text(subtitle, style: const TextStyle(fontSize: 16, color: Colors.black54)),
-            const SizedBox(height: 18),
-            ...children,
-          ]))),
-        ])),
-        bottomNavigationBar: NavigationBar(selectedIndex: selectedIndex, onDestinationSelected: (value) => Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => PassengerShell(initialIndex: value)), (_) => false), destinations: const [NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Início'), NavigationDestination(icon: Icon(Icons.route_outlined), label: 'Viagens'), NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), label: 'Carteira'), NavigationDestination(icon: Icon(Icons.person), label: 'Perfil')]),
-      );
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(22, 8, 22, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      IconButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: const Icon(Icons.arrow_back, color: darkGreen),
+                      ),
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: 27,
+                            fontWeight: FontWeight.w700,
+                            color: darkGreen,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(fontSize: 16, color: Colors.black54),
+                  ),
+                  const SizedBox(height: 18),
+                  ...children,
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+    bottomNavigationBar: NavigationBar(
+      selectedIndex: selectedIndex,
+      onDestinationSelected: (value) =>
+          Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(
+              builder: (_) => PassengerShell(initialIndex: value),
+            ),
+            (_) => false,
+          ),
+      destinations: const [
+        NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Início'),
+        NavigationDestination(
+          icon: Icon(Icons.route_outlined),
+          label: 'Viagens',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.account_balance_wallet_outlined),
+          label: 'Carteira',
+        ),
+        NavigationDestination(icon: Icon(Icons.person), label: 'Perfil'),
+      ],
+    ),
+  );
 }
-class SecurityTile extends StatelessWidget { final IconData icon; final String title; final String subtitle; final VoidCallback onTap; const SecurityTile({super.key, required this.icon, required this.title, required this.subtitle, required this.onTap}); @override Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(bottom: 10), child: InkWell(onTap: onTap, borderRadius: BorderRadius.circular(14), child: Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(border: Border.all(color: Colors.black12), borderRadius: BorderRadius.circular(14)), child: Row(children: [Icon(icon, color: green, size: 28), const SizedBox(width: 12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)), Text(subtitle, style: const TextStyle(color: Colors.black54))])), const Icon(Icons.chevron_right, color: Colors.black45)])))); }
+
+class SecurityTile extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+  const SecurityTile({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.black12),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: green, size: 28),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(subtitle, style: const TextStyle(color: Colors.black54)),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: Colors.black45),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 class SecurityInput extends StatefulWidget {
   final String label;
   final TextEditingController? controller;
   final String? errorText;
   final ValueChanged<String>? onChanged;
-  const SecurityInput({super.key, required this.label, this.controller, this.errorText, this.onChanged});
+  const SecurityInput({
+    super.key,
+    required this.label,
+    this.controller,
+    this.errorText,
+    this.onChanged,
+  });
   @override
   State<SecurityInput> createState() => _SecurityInputState();
 }
@@ -928,32 +2837,49 @@ class _SecurityInputState extends State<SecurityInput> {
   bool hidden = true;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: TextField(
-          controller: widget.controller,
-          onChanged: widget.onChanged,
-          obscureText: hidden,
-          decoration: InputDecoration(
-            labelText: widget.label,
-            prefixIcon: const Icon(Icons.lock_outline, color: green),
-            suffixIcon: IconButton(
-              tooltip: hidden ? 'Mostrar senha' : 'Ocultar senha',
-              onPressed: () => setState(() => hidden = !hidden),
-              icon: Icon(hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined),
-            ),
-            errorText: widget.errorText,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+    padding: const EdgeInsets.only(bottom: 10),
+    child: TextField(
+      controller: widget.controller,
+      onChanged: widget.onChanged,
+      obscureText: hidden,
+      decoration: InputDecoration(
+        labelText: widget.label,
+        prefixIcon: const Icon(Icons.lock_outline, color: green),
+        suffixIcon: IconButton(
+          tooltip: hidden ? 'Mostrar senha' : 'Ocultar senha',
+          onPressed: () => setState(() => hidden = !hidden),
+          icon: Icon(
+            hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
           ),
         ),
-      );
+        errorText: widget.errorText,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+    ),
+  );
 }
 
 class SecurityButton extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const SecurityButton({super.key, required this.label, required this.onPressed});
+  const SecurityButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+  });
   @override
-  Widget build(BuildContext context) => SizedBox(width: double.infinity, child: FilledButton(style: FilledButton.styleFrom(backgroundColor: darkGreen, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 15)), onPressed: onPressed, child: Text(label)));
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: FilledButton(
+      style: FilledButton.styleFrom(
+        backgroundColor: darkGreen,
+        foregroundColor: Colors.white,
+        padding: const EdgeInsets.symmetric(vertical: 15),
+      ),
+      onPressed: onPressed,
+      child: Text(label),
+    ),
+  );
 }
 
 class PassengerPersonalData extends StatefulWidget {
@@ -983,106 +2909,273 @@ class _PassengerPersonalDataState extends State<PassengerPersonalData> {
           controller: controller,
           autofocus: true,
           textInputAction: TextInputAction.done,
-          decoration: InputDecoration(labelText: title, border: const OutlineInputBorder()),
+          decoration: InputDecoration(
+            labelText: title,
+            border: const OutlineInputBorder(),
+          ),
           onSubmitted: (_) => Navigator.of(context).pop(controller.text.trim()),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
-          FilledButton(onPressed: () => Navigator.of(context).pop(controller.text.trim()), child: const Text('Salvar')),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(controller.text.trim()),
+            child: const Text('Salvar'),
+          ),
         ],
       ),
     );
     controller.dispose();
-    if (result != null && result.isNotEmpty) setState(() => _data[title] = result);
+    if (result != null && result.isNotEmpty)
+      setState(() => _data[title] = result);
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        backgroundColor: Colors.white,
-        body: Container(
-          color: Colors.white,
-          child: Material(
-          color: Colors.white,
-          child: Column(children: [
+    backgroundColor: Colors.white,
+    body: Container(
+      color: Colors.white,
+      child: Material(
+        color: Colors.white,
+        child: Column(
+          children: [
             const PassengerHeader(),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(22, 8, 22, 18),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                IconButton(
-                  tooltip: 'Voltar',
-                  onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.arrow_back, color: darkGreen, size: 28),
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          tooltip: 'Voltar',
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: const Icon(
+                            Icons.arrow_back,
+                            color: darkGreen,
+                            size: 28,
+                          ),
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                        ),
+                        const SizedBox(width: 10),
+                        const Text(
+                          'Dados pessoais',
+                          style: TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.w700,
+                            color: darkGreen,
+                            decoration: TextDecoration.none,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
+                    PersonalDataTile(
+                      icon: Icons.person_outline,
+                      title: 'Nome completo',
+                      value: _data['Nome completo']!,
+                      onSaved: (value) =>
+                          setState(() => _data['Nome completo'] = value),
+                    ),
+                    PersonalDataTile(
+                      icon: Icons.phone_outlined,
+                      title: 'Telefone',
+                      value: _data['Telefone']!,
+                      onSaved: (value) =>
+                          setState(() => _data['Telefone'] = value),
+                    ),
+                    PersonalDataTile(
+                      icon: Icons.mail_outline,
+                      title: 'E-mail',
+                      value: _data['E-mail']!,
+                      onSaved: (value) =>
+                          setState(() => _data['E-mail'] = value),
+                    ),
+                    PersonalDataTile(
+                      icon: Icons.badge_outlined,
+                      title: 'CPF',
+                      value: _data['CPF']!,
+                      onSaved: (value) => setState(() => _data['CPF'] = value),
+                    ),
+                    PersonalDataTile(
+                      icon: Icons.calendar_month_outlined,
+                      title: 'Data de nascimento',
+                      value: _data['Data de nascimento']!,
+                      onSaved: (value) =>
+                          setState(() => _data['Data de nascimento'] = value),
+                    ),
+                    PersonalDataTile(
+                      icon: Icons.location_on_outlined,
+                      title: 'Endereço',
+                      value: _data['Endereço']!,
+                      onSaved: (value) =>
+                          setState(() => _data['Endereço'] = value),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 10),
-                const Text('Dados pessoais', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: darkGreen, decoration: TextDecoration.none)),
-              ]),
-              const SizedBox(height: 18),
-              PersonalDataTile(icon: Icons.person_outline, title: 'Nome completo', value: _data['Nome completo']!, onSaved: (value) => setState(() => _data['Nome completo'] = value)),
-              PersonalDataTile(icon: Icons.phone_outlined, title: 'Telefone', value: _data['Telefone']!, onSaved: (value) => setState(() => _data['Telefone'] = value)),
-              PersonalDataTile(icon: Icons.mail_outline, title: 'E-mail', value: _data['E-mail']!, onSaved: (value) => setState(() => _data['E-mail'] = value)),
-              PersonalDataTile(icon: Icons.badge_outlined, title: 'CPF', value: _data['CPF']!, onSaved: (value) => setState(() => _data['CPF'] = value)),
-              PersonalDataTile(icon: Icons.calendar_month_outlined, title: 'Data de nascimento', value: _data['Data de nascimento']!, onSaved: (value) => setState(() => _data['Data de nascimento'] = value)),
-              PersonalDataTile(icon: Icons.location_on_outlined, title: 'Endereço', value: _data['Endereço']!, onSaved: (value) => setState(() => _data['Endereço'] = value)),
-                ]),
               ),
             ),
-          ]),
-          ),
-        ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: 3,
-          onDestinationSelected: (value) => Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => PassengerShell(initialIndex: value)), (_) => false),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Início'),
-            NavigationDestination(icon: Icon(Icons.route_outlined), label: 'Viagens'),
-            NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), label: 'Carteira'),
-            NavigationDestination(icon: Icon(Icons.person), label: 'Perfil'),
           ],
         ),
-      );
+      ),
+    ),
+    bottomNavigationBar: NavigationBar(
+      selectedIndex: 3,
+      onDestinationSelected: (value) =>
+          Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(
+              builder: (_) => PassengerShell(initialIndex: value),
+            ),
+            (_) => false,
+          ),
+      destinations: const [
+        NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Início'),
+        NavigationDestination(
+          icon: Icon(Icons.route_outlined),
+          label: 'Viagens',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.account_balance_wallet_outlined),
+          label: 'Carteira',
+        ),
+        NavigationDestination(icon: Icon(Icons.person), label: 'Perfil'),
+      ],
+    ),
+  );
 }
 
 class PassengerPageFrame extends StatelessWidget {
   final String title;
   final Widget child;
-  const PassengerPageFrame({super.key, required this.title, required this.child});
+  const PassengerPageFrame({
+    super.key,
+    required this.title,
+    required this.child,
+  });
   @override
-  Widget build(BuildContext context) => Column(children: [
-        const PassengerHeader(),
-        Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(22, 18, 22, 18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: darkGreen)),
-          const SizedBox(height: 18),
-          child,
-        ]))),
-      ]);
+  Widget build(BuildContext context) => Column(
+    children: [
+      const PassengerHeader(),
+      Expanded(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                  color: darkGreen,
+                ),
+              ),
+              const SizedBox(height: 18),
+              child,
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
 class PassengerHeader extends StatelessWidget {
   const PassengerHeader({super.key});
   @override
-  Widget build(BuildContext context) => SafeArea(bottom: false, child: Container(height: 72, color: Colors.white, alignment: Alignment.center, child: SizedBox(width: 180, height: 42, child: Image.asset('assets/logo_oficial_transparente.png', fit: BoxFit.contain))));
+  Widget build(BuildContext context) => SafeArea(
+    bottom: false,
+    child: Container(
+      height: 72,
+      color: Colors.white,
+      alignment: Alignment.center,
+      child: SizedBox(
+        width: 180,
+        height: 42,
+        child: Image.asset(
+          'assets/logo_oficial_transparente.png',
+          fit: BoxFit.contain,
+        ),
+      ),
+    ),
+  );
 }
 
 class PassengerCard extends StatelessWidget {
-  final IconData icon; final String text;
+  final IconData icon;
+  final String text;
   const PassengerCard({super.key, required this.icon, required this.text});
   @override
-  Widget build(BuildContext context) => Container(padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: const Color(0xFFF2F5F3), borderRadius: BorderRadius.circular(18)), child: Row(children: [Icon(icon, color: darkGreen), const SizedBox(width: 12), Text(text, style: const TextStyle(fontSize: 17, color: Colors.black54))]));
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(18),
+    decoration: BoxDecoration(
+      color: const Color(0xFFF2F5F3),
+      borderRadius: BorderRadius.circular(18),
+    ),
+    child: Row(
+      children: [
+        Icon(icon, color: darkGreen),
+        const SizedBox(width: 12),
+        Text(text, style: const TextStyle(fontSize: 17, color: Colors.black54)),
+      ],
+    ),
+  );
 }
 
 class PassengerListTile extends StatelessWidget {
-  final IconData icon; final String title; final String subtitle;
+  final IconData icon;
+  final String title;
+  final String subtitle;
   final VoidCallback? onTap;
-  const PassengerListTile({super.key, required this.icon, required this.title, required this.subtitle, this.onTap});
+  const PassengerListTile({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    this.onTap,
+  });
   @override
   Widget build(BuildContext context) => GestureDetector(
-        onTap: onTap,
-        child: Container(margin: const EdgeInsets.only(bottom: 8), padding: const EdgeInsets.all(14), decoration: BoxDecoration(border: Border.all(color: Colors.black12), borderRadius: BorderRadius.circular(16)), child: Row(children: [Icon(icon, color: green), const SizedBox(width: 12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)), const SizedBox(height: 3), Text(subtitle, style: const TextStyle(fontSize: 13, color: Colors.black54))])), const Icon(Icons.chevron_right, color: Colors.black45)])),
-      );
+    onTap: onTap,
+    child: Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.black12),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, color: green),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  subtitle,
+                  style: const TextStyle(fontSize: 13, color: Colors.black54),
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right, color: Colors.black45),
+        ],
+      ),
+    ),
+  );
 }
 
 class PersonalDataTile extends StatefulWidget {
@@ -1090,51 +3183,132 @@ class PersonalDataTile extends StatefulWidget {
   final String title;
   final String value;
   final ValueChanged<String> onSaved;
-  const PersonalDataTile({super.key, required this.icon, required this.title, required this.value, required this.onSaved});
+  const PersonalDataTile({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.value,
+    required this.onSaved,
+  });
   @override
   State<PersonalDataTile> createState() => _PersonalDataTileState();
 }
 
 class _PersonalDataTileState extends State<PersonalDataTile> {
-  late final TextEditingController controller = TextEditingController(text: widget.value);
+  late final TextEditingController controller = TextEditingController(
+    text: widget.value,
+  );
   @override
-  void dispose() { controller.dispose(); super.dispose(); }
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.only(bottom: 9),
-        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-        decoration: BoxDecoration(border: Border.all(color: Colors.black12), borderRadius: BorderRadius.circular(14)),
-        child: Row(children: [
-          Icon(widget.icon, color: green, size: 25),
-          const SizedBox(width: 12),
-          Expanded(child: TextField(
+    margin: const EdgeInsets.only(bottom: 9),
+    padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+    decoration: BoxDecoration(
+      border: Border.all(color: Colors.black12),
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Row(
+      children: [
+        Icon(widget.icon, color: green, size: 25),
+        const SizedBox(width: 12),
+        Expanded(
+          child: TextField(
             controller: controller,
             keyboardType: _keyboardType,
             inputFormatters: _formatters,
             onChanged: widget.onSaved,
-            style: const TextStyle(fontSize: 15, color: Colors.black87, fontWeight: FontWeight.w400),
+            style: const TextStyle(
+              fontSize: 15,
+              color: Colors.black87,
+              fontWeight: FontWeight.w400,
+            ),
             decoration: InputDecoration(
               labelText: widget.title,
-              labelStyle: const TextStyle(fontSize: 15, color: Colors.black54, fontWeight: FontWeight.w400),
-              floatingLabelStyle: const TextStyle(fontSize: 15, color: darkGreen, fontWeight: FontWeight.w400),
+              labelStyle: const TextStyle(
+                fontSize: 15,
+                color: Colors.black54,
+                fontWeight: FontWeight.w400,
+              ),
+              floatingLabelStyle: const TextStyle(
+                fontSize: 15,
+                color: darkGreen,
+                fontWeight: FontWeight.w400,
+              ),
               hintText: _hint,
               errorText: _error,
-              suffixIcon: _isValid ? const Icon(Icons.check_circle, color: green) : null,
+              suffixIcon: _isValid
+                  ? const Icon(Icons.check_circle, color: green)
+                  : null,
               isDense: true,
               border: InputBorder.none,
               focusedBorder: InputBorder.none,
               enabledBorder: InputBorder.none,
             ),
-          )),
-        ]),
-      );
+          ),
+        ),
+      ],
+    ),
+  );
 
-  TextInputType get _keyboardType { if (widget.title == 'E-mail') return TextInputType.emailAddress; if (widget.title == 'Telefone' || widget.title == 'CPF' || widget.title == 'Data de nascimento') return TextInputType.number; return TextInputType.text; }
-  List<TextInputFormatter> get _formatters { if (widget.title == 'Telefone') return [DigitsMaskFormatter(mask: '(##) #####-####')]; if (widget.title == 'CPF') return [DigitsMaskFormatter(mask: '###.###.###-##')]; if (widget.title == 'Data de nascimento') return [DigitsMaskFormatter(mask: '##/##/####')]; return const []; }
-  String? get _hint { if (widget.title == 'Telefone') return '(00) 00000-0000'; if (widget.title == 'CPF') return '000.000.000-00'; if (widget.title == 'Data de nascimento') return 'DD/MM/AAAA'; return null; }
-  bool get _isValid { final value = controller.text.trim(); if (value.isEmpty) return false; if (widget.title == 'Telefone' || widget.title == 'CPF') return value.replaceAll(RegExp(r'\D'), '').length == 11; if (widget.title == 'E-mail') return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value); if (widget.title == 'Data de nascimento') { final parts = value.split('/'); if (parts.length != 3) return false; final day = int.tryParse(parts[0]); final month = int.tryParse(parts[1]); final year = int.tryParse(parts[2]); if (day == null || month == null || year == null) return false; final date = DateTime(year, month, day); return date.year == year && date.month == month && date.day == day; } return value.length >= 2; }
-  String? get _error { if (controller.text.isEmpty || _isValid) return null; if (widget.title == 'Telefone') return 'Digite um telefone válido'; if (widget.title == 'CPF') return 'Digite um CPF válido'; if (widget.title == 'E-mail') return 'Digite um e-mail válido'; if (widget.title == 'Data de nascimento') return 'Digite uma data válida'; return 'Preencha este campo'; }
+  TextInputType get _keyboardType {
+    if (widget.title == 'E-mail') return TextInputType.emailAddress;
+    if (widget.title == 'Telefone' ||
+        widget.title == 'CPF' ||
+        widget.title == 'Data de nascimento')
+      return TextInputType.number;
+    return TextInputType.text;
+  }
+
+  List<TextInputFormatter> get _formatters {
+    if (widget.title == 'Telefone')
+      return [DigitsMaskFormatter(mask: '(##) #####-####')];
+    if (widget.title == 'CPF')
+      return [DigitsMaskFormatter(mask: '###.###.###-##')];
+    if (widget.title == 'Data de nascimento')
+      return [DigitsMaskFormatter(mask: '##/##/####')];
+    return const [];
+  }
+
+  String? get _hint {
+    if (widget.title == 'Telefone') return '(00) 00000-0000';
+    if (widget.title == 'CPF') return '000.000.000-00';
+    if (widget.title == 'Data de nascimento') return 'DD/MM/AAAA';
+    return null;
+  }
+
+  bool get _isValid {
+    final value = controller.text.trim();
+    if (value.isEmpty) return false;
+    if (widget.title == 'Telefone' || widget.title == 'CPF')
+      return value.replaceAll(RegExp(r'\D'), '').length == 11;
+    if (widget.title == 'E-mail')
+      return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value);
+    if (widget.title == 'Data de nascimento') {
+      final parts = value.split('/');
+      if (parts.length != 3) return false;
+      final day = int.tryParse(parts[0]);
+      final month = int.tryParse(parts[1]);
+      final year = int.tryParse(parts[2]);
+      if (day == null || month == null || year == null) return false;
+      final date = DateTime(year, month, day);
+      return date.year == year && date.month == month && date.day == day;
+    }
+    return value.length >= 2;
+  }
+
+  String? get _error {
+    if (controller.text.isEmpty || _isValid) return null;
+    if (widget.title == 'Telefone') return 'Digite um telefone válido';
+    if (widget.title == 'CPF') return 'Digite um CPF válido';
+    if (widget.title == 'E-mail') return 'Digite um e-mail válido';
+    if (widget.title == 'Data de nascimento') return 'Digite uma data válida';
+    return 'Preencha este campo';
+  }
 }
 
 class DigitsMaskFormatter extends TextInputFormatter {
@@ -1142,7 +3316,10 @@ class DigitsMaskFormatter extends TextInputFormatter {
   DigitsMaskFormatter({required this.mask});
 
   @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     final digits = newValue.text.replaceAll(RegExp(r'\D'), '');
     final buffer = StringBuffer();
     var index = 0;
@@ -1155,21 +3332,60 @@ class DigitsMaskFormatter extends TextInputFormatter {
       }
     }
     final text = buffer.toString();
-    return TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
+    return TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
   }
 }
 
 class TripCard extends StatelessWidget {
-  final String date; final String from; final String to;
-  const TripCard({super.key, required this.date, required this.from, required this.to});
+  final String date;
+  final String from;
+  final String to;
+  const TripCard({
+    super.key,
+    required this.date,
+    required this.from,
+    required this.to,
+  });
   @override
-  Widget build(BuildContext context) => PassengerListTile(icon: Icons.directions_car_outlined, title: '$from → $to', subtitle: '$date   •   Concluída');
+  Widget build(BuildContext context) => PassengerListTile(
+    icon: Icons.directions_car_outlined,
+    title: '$from → $to',
+    subtitle: '$date   •   Concluída',
+  );
 }
 
 class BalanceCard extends StatelessWidget {
   const BalanceCard({super.key});
   @override
-  Widget build(BuildContext context) => Container(width: double.infinity, padding: const EdgeInsets.all(20), decoration: BoxDecoration(color: darkGreen, borderRadius: BorderRadius.circular(18)), child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Saldo eMove', style: TextStyle(color: Colors.white70, fontSize: 16)), SizedBox(height: 7), Text('R\$ 50,00', style: TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w700))]));
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(20),
+    decoration: BoxDecoration(
+      color: darkGreen,
+      borderRadius: BorderRadius.circular(18),
+    ),
+    child: const Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Saldo eMove',
+          style: TextStyle(color: Colors.white70, fontSize: 16),
+        ),
+        SizedBox(height: 7),
+        Text(
+          'R\$ 50,00',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 30,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class EmoveLogo extends StatelessWidget {
@@ -1180,7 +3396,10 @@ class EmoveLogo extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: width,
     height: height,
-    child: Image.asset('assets/logo_oficial_transparente.png', fit: BoxFit.contain),
+    child: Image.asset(
+      'assets/logo_oficial_transparente.png',
+      fit: BoxFit.contain,
+    ),
   );
 }
 
