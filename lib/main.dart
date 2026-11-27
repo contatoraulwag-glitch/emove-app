@@ -1134,7 +1134,6 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
       ),
     ),
   );
-  );
 
   Widget _paymentOption(String title, String subtitle, IconData icon, String value) {
     final selected = paymentMethod == value;
