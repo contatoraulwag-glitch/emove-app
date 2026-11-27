@@ -940,11 +940,9 @@ class PassengerWallet extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Recarga de saldo estará disponível nesta etapa.',
-                      ),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const PassengerAddBalance(),
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
@@ -1013,6 +1011,150 @@ class PassengerWallet extends StatelessWidget {
       ],
     ),
   );
+}
+
+class PassengerAddBalance extends StatefulWidget {
+  const PassengerAddBalance({super.key});
+
+  @override
+  State<PassengerAddBalance> createState() => _PassengerAddBalanceState();
+}
+
+class _PassengerAddBalanceState extends State<PassengerAddBalance> {
+  final amountController = TextEditingController();
+  int selectedAmount = 0;
+  String paymentMethod = 'Pix';
+
+  @override
+  void dispose() {
+    amountController.dispose();
+    super.dispose();
+  }
+
+  void chooseAmount(int amount) {
+    setState(() {
+      selectedAmount = amount;
+      amountController.text = amount.toStringAsFixed(2).replaceAll('.', ',');
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => PassengerPageFrame(
+    title: 'Adicionar saldo',
+    child: ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: darkGreen,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: const Row(
+            children: [
+              Icon(Icons.account_balance_wallet_outlined, color: green, size: 42),
+              SizedBox(width: 16),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Saldo atual', style: TextStyle(color: Colors.white70, fontSize: 15)),
+                  SizedBox(height: 3),
+                  Text('R\$ 100,00', style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w700)),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        const Text('Quanto você quer adicionar?', style: TextStyle(color: darkGreen, fontSize: 20, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 10),
+        TextField(
+          controller: amountController,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          onChanged: (_) => setState(() => selectedAmount = 0),
+          decoration: InputDecoration(
+            prefixText: 'R\$ ',
+            hintText: '0,00',
+            prefixStyle: const TextStyle(color: darkGreen, fontSize: 22, fontWeight: FontWeight.w700),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: green, width: 2)),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [20, 50, 100].map((amount) => Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: OutlinedButton(
+                onPressed: () => chooseAmount(amount),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: selectedAmount == amount ? const Color(0xFFE7F8EC) : null,
+                  foregroundColor: darkGreen,
+                  side: BorderSide(color: selectedAmount == amount ? green : Colors.black26),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+                ),
+                child: Text('R\$ $amount'),
+              ),
+            ),
+          )).toList(),
+        ),
+        const SizedBox(height: 22),
+        const Text('Forma de pagamento', style: TextStyle(color: darkGreen, fontSize: 20, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 8),
+        _paymentOption('Pix', 'Confirmação imediata', Icons.pix, 'Pix'),
+        const SizedBox(height: 8),
+        _paymentOption('Cartão de crédito', 'Até 12x, conforme seu cartão', Icons.credit_card, 'Cartão'),
+        const SizedBox(height: 24),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () {
+              if (amountController.text.trim().isEmpty) {
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Informe um valor para continuar.')));
+                return;
+              }
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Fluxo de $paymentMethod preparado para simulação.')));
+            },
+            style: ElevatedButton.styleFrom(backgroundColor: darkGreen, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(54), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28))),
+            child: const Text('Continuar', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          ),
+        ),
+        const SizedBox(height: 16),
+        const Row(
+          children: [
+            Icon(Icons.verified_user_outlined, color: green),
+            SizedBox(width: 8),
+            Expanded(child: Text('Pagamento seguro e com proteção de dados.', style: TextStyle(color: Colors.black54))),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  Widget _paymentOption(String title, String subtitle, IconData icon, String value) {
+    final selected = paymentMethod == value;
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: () => setState(() => paymentMethod = value),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: selected ? const Color(0xFFF3FDEB) : Colors.white,
+          border: Border.all(color: selected ? green : Colors.black12, width: selected ? 2 : 1),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: darkGreen),
+            const SizedBox(width: 12),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(color: darkGreen, fontWeight: FontWeight.w700)), Text(subtitle, style: const TextStyle(color: Colors.black54))])),
+            Icon(selected ? Icons.radio_button_checked : Icons.radio_button_off, color: selected ? green : Colors.black38),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class PassengerPaymentMethods extends StatefulWidget {
