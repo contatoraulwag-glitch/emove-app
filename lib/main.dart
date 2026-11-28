@@ -851,6 +851,7 @@ class PassengerTrips extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const PassengerPageFrame(
     title: 'Minhas viagens',
+    showBackButton: false,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -905,6 +906,7 @@ class PassengerWallet extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PassengerPageFrame(
     title: 'Carteira',
+    showBackButton: false,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1345,6 +1347,7 @@ class PassengerProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PassengerPageFrame(
     title: 'Meu perfil',
+    showBackButton: false,
     child: Column(
       children: [
         const CircleAvatar(
@@ -3224,7 +3227,7 @@ class PassengerPageFrame extends StatelessWidget {
     super.key,
     required this.title,
     required this.child,
-    this.showBackButton = false,
+    this.showBackButton = true,
   });
   @override
   Widget build(BuildContext context) => Column(
