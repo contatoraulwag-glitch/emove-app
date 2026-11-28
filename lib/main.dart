@@ -667,7 +667,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                 ),
                 const SizedBox(height: 18),
                 const Text(
-                  'Confirme seu número de telefone',
+                  'Confirmação obrigatória do telefone',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 26,
