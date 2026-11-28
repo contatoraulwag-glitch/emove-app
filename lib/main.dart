@@ -1046,17 +1046,10 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
       bottom: true,
       child: PassengerPageFrame(
         title: 'Adicionar saldo',
+        showBackButton: true,
         child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: IconButton(
-            tooltip: 'Voltar',
-            onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.arrow_back, color: darkGreen),
-          ),
-        ),
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(20),
@@ -3226,10 +3219,12 @@ class _PassengerPersonalDataState extends State<PassengerPersonalData> {
 class PassengerPageFrame extends StatelessWidget {
   final String title;
   final Widget child;
+  final bool showBackButton;
   const PassengerPageFrame({
     super.key,
     required this.title,
     required this.child,
+    this.showBackButton = false,
   });
   @override
   Widget build(BuildContext context) => Column(
@@ -3241,14 +3236,38 @@ class PassengerPageFrame extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w700,
-                  color: darkGreen,
+              if (showBackButton)
+                Row(
+                  children: [
+                    IconButton(
+                      tooltip: 'Voltar',
+                      onPressed: () => Navigator.of(context).pop(),
+                      icon: const Icon(Icons.arrow_back, color: darkGreen),
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: const TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w700,
+                          color: darkGreen,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              else
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                    color: darkGreen,
+                  ),
                 ),
-              ),
               const SizedBox(height: 18),
               child,
             ],
