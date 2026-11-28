@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 const green = Color(0xFF0BBF72);
 const darkGreen = Color(0xFF003E2F);
+final ValueNotifier<String?> profileImagePath = ValueNotifier<String?>(null);
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -629,6 +630,25 @@ class _LoginScreenState extends State<LoginScreen> {
   );
 }
 
+class _ProfileNavIcon extends StatelessWidget {
+  final String? path;
+  final bool selected;
+  const _ProfileNavIcon({this.path, this.selected = false});
+  @override
+  Widget build(BuildContext context) => CircleAvatar(
+    radius: 12,
+    backgroundColor: const Color(0xFFD9F5E3),
+    backgroundImage: path == null ? null : FileImage(File(path!)),
+    child: path == null
+        ? Icon(
+            selected ? Icons.person : Icons.person_outline,
+            size: 19,
+            color: darkGreen,
+          )
+        : null,
+  );
+}
+
 class PassengerShell extends StatefulWidget {
   final int initialIndex;
   const PassengerShell({super.key, this.initialIndex = 0});
@@ -691,7 +711,7 @@ class _PassengerShellState extends State<PassengerShell> {
       selectedIndex: index,
       onDestinationSelected: (value) => setState(() => index = value),
       indicatorColor: green.withValues(alpha: .14),
-      destinations: const [
+      destinations: [
         NavigationDestination(
           icon: Icon(Icons.home_outlined),
           selectedIcon: Icon(Icons.home),
@@ -708,8 +728,15 @@ class _PassengerShellState extends State<PassengerShell> {
           label: 'Carteira',
         ),
         NavigationDestination(
-          icon: Icon(Icons.person_outline),
-          selectedIcon: Icon(Icons.person),
+          icon: ValueListenableBuilder<String?>(
+            valueListenable: profileImagePath,
+            builder: (_, path, __) => _ProfileNavIcon(path: path),
+          ),
+          selectedIcon: ValueListenableBuilder<String?>(
+            valueListenable: profileImagePath,
+            builder: (_, path, __) =>
+                _ProfileNavIcon(path: path, selected: true),
+          ),
           label: 'Perfil',
         ),
       ],
@@ -1616,7 +1643,10 @@ class _PassengerProfileState extends State<PassengerProfile> {
     );
     if (choice == null) return;
     final image = await picker.pickImage(source: choice, imageQuality: 85);
-    if (image != null && mounted) setState(() => profileImage = image);
+    if (image != null && mounted) {
+      setState(() => profileImage = image);
+      profileImagePath.value = image.path;
+    }
   }
 
   @override
@@ -3029,17 +3059,21 @@ class PassengerPrivacy extends StatelessWidget {
         icon: Icons.location_on_outlined,
         title: 'Localização',
         subtitle: 'Usada para melhorar suas corridas',
-        onTap: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (_) => const PassengerPermissions())),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerPermissionDetail.location(),
+          ),
+        ),
       ),
       SecurityTile(
         icon: Icons.notifications_none,
         title: 'Notificações',
         subtitle: 'Alertas de viagens e segurança',
-        onTap: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (_) => const PassengerPermissions())),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerPermissionDetail.notifications(),
+          ),
+        ),
       ),
       SecurityTile(
         icon: Icons.storage_outlined,
@@ -3199,6 +3233,96 @@ class PassengerDevices extends StatelessWidget {
     ],
   );
 }
+
+class PassengerPermissionDetail extends StatefulWidget {
+  final Permission permission;
+  final bool location;
+  const PassengerPermissionDetail.location({super.key})
+    : permission = Permission.location,
+      location = true;
+  const PassengerPermissionDetail.notifications({super.key})
+    : permission = Permission.notification,
+      location = false;
+  @override
+  State<PassengerPermissionDetail> createState() =>
+      _PassengerPermissionDetailState();
+}
+
+class _PassengerPermissionDetailState extends State<PassengerPermissionDetail> {
+  PermissionStatus? status;
+  @override
+  void initState() {
+    super.initState();
+    _refresh();
+  }
+
+  Future<void> _refresh() async {
+    final value = await widget.permission.status;
+    if (mounted) setState(() => status = value);
+  }
+
+  String get label => status == null || status!.isDenied
+      ? 'Não permitida'
+      : status!.isPermanentlyDenied
+      ? 'Bloqueada'
+      : 'Permitida';
+  Future<void> _request() async {
+    final value = await widget.permission.request();
+    if (value.isPermanentlyDenied) await AppSettings.openAppSettings();
+    await _refresh();
+  }
+
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: widget.location ? 'Localização' : 'Notificações',
+    subtitle: widget.location
+        ? 'Controle o acesso à sua localização'
+        : 'Controle os alertas do eMove',
+    children: [
+      SecurityTile(
+        icon: widget.location
+            ? Icons.location_on_outlined
+            : Icons.notifications_none,
+        title: widget.location
+            ? 'Permissão de localização'
+            : 'Permitir notificações',
+        subtitle: label,
+        onTap: _request,
+      ),
+      if (widget.location)
+        SecurityTile(
+          icon: Icons.gps_fixed,
+          title: 'Localização precisa',
+          subtitle: 'Ajuste essa opção nas configurações do Android',
+          onTap: () async {
+            await AppSettings.openAppSettings();
+          },
+        ),
+      if (!widget.location) ...[
+        SecurityTile(
+          icon: Icons.route_outlined,
+          title: 'Alertas de viagens',
+          subtitle: 'Atualizações sobre suas viagens',
+          onTap: _noop,
+        ),
+        SecurityTile(
+          icon: Icons.shield_outlined,
+          title: 'Alertas de segurança',
+          subtitle: 'Avisos importantes da sua conta',
+          onTap: _noop,
+        ),
+        SecurityTile(
+          icon: Icons.local_offer_outlined,
+          title: 'Ofertas e novidades',
+          subtitle: 'Novidades do eMove',
+          onTap: _noop,
+        ),
+      ],
+    ],
+  );
+}
+
+void _noop() {}
 
 class PassengerPermissions extends StatefulWidget {
   const PassengerPermissions({super.key});
@@ -3636,8 +3760,7 @@ class _PassengerPersonalDataState extends State<PassengerPersonalData> {
                           setState(() => _data['Endereço'] = value),
                     ),
                     const SizedBox(height: 18),
-                    SizedBox(
-                      width: double.infinity,
+                    Center(
                       child: ElevatedButton.icon(
                         onPressed: () =>
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -3650,7 +3773,7 @@ class _PassengerPersonalDataState extends State<PassengerPersonalData> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: green,
                           foregroundColor: Colors.white,
-                          minimumSize: const Size.fromHeight(52),
+                          minimumSize: const Size(150, 46),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(26),
                           ),
