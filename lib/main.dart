@@ -978,16 +978,19 @@ class PassengerWallet extends StatelessWidget {
         const SizedBox(height: 10),
         const PassengerListTile(
           icon: Icons.directions_car_outlined,
+          iconColor: Color(0xFF0BBF72),
           title: 'Viagem',
           subtitle: '20 de jan de 2025   - R\$ 18,90',
         ),
         const PassengerListTile(
           icon: Icons.add_circle_outline,
+          iconColor: Color(0xFF1789D5),
           title: 'Recarga de saldo',
           subtitle: '20 de jan de 2025   + R\$ 100,00',
         ),
         const PassengerListTile(
           icon: Icons.directions_car_outlined,
+          iconColor: Color(0xFFF08A24),
           title: 'Viagem',
           subtitle: '19 de jan de 2025   - R\$ 24,50',
         ),
@@ -1140,7 +1143,11 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
                 ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Informe um valor para continuar.')));
                 return;
               }
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Fluxo de $paymentMethod preparado para simulação.')));
+              if (paymentMethod == 'Pix') {
+                Navigator.of(context).push(MaterialPageRoute(builder: (_) => PassengerPixQr(amount: amountController.text)));
+              } else {
+                Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerPaymentMethods()));
+              }
             },
             style: ElevatedButton.styleFrom(backgroundColor: darkGreen, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(54), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28))),
             child: const Text('Continuar', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
@@ -1185,6 +1192,51 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
   }
 }
 
+class PassengerPixQr extends StatelessWidget {
+  final String amount;
+  const PassengerPixQr({super.key, required this.amount});
+
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    selectedIndex: 2,
+    title: 'Pagamento via Pix',
+    subtitle: 'Escaneie o QR Code usando o app do seu banco',
+    children: [
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: const Color(0xFFE7F8EC),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Column(
+          children: [
+            Container(
+              width: 230,
+              height: 230,
+              color: Colors.white,
+              alignment: Alignment.center,
+              child: const Icon(Icons.qr_code_2, size: 210, color: Colors.black),
+            ),
+            const SizedBox(height: 18),
+            Text('R\$ ${amount.isEmpty ? '0,00' : amount}', style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: darkGreen)),
+            const SizedBox(height: 14),
+            const Chip(
+              avatar: Icon(Icons.hourglass_empty, color: darkGreen),
+              label: Text('Aguardando pagamento'),
+              backgroundColor: Color(0xFFBDF2C5),
+            ),
+            const SizedBox(height: 12),
+            const Text('QR Code demonstrativo — não realiza pagamentos reais', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54)),
+          ],
+        ),
+      ),
+      const SizedBox(height: 14),
+      Center(child: TextButton.icon(onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Código Pix fictício copiado.'))), icon: const Icon(Icons.copy, color: darkGreen), label: const Text('Copiar código Pix', style: TextStyle(color: darkGreen)))),
+    ],
+  );
+}
+
 class PassengerPaymentMethods extends StatefulWidget {
   const PassengerPaymentMethods({super.key});
   @override
@@ -1198,6 +1250,8 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
   final expiry = TextEditingController();
   final cvv = TextEditingController();
   bool pixEnabled = false;
+  String cardBrand = '';
+  bool hasSavedCard = true;
   @override
   void dispose() {
     cardNumber.dispose();
@@ -1219,6 +1273,7 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
       );
       return;
     }
+    setState(() => hasSavedCard = true);
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
@@ -1231,13 +1286,16 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
     String label,
     TextEditingController controller, {
     TextInputType? type,
+    ValueChanged<String>? onChanged,
   }) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
     child: TextField(
       controller: controller,
       keyboardType: type,
+      onChanged: onChanged,
       decoration: InputDecoration(
         labelText: label,
+        suffixText: label == 'Número do cartão' && cardBrand.isNotEmpty ? cardBrand : null,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       ),
     ),
@@ -1263,7 +1321,10 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
             ),
           ),
           const SizedBox(height: 16),
-          field('Número do cartão', cardNumber, type: TextInputType.number),
+          field('Número do cartão', cardNumber, type: TextInputType.number, onChanged: (value) {
+            final digits = value.replaceAll(RegExp(r'\D'), '');
+            setState(() => cardBrand = digits.startsWith('4') ? 'Visa' : (digits.startsWith(RegExp(r'[2345]')) ? 'Mastercard' : ''));
+          }),
           field('Nome no cartão', cardName),
           Row(
             children: [
@@ -1303,7 +1364,7 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
       SecurityTile(
         icon: Icons.credit_card,
         title: 'Cartão principal',
-        subtitle: '•••• 4567  •  Válido até 12/28',
+        subtitle: hasSavedCard ? '•••• 4567  •  Válido até 12/28' : 'Nenhum cartão cadastrado',
         onTap: openCardForm,
       ),
       const SizedBox(height: 10),
@@ -1315,6 +1376,15 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
           style: TextStyle(color: darkGreen),
         ),
       ),
+      if (hasSavedCard)
+        TextButton.icon(
+          onPressed: () async {
+            final confirm = await showDialog<bool>(context: context, builder: (context) => AlertDialog(title: const Text('Excluir cartão?'), content: const Text('O cartão salvo será removido deste dispositivo.'), actions: [TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')), FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Excluir'))]));
+            if (confirm == true) setState(() => hasSavedCard = false);
+          },
+          icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
+          label: const Text('Excluir cartão', style: TextStyle(color: Colors.redAccent)),
+        ),
       const SizedBox(height: 20),
       const Text(
         'Outras formas de pagamento',
@@ -2665,10 +2735,7 @@ class PassengerPrivacy extends StatelessWidget {
         subtitle: 'Usada para melhorar suas corridas',
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (_) => const PassengerSettingPage(
-              title: 'Localização',
-              items: ['Permissão de localização', 'Localização precisa'],
-            ),
+            builder: (_) => const PassengerPermissions(),
           ),
         ),
       ),
@@ -2678,15 +2745,7 @@ class PassengerPrivacy extends StatelessWidget {
         subtitle: 'Alertas de viagens e segurança',
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (_) => const PassengerSettingPage(
-              title: 'Notificações',
-              items: [
-                'Permitir notificações',
-                'Alertas de viagens',
-                'Alertas de segurança',
-                'Ofertas e novidades',
-              ],
-            ),
+            builder: (_) => const PassengerPermissions(),
           ),
         ),
       ),
@@ -2714,18 +2773,43 @@ class PassengerPrivacy extends StatelessWidget {
         subtitle: 'Leia como protegemos suas informações',
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (_) => const PassengerSettingPage(
-              title: 'Política de privacidade',
-              items: [
-                'Resumo',
-                'Quais dados coletamos',
-                'Como usamos seus dados',
-                'Seus direitos',
-              ],
-            ),
+            builder: (_) => const PassengerPrivacyPolicy(),
           ),
         ),
       ),
+    ],
+  );
+}
+
+class PassengerPrivacyPolicy extends StatelessWidget {
+  const PassengerPrivacyPolicy({super.key});
+  static const heading = TextStyle(color: green, fontSize: 18, fontWeight: FontWeight.w700);
+  static const body = TextStyle(color: Colors.black87, height: 1.45, fontSize: 15);
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Política de privacidade',
+    subtitle: 'Como cuidamos dos seus dados',
+    children: const [
+      Text('Resumo', style: heading),
+      Text('A eMove coleta apenas os dados necessários para oferecer viagens, proteger sua conta, processar pagamentos e melhorar o aplicativo.', style: body),
+      SizedBox(height: 16),
+      Text('Quais dados coletamos', style: heading),
+      Text('Podemos coletar nome, telefone, e-mail, localização autorizada, informações de viagens, dados de pagamento processados por empresas especializadas e informações técnicas do aparelho.', style: body),
+      SizedBox(height: 16),
+      Text('Como usamos seus dados', style: heading),
+      Text('Usamos os dados para criar sua conta, permitir viagens, calcular rotas e tarifas, processar pagamentos, enviar alertas, prevenir fraudes e oferecer suporte.', style: body),
+      SizedBox(height: 16),
+      Text('Localização e notificações', style: heading),
+      Text('A localização e as notificações dependem da autorização do sistema do celular. Você pode permitir, negar ou alterar essas permissões nas configurações do aparelho.', style: body),
+      SizedBox(height: 16),
+      Text('Compartilhamento e segurança', style: heading),
+      Text('Não vendemos seus dados. O compartilhamento ocorre somente quando necessário para pagamentos, tecnologia, segurança ou cumprimento de obrigações legais. Adotamos medidas para proteger as informações contra acesso indevido.', style: body),
+      SizedBox(height: 16),
+      Text('Seus direitos', style: heading),
+      Text('Você pode solicitar acesso, correção, exclusão, informações sobre o uso dos dados e revogar permissões concedidas ao aplicativo, respeitadas as limitações legais.', style: body),
+      SizedBox(height: 16),
+      Text('Alterações e contato', style: heading),
+      Text('Esta política poderá ser atualizada. Em caso de dúvidas, fale com o suporte disponível no aplicativo.', style: body),
     ],
   );
 }
@@ -3328,12 +3412,14 @@ class PassengerListTile extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback? onTap;
+  final Color? iconColor;
   const PassengerListTile({
     super.key,
     required this.icon,
     required this.title,
     required this.subtitle,
     this.onTap,
+    this.iconColor,
   });
   @override
   Widget build(BuildContext context) => GestureDetector(
@@ -3347,7 +3433,7 @@ class PassengerListTile extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(icon, color: green),
+          Icon(icon, color: iconColor ?? green),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
