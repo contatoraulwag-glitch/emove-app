@@ -2221,15 +2221,9 @@ class PassengerAccountSecurity extends StatelessWidget {
         icon: Icons.verified_user_outlined,
         title: 'Verificação em duas etapas',
         subtitle: 'Adicione uma camada extra de proteção',
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => const PassengerSubpage(
-              title: 'Verificação em duas etapas',
-              subtitle: 'Adicione uma camada extra de proteção',
-              children: [],
-            ),
-          ),
-        ),
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerTwoStep())),
       ),
       _HelpFlowTile(
         icon: Icons.devices_outlined,
