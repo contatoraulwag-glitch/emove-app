@@ -1308,6 +1308,7 @@ class PassengerPixQr extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PassengerSubpage(
     selectedIndex: 2,
+    allowScroll: false,
     title: 'Pagamento via Pix',
     subtitle: 'Escaneie o QR Code usando o app do seu banco',
     children: [
@@ -1583,18 +1584,64 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
   );
 }
 
-class PassengerProfile extends StatelessWidget {
+class PassengerProfile extends StatefulWidget {
   const PassengerProfile({super.key});
+  @override
+  State<PassengerProfile> createState() => _PassengerProfileState();
+}
+
+class _PassengerProfileState extends State<PassengerProfile> {
+  XFile? profileImage;
+  final picker = ImagePicker();
+
+  Future<void> _chooseImage() async {
+    final choice = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (_) => SafeArea(
+        child: Wrap(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined, color: green),
+              title: const Text('Escolher da galeria'),
+              onTap: () => Navigator.pop(context, ImageSource.gallery),
+            ),
+            ListTile(
+              leading: const Icon(Icons.camera_alt_outlined, color: green),
+              title: const Text('Tirar uma foto'),
+              onTap: () => Navigator.pop(context, ImageSource.camera),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (choice == null) return;
+    final image = await picker.pickImage(source: choice, imageQuality: 85);
+    if (image != null && mounted) setState(() => profileImage = image);
+  }
+
   @override
   Widget build(BuildContext context) => PassengerPageFrame(
     title: 'Meu perfil',
     showBackButton: false,
     child: Column(
       children: [
-        const CircleAvatar(
-          radius: 38,
-          backgroundColor: Color(0xFFD9F5E3),
-          child: Icon(Icons.person, size: 42, color: darkGreen),
+        GestureDetector(
+          onTap: _chooseImage,
+          child: CircleAvatar(
+            radius: 42,
+            backgroundColor: const Color(0xFFD9F5E3),
+            backgroundImage: profileImage == null
+                ? null
+                : FileImage(File(profileImage!.path)),
+            child: profileImage == null
+                ? const Icon(Icons.person, size: 42, color: darkGreen)
+                : null,
+          ),
+        ),
+        TextButton.icon(
+          onPressed: _chooseImage,
+          icon: const Icon(Icons.edit, color: green),
+          label: const Text('Alterar foto', style: TextStyle(color: green)),
         ),
         const SizedBox(height: 10),
         const Text(
@@ -2706,7 +2753,7 @@ class PassengerTerms extends StatelessWidget {
       ),
       SizedBox(height: 16),
       Text(
-        'Última atualização: [inserir data]',
+        'Última atualização: 01/01/2027',
         style: TextStyle(color: Colors.black54, fontSize: 13),
       ),
     ],
@@ -3086,15 +3133,44 @@ class _PrivacySupportButton extends StatelessWidget {
   Widget build(BuildContext context) => ElevatedButton.icon(
     onPressed: () => Navigator.of(
       context,
-    ).push(MaterialPageRoute(builder: (_) => const PassengerSupport())),
+    ).push(MaterialPageRoute(builder: (_) => const PassengerSupportOptions())),
     icon: const Icon(Icons.support_agent_outlined),
-    label: const Text('Entrar em contato com o suporte'),
+    label: const Text('Falar com o suporte'),
     style: ElevatedButton.styleFrom(
       backgroundColor: green,
       foregroundColor: Colors.white,
       minimumSize: const Size.fromHeight(52),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
     ),
+  );
+}
+
+class PassengerSupportOptions extends StatelessWidget {
+  const PassengerSupportOptions({super.key});
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Falar com o suporte',
+    subtitle: 'Escolha como deseja entrar em contato',
+    children: [
+      SecurityTile(
+        icon: Icons.chat_outlined,
+        title: 'WhatsApp',
+        subtitle: 'Atendimento rápido pelo WhatsApp',
+        onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('O número do WhatsApp será configurado em breve.'),
+          ),
+        ),
+      ),
+      SecurityTile(
+        icon: Icons.email_outlined,
+        title: 'E-mail',
+        subtitle: 'Envie uma mensagem com anexo',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerSupport())),
+      ),
+    ],
   );
 }
 
@@ -3229,12 +3305,14 @@ class PassengerSubpage extends StatelessWidget {
   final String subtitle;
   final List<Widget> children;
   final int selectedIndex;
+  final bool allowScroll;
   const PassengerSubpage({
     super.key,
     required this.title,
     required this.subtitle,
     required this.children,
     this.selectedIndex = 3,
+    this.allowScroll = true,
   });
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -3245,6 +3323,9 @@ class PassengerSubpage extends StatelessWidget {
           const PassengerHeader(),
           Expanded(
             child: SingleChildScrollView(
+              physics: allowScroll
+                  ? null
+                  : const NeverScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(22, 8, 22, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
