@@ -3340,7 +3340,7 @@ class _PassengerPermissionDetailState extends State<PassengerPermissionDetail> {
           icon: Icons.local_offer_outlined,
           title: 'Ofertas e novidades',
           subtitle: 'Novidades do eMove',
-          onTap: _noop,
+          onTap: () {},
         ),
       ],
     ],
