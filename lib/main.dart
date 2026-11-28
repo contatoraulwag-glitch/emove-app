@@ -642,9 +642,12 @@ class PhoneVerificationScreen extends StatefulWidget {
 class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
   int step = 0;
   final code = TextEditingController();
+  final phone = TextEditingController();
+  String confirmedPhone = '';
   @override
   void dispose() {
     code.dispose();
+    phone.dispose();
     super.dispose();
   }
 
@@ -686,18 +689,33 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                const Text(
-                  '(**) *****-1234',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: darkGreen,
+                TextField(
+                  controller: phone,
+                  keyboardType: TextInputType.phone,
+                  decoration: const InputDecoration(
+                    labelText: 'Número de telefone',
+                    hintText: '(00) 00000-0000',
+                    prefixIcon: Icon(Icons.phone_outlined),
+                    border: OutlineInputBorder(),
                   ),
                 ),
                 const Spacer(),
                 ElevatedButton(
-                  onPressed: () => setState(() => step = 1),
+                  onPressed: () {
+                    final digits = phone.text.replaceAll(RegExp(r'\D'), '');
+                    if (digits.length < 10) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Digite um telefone válido.'),
+                        ),
+                      );
+                      return;
+                    }
+                    setState(() {
+                      confirmedPhone = phone.text.trim();
+                      step = 1;
+                    });
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: green,
                     foregroundColor: Colors.white,
