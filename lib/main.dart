@@ -3086,16 +3086,177 @@ class PassengerPrivacy extends StatelessWidget {
         subtitle: 'Escolha como usamos seus dados',
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (_) => const PassengerSettingPage(
-              title: 'Dados e personalização',
-              items: [
-                'Histórico de viagens',
-                'Sugestões personalizadas',
-                'Dados de diagnóstico',
-                'Compartilhamento para melhorias',
-              ],
-            ),
+            builder: (_) => const PassengerDataPersonalization(),
           ),
+        ),
+      ),
+    ],
+  );
+}
+
+class PassengerDataPersonalization extends StatelessWidget {
+  const PassengerDataPersonalization({super.key});
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Dados e personalização',
+    subtitle: 'Escolha como seus dados são usados no eMove',
+    children: [
+      SecurityTile(
+        icon: Icons.route_outlined,
+        title: 'Histórico de viagens',
+        subtitle: 'Consulte suas viagens anteriores',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerTripHistory())),
+      ),
+      SecurityTile(
+        icon: Icons.auto_awesome_outlined,
+        title: 'Sugestões personalizadas',
+        subtitle: 'Recomendações de destinos e horários',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerPreferenceDetail.suggestions(),
+          ),
+        ),
+      ),
+      SecurityTile(
+        icon: Icons.bug_report_outlined,
+        title: 'Dados de diagnóstico',
+        subtitle: 'Ajude a melhorar a estabilidade do app',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerPreferenceDetail.diagnostics(),
+          ),
+        ),
+      ),
+      SecurityTile(
+        icon: Icons.insights_outlined,
+        title: 'Compartilhamento para melhorias',
+        subtitle: 'Dados agregados para aperfeiçoar o eMove',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const PassengerPreferenceDetail.improvements(),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+class PassengerTripHistory extends StatelessWidget {
+  const PassengerTripHistory({super.key});
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Histórico de viagens',
+    subtitle: 'Consulte suas viagens anteriores',
+    children: [
+      const PassengerListTile(
+        icon: Icons.directions_car_outlined,
+        title: 'Casa → Shopping Ibirapuera',
+        subtitle: '20 de jan. de 2025 • R\$ 18,90',
+      ),
+      const PassengerListTile(
+        icon: Icons.directions_car_outlined,
+        title: 'Trabalho → Aeroporto',
+        subtitle: '19 de jan. de 2025 • R\$ 24,50',
+      ),
+      const PassengerListTile(
+        icon: Icons.directions_car_outlined,
+        title: 'Faculdade → Casa',
+        subtitle: '18 de jan. de 2025 • R\$ 15,00',
+      ),
+      const SizedBox(height: 8),
+      const Text(
+        'O histórico ajuda você a consultar viagens e comprovantes. Alguns registros podem ser mantidos pelo período necessário para segurança, suporte e obrigações legais.',
+        style: TextStyle(color: Colors.black54, height: 1.4),
+      ),
+      const SizedBox(height: 16),
+      OutlinedButton(
+        onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('O histórico local foi limpo.')),
+        ),
+        child: const Text('Limpar histórico local'),
+      ),
+    ],
+  );
+}
+
+class PassengerPreferenceDetail extends StatefulWidget {
+  final String title;
+  final String subtitle;
+  final String description;
+  final IconData icon;
+  final bool initialValue;
+  const PassengerPreferenceDetail.suggestions({super.key})
+    : title = 'Sugestões personalizadas',
+      subtitle = 'Controle as recomendações do eMove',
+      description =
+          'Quando ativado, o eMove poderá usar informações de uso para apresentar sugestões de destinos e horários mais relevantes.',
+      icon = Icons.auto_awesome_outlined,
+      initialValue = true;
+  const PassengerPreferenceDetail.diagnostics({super.key})
+    : title = 'Dados de diagnóstico',
+      subtitle = 'Ajude a melhorar o aplicativo',
+      description =
+          'Esses dados ajudam a identificar erros e melhorar a estabilidade do eMove. Não incluem mensagens nem dados completos de pagamento.',
+      icon = Icons.bug_report_outlined,
+      initialValue = true;
+  const PassengerPreferenceDetail.improvements({super.key})
+    : title = 'Compartilhamento para melhorias',
+      subtitle = 'Aperfeiçoe a experiência eMove',
+      description =
+          'Informações agregadas ou anonimizadas podem ser analisadas para melhorar produtos, telas e serviços.',
+      icon = Icons.insights_outlined,
+      initialValue = false;
+  @override
+  State<PassengerPreferenceDetail> createState() =>
+      _PassengerPreferenceDetailState();
+}
+
+class _PassengerPreferenceDetailState extends State<PassengerPreferenceDetail> {
+  late bool value = widget.initialValue;
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: widget.title,
+    subtitle: widget.subtitle,
+    children: [
+      Icon(widget.icon, color: green, size: 54),
+      const SizedBox(height: 14),
+      Card(
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: const BorderSide(color: Colors.black12),
+        ),
+        child: SwitchListTile.adaptive(
+          title: Text(widget.title),
+          subtitle: Text(value ? 'Ativado' : 'Desativado'),
+          value: value,
+          activeColor: green,
+          onChanged: (v) => setState(() => value = v),
+        ),
+      ),
+      const SizedBox(height: 14),
+      Text(
+        widget.description,
+        style: const TextStyle(color: Colors.black54, height: 1.45),
+      ),
+      const SizedBox(height: 20),
+      ElevatedButton(
+        onPressed: () => ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Preferência salva.'))),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: green,
+          foregroundColor: Colors.white,
+        ),
+        child: const Text('Salvar preferência'),
+      ),
+      TextButton(
+        onPressed: () => setState(() => value = widget.initialValue),
+        child: const Text(
+          'Restaurar configuração padrão',
+          style: TextStyle(color: green),
         ),
       ),
     ],
