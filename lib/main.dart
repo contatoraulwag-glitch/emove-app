@@ -1087,14 +1087,22 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           onChanged: (_) => setState(() => selectedAmount = 0),
           decoration: InputDecoration(
-            prefix: const Text(
-              'R\$ ',
-              style: TextStyle(
-                color: darkGreen,
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
+            prefixIcon: const Padding(
+              padding: EdgeInsets.only(left: 16, right: 8),
+              child: Align(
+                widthFactor: 1,
+                alignment: Alignment.center,
+                child: Text(
+                  'R\$',
+                  style: TextStyle(
+                    color: darkGreen,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
             ),
+            prefixIconConstraints: const BoxConstraints(minWidth: 58),
             hintText: '0,00',
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
             focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: green, width: 2)),
