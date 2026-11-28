@@ -3374,17 +3374,34 @@ class PassengerSupportOptions extends StatelessWidget {
   );
 }
 
-class PassengerTwoStep extends StatelessWidget {
+class PassengerTwoStep extends StatefulWidget {
   const PassengerTwoStep({super.key});
   @override
-  Widget build(BuildContext context) => PassengerSettingPage(
-    title: 'Verificação em duas etapas',
-    items: const [
-      'Ativar verificação em duas etapas',
-      'Código por SMS',
-      'Código por e-mail',
-    ],
+  State<PassengerTwoStep> createState() => _PassengerTwoStepState();
+}
+
+class _PassengerTwoStepState extends State<PassengerTwoStep> {
+  int step = 0;
+  String method = 'SMS';
+  final code = TextEditingController();
+  @override
+  void dispose() { code.dispose(); super.dispose(); }
+
+  Widget action(String label, VoidCallback onPressed) => SizedBox(
+    width: double.infinity,
+    child: ElevatedButton(onPressed: onPressed, style: ElevatedButton.styleFrom(backgroundColor: green, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(50)), child: Text(label)),
   );
+
+  @override
+  Widget build(BuildContext context) {
+    if (step == 0) return PassengerSubpage(title: 'Verificação em duas etapas', subtitle: 'Adicione uma camada extra de proteção', children: [const Icon(Icons.security_outlined, color: green, size: 72), const SizedBox(height: 18), const Text('A verificação em duas etapas ajuda a proteger sua conta mesmo que sua senha seja descoberta.', style: TextStyle(fontSize: 16, height: 1.45)), const SizedBox(height: 24), action('Ativar verificação em duas etapas', () => setState(() => step = 1))]);
+    if (step == 1) return PassengerSubpage(title: 'Escolher método', subtitle: 'Como deseja receber o código?', children: [RadioListTile(value: 'SMS', groupValue: method, activeColor: green, title: const Text('Código por SMS'), subtitle: const Text('Enviar para (**) *****-1234'), onChanged: (v) => setState(() => method = v!)), RadioListTile(value: 'E-mail', groupValue: method, activeColor: green, title: const Text('Código por e-mail'), subtitle: const Text('Enviar para r****@email.com'), onChanged: (v) => setState(() => method = v!)), const SizedBox(height: 18), action('Continuar', () => setState(() => step = 2))]);
+    if (step == 2) return PassengerSubpage(title: 'Confirmar contato', subtitle: 'Confira o destino do código', children: [Icon(method == 'SMS' ? Icons.sms_outlined : Icons.email_outlined, color: green, size: 60), const SizedBox(height: 16), Text(method == 'SMS' ? 'Enviaremos um código para (**) *****-1234.' : 'Enviaremos um código para r****@email.com.', style: const TextStyle(fontSize: 16, height: 1.4)), const SizedBox(height: 24), action('Enviar código', () => setState(() => step = 3))]);
+    if (step == 3) return PassengerSubpage(title: 'Digitar código', subtitle: 'Informe o código de 6 dígitos', children: [TextField(controller: code, keyboardType: TextInputType.number, maxLength: 6, textAlign: TextAlign.center, decoration: const InputDecoration(labelText: 'Código de verificação', border: OutlineInputBorder())), const Text('Código de demonstração: use qualquer sequência de 6 dígitos.', style: TextStyle(color: Colors.black54)), const SizedBox(height: 16), action('Verificar código', () => code.text.length == 6 ? setState(() => step = 4) : ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Digite os 6 dígitos.')))), TextButton(onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Novo código enviado na simulação.'))), child: const Text('Reenviar código', style: TextStyle(color: green))) ]);
+    if (step == 4) return PassengerSubpage(title: 'Verificação concluída', subtitle: 'Sua conta está mais protegida', children: [const Icon(Icons.verified_user_outlined, color: green, size: 76), const SizedBox(height: 16), const Text('A verificação em duas etapas foi ativada com sucesso.', textAlign: TextAlign.center, style: TextStyle(fontSize: 17, height: 1.4)), const SizedBox(height: 24), action('Continuar', () => setState(() => step = 5))]);
+    if (step == 5) return PassengerSubpage(title: 'Códigos de recuperação', subtitle: 'Guarde estes códigos em local seguro', children: [const Text('Use um código reserva caso não consiga acessar seu SMS ou e-mail.', style: TextStyle(height: 1.4)), const SizedBox(height: 16), Container(width: double.infinity, padding: const EdgeInsets.all(16), decoration: BoxDecoration(color: const Color(0xFFE7F8EC), borderRadius: BorderRadius.circular(14)), child: const Text('EMV-4821\nKQZ-7390\nRTP-1056\nNLC-8642', textAlign: TextAlign.center, style: TextStyle(fontSize: 20, letterSpacing: 2, height: 1.8, color: darkGreen))), const SizedBox(height: 16), action('Copiar códigos', () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Códigos copiados na simulação.')))), TextButton(onPressed: () => setState(() => step = 6), child: const Text('Gerenciar proteção', style: TextStyle(color: green))) ]);
+    return PassengerSubpage(title: 'Gerenciar proteção', subtitle: 'Controle sua verificação em duas etapas', children: [SecurityTile(icon: Icons.swap_horiz, title: 'Alterar método', subtitle: 'Trocar SMS por e-mail ou vice-versa', onTap: () => setState(() => step = 1)), SecurityTile(icon: Icons.refresh, title: 'Gerar novos códigos', subtitle: 'Substituir os códigos de recuperação', onTap: () => setState(() => step = 5)), SecurityTile(icon: Icons.lock_open_outlined, title: 'Desativar verificação', subtitle: 'Remover a proteção adicional da conta', onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Desativação disponível após confirmação.')))]);
+  }
 }
 
 class PassengerDevices extends StatelessWidget {
