@@ -276,6 +276,40 @@ class RegistrationScreen extends StatefulWidget {
 
 class _RegistrationScreenState extends State<RegistrationScreen> {
   bool obscure = true, accepted = false;
+  final name = TextEditingController();
+  final phone = TextEditingController();
+  final email = TextEditingController();
+  final password = TextEditingController();
+  @override
+  void dispose() {
+    name.dispose();
+    phone.dispose();
+    email.dispose();
+    password.dispose();
+    super.dispose();
+  }
+
+  void submit() {
+    if (name.text.trim().isEmpty ||
+        phone.text.replaceAll(RegExp(r'\D'), '').length < 10 ||
+        email.text.trim().isEmpty ||
+        password.text.length < 6) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Preencha todos os campos obrigatórios corretamente.'),
+        ),
+      );
+      return;
+    }
+    if (!accepted) return;
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(
+        builder: (_) => PhoneVerificationScreen(phone: phone.text.trim()),
+      ),
+      (_) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -313,36 +347,44 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 style: TextStyle(color: Colors.black54),
               ),
               const SizedBox(height: 20),
-              const TextField(
+              TextField(
+                controller: name,
                 decoration: InputDecoration(
-                  labelText: 'Nome completo',
+                  labelText: 'Nome completo *',
+                  labelStyle: TextStyle(color: Colors.redAccent),
                   prefixIcon: Icon(Icons.person_outline),
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 12),
-              const TextField(
+              TextField(
+                controller: phone,
                 keyboardType: TextInputType.phone,
                 decoration: InputDecoration(
-                  labelText: 'Telefone',
+                  labelText: 'Telefone *',
+                  labelStyle: TextStyle(color: Colors.redAccent),
                   prefixIcon: Icon(Icons.phone_outlined),
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 12),
-              const TextField(
+              TextField(
+                controller: email,
                 keyboardType: TextInputType.emailAddress,
                 decoration: InputDecoration(
-                  labelText: 'E-mail',
+                  labelText: 'E-mail *',
+                  labelStyle: TextStyle(color: Colors.redAccent),
                   prefixIcon: Icon(Icons.mail_outline),
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 12),
               TextField(
+                controller: password,
                 obscureText: obscure,
                 decoration: InputDecoration(
-                  labelText: 'Senha',
+                  labelText: 'Senha *',
+                  labelStyle: const TextStyle(color: Colors.redAccent),
                   prefixIcon: const Icon(Icons.lock_outline),
                   suffixIcon: IconButton(
                     onPressed: () => setState(() => obscure = !obscure),
@@ -367,14 +409,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               ),
               const SizedBox(height: 8),
               FilledButton(
-                onPressed: accepted
-                    ? () => Navigator.of(context).pushAndRemoveUntil(
-                        MaterialPageRoute(
-                          builder: (_) => const PhoneVerificationScreen(),
-                        ),
-                        (_) => false,
-                      )
-                    : null,
+                onPressed: submit,
                 style: FilledButton.styleFrom(
                   backgroundColor: green,
                   minimumSize: const Size.fromHeight(50),
@@ -633,7 +668,8 @@ class _LoginScreenState extends State<LoginScreen> {
 }
 
 class PhoneVerificationScreen extends StatefulWidget {
-  const PhoneVerificationScreen({super.key});
+  final String phone;
+  const PhoneVerificationScreen({super.key, this.phone = ''});
   @override
   State<PhoneVerificationScreen> createState() =>
       _PhoneVerificationScreenState();
@@ -642,12 +678,13 @@ class PhoneVerificationScreen extends StatefulWidget {
 class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
   int step = 0;
   final code = TextEditingController();
-  final phone = TextEditingController();
-  String confirmedPhone = '';
+  final codeDigits = List.generate(6, (_) => TextEditingController());
   @override
   void dispose() {
     code.dispose();
-    phone.dispose();
+    for (final controller in codeDigits) {
+      controller.dispose();
+    }
     super.dispose();
   }
 
@@ -689,33 +726,18 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                TextField(
-                  controller: phone,
-                  keyboardType: TextInputType.phone,
-                  decoration: const InputDecoration(
-                    labelText: 'Número de telefone',
-                    hintText: '(00) 00000-0000',
-                    prefixIcon: Icon(Icons.phone_outlined),
-                    border: OutlineInputBorder(),
+                Text(
+                  widget.phone.isEmpty ? '(**) *****-1234' : widget.phone,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: darkGreen,
                   ),
                 ),
                 const Spacer(),
                 ElevatedButton(
-                  onPressed: () {
-                    final digits = phone.text.replaceAll(RegExp(r'\D'), '');
-                    if (digits.length < 10) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Digite um telefone válido.'),
-                        ),
-                      );
-                      return;
-                    }
-                    setState(() {
-                      confirmedPhone = phone.text.trim();
-                      step = 1;
-                    });
-                  },
+                  onPressed: () => setState(() => step = 1),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: green,
                     foregroundColor: Colors.white,
@@ -757,15 +779,43 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                 style: TextStyle(color: Colors.black54),
               ),
               const SizedBox(height: 22),
-              TextField(
-                controller: code,
-                keyboardType: TextInputType.number,
-                maxLength: 6,
-                textAlign: TextAlign.center,
-                decoration: const InputDecoration(
-                  labelText: 'Código de confirmação',
-                  border: OutlineInputBorder(),
-                ),
+              Row(
+                children: [
+                  for (var i = 0; i < 6; i++) ...[
+                    Expanded(
+                      child: TextField(
+                        controller: codeDigits[i],
+                        keyboardType: TextInputType.number,
+                        maxLength: 1,
+                        textAlign: TextAlign.center,
+                        decoration: const InputDecoration(
+                          counterText: '',
+                          border: OutlineInputBorder(),
+                        ),
+                        onChanged: (value) {
+                          code.text = codeDigits
+                              .map((item) => item.text)
+                              .join();
+                          if (value.isNotEmpty && i < 5)
+                            FocusScope.of(context).nextFocus();
+                        },
+                      ),
+                    ),
+                    if (i == 2)
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 4),
+                        child: Text(
+                          '-',
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w700,
+                            color: darkGreen,
+                          ),
+                        ),
+                      ),
+                    if (i != 2 && i != 5) const SizedBox(width: 5),
+                  ],
+                ],
               ),
               const Spacer(),
               ElevatedButton(
