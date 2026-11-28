@@ -1087,9 +1087,15 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           onChanged: (_) => setState(() => selectedAmount = 0),
           decoration: InputDecoration(
-            prefixText: 'R\$ ',
+            prefix: const Text(
+              'R\$ ',
+              style: TextStyle(
+                color: darkGreen,
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             hintText: '0,00',
-            prefixStyle: const TextStyle(color: darkGreen, fontSize: 22, fontWeight: FontWeight.w700),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
             focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: green, width: 2)),
           ),
@@ -1098,16 +1104,20 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
         Row(
           children: [20, 50, 100].map((amount) => Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: EdgeInsets.only(right: amount == 100 ? 0 : 8),
               child: OutlinedButton(
                 onPressed: () => chooseAmount(amount),
                 style: OutlinedButton.styleFrom(
                   backgroundColor: selectedAmount == amount ? const Color(0xFFE7F8EC) : null,
                   foregroundColor: darkGreen,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
                   side: BorderSide(color: selectedAmount == amount ? green : Colors.black26),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
                 ),
-                child: Text('R\$ $amount'),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('R\$ $amount', maxLines: 1, softWrap: false),
+                ),
               ),
             ),
           )).toList(),
