@@ -2656,7 +2656,7 @@ class PassengerTerms extends StatelessWidget {
   Widget build(BuildContext context) => PassengerSubpage(
     title: 'Termos de uso',
     subtitle: 'Condições para utilizar o eMove',
-    children: const [
+    children: [
       Text('1. Aceitação', style: heading),
       Text(
         'Ao criar uma conta ou utilizar o eMove, você concorda com estes Termos de uso. Caso não concorde, não utilize os serviços do aplicativo.',
@@ -3040,7 +3040,7 @@ class PassengerPrivacyPolicy extends StatelessWidget {
   Widget build(BuildContext context) => PassengerSubpage(
     title: 'Política de privacidade',
     subtitle: 'Como cuidamos dos seus dados',
-    children: const [
+    children: [
       Text('Resumo', style: heading),
       Text(
         'A eMove coleta apenas os dados necessários para oferecer viagens, proteger sua conta, processar pagamentos e melhorar o aplicativo.',
@@ -3082,7 +3082,27 @@ class PassengerPrivacyPolicy extends StatelessWidget {
         'Esta política poderá ser atualizada. Em caso de dúvidas, fale com o suporte disponível no aplicativo.',
         style: body,
       ),
+      SizedBox(height: 22),
+      SizedBox(width: double.infinity, child: _PrivacySupportButton()),
     ],
+  );
+}
+
+class _PrivacySupportButton extends StatelessWidget {
+  const _PrivacySupportButton();
+  @override
+  Widget build(BuildContext context) => ElevatedButton.icon(
+    onPressed: () => Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const PassengerSupport())),
+    icon: const Icon(Icons.support_agent_outlined),
+    label: const Text('Entrar em contato com o suporte'),
+    style: ElevatedButton.styleFrom(
+      backgroundColor: green,
+      foregroundColor: Colors.white,
+      minimumSize: const Size.fromHeight(52),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+    ),
   );
 }
 
@@ -3541,6 +3561,28 @@ class _PassengerPersonalDataState extends State<PassengerPersonalData> {
                       value: _data['Endereço']!,
                       onSaved: (value) =>
                           setState(() => _data['Endereço'] = value),
+                    ),
+                    const SizedBox(height: 18),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: () =>
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Dados pessoais salvos.'),
+                              ),
+                            ),
+                        icon: const Icon(Icons.save_outlined),
+                        label: const Text('Salvar'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: green,
+                          foregroundColor: Colors.white,
+                          minimumSize: const Size.fromHeight(52),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(26),
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
