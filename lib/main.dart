@@ -1041,11 +1041,22 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Colors.white,
-    body: PassengerPageFrame(
-      title: 'Adicionar saldo',
-      child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+    body: SafeArea(
+      top: false,
+      bottom: true,
+      child: PassengerPageFrame(
+        title: 'Adicionar saldo',
+        child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: IconButton(
+            tooltip: 'Voltar',
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.arrow_back, color: darkGreen),
+          ),
+        ),
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(20),
@@ -1130,7 +1141,8 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
             Expanded(child: Text('Pagamento seguro e com proteção de dados.', style: TextStyle(color: Colors.black54))),
           ],
         ),
-      ],
+        ],
+        ),
       ),
     ),
   );
