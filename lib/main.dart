@@ -1341,7 +1341,7 @@ class PassengerPixQr extends StatelessWidget {
     children: [
       Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: const Color(0xFFE7F8EC),
           borderRadius: BorderRadius.circular(20),
@@ -1349,32 +1349,32 @@ class PassengerPixQr extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              width: 230,
-              height: 230,
+              width: 158,
+              height: 158,
               color: Colors.white,
               alignment: Alignment.center,
               child: const Icon(
                 Icons.qr_code_2,
-                size: 210,
+                size: 145,
                 color: Colors.black,
               ),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 6),
             Text(
               'R\$ ${amount.isEmpty ? '0,00' : amount}',
               style: const TextStyle(
-                fontSize: 30,
+                fontSize: 24,
                 fontWeight: FontWeight.w700,
                 color: darkGreen,
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 6),
             const Chip(
               avatar: Icon(Icons.hourglass_empty, color: darkGreen),
               label: Text('Aguardando pagamento'),
               backgroundColor: Color(0xFFBDF2C5),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 5),
             const Text(
               'QR Code demonstrativo — não realiza pagamentos reais',
               textAlign: TextAlign.center,
@@ -1383,7 +1383,7 @@ class PassengerPixQr extends StatelessWidget {
           ],
         ),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: 4),
       Center(
         child: TextButton.icon(
           onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
@@ -1714,7 +1714,12 @@ class _PassengerProfileState extends State<PassengerProfile> {
         const SizedBox(height: 18),
         TextButton.icon(
           onPressed: () => Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(builder: (_) => const SplashScreen()),
+            MaterialPageRoute(
+              builder: (_) {
+                profileImagePath.value = null;
+                return const SplashScreen();
+              },
+            ),
             (_) => false,
           ),
           icon: const Icon(Icons.logout, color: Colors.redAccent),
@@ -3250,6 +3255,8 @@ class PassengerPermissionDetail extends StatefulWidget {
 
 class _PassengerPermissionDetailState extends State<PassengerPermissionDetail> {
   PermissionStatus? status;
+  bool tripAlerts = true;
+  bool securityAlerts = true;
   @override
   void initState() {
     super.initState();
@@ -3299,17 +3306,35 @@ class _PassengerPermissionDetailState extends State<PassengerPermissionDetail> {
           },
         ),
       if (!widget.location) ...[
-        SecurityTile(
-          icon: Icons.route_outlined,
-          title: 'Alertas de viagens',
-          subtitle: 'Atualizações sobre suas viagens',
-          onTap: _noop,
+        Card(
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: const BorderSide(color: Colors.black12),
+          ),
+          child: SwitchListTile.adaptive(
+            secondary: const Icon(Icons.route_outlined, color: green),
+            title: const Text('Alertas de viagens'),
+            subtitle: const Text('Atualizações sobre suas viagens'),
+            value: tripAlerts,
+            activeColor: green,
+            onChanged: (value) => setState(() => tripAlerts = value),
+          ),
         ),
-        SecurityTile(
-          icon: Icons.shield_outlined,
-          title: 'Alertas de segurança',
-          subtitle: 'Avisos importantes da sua conta',
-          onTap: _noop,
+        Card(
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: const BorderSide(color: Colors.black12),
+          ),
+          child: SwitchListTile.adaptive(
+            secondary: const Icon(Icons.shield_outlined, color: green),
+            title: const Text('Alertas de segurança'),
+            subtitle: const Text('Avisos importantes da sua conta'),
+            value: securityAlerts,
+            activeColor: green,
+            onChanged: (value) => setState(() => securityAlerts = value),
+          ),
         ),
         SecurityTile(
           icon: Icons.local_offer_outlined,
@@ -3321,8 +3346,6 @@ class _PassengerPermissionDetailState extends State<PassengerPermissionDetail> {
     ],
   );
 }
-
-void _noop() {}
 
 class PassengerPermissions extends StatefulWidget {
   const PassengerPermissions({super.key});
