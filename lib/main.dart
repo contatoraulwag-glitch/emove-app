@@ -290,7 +290,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   }
 
   void submit() {
-    final incomplete = name.text.trim().isEmpty ||
+    final incomplete =
+        name.text.trim().isEmpty ||
         phone.text.replaceAll(RegExp(r'\D'), '').length < 10 ||
         email.text.trim().isEmpty ||
         password.text.length < 6;
@@ -690,12 +691,11 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
       return Scaffold(
         backgroundColor: Colors.white,
         body: SafeArea(
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(22),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Spacer(),
                 const Icon(
                   Icons.phone_android_outlined,
                   color: green,
@@ -731,7 +731,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                     color: darkGreen,
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(height: 28),
                 ElevatedButton(
                   onPressed: () => setState(() => step = 1),
                   style: ElevatedButton.styleFrom(
@@ -751,12 +751,12 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(22),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Spacer(),
+              const SizedBox(height: 28),
               const Icon(Icons.verified_outlined, color: green, size: 68),
               const SizedBox(height: 18),
               const Text(
