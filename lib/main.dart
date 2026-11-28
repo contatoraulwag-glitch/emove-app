@@ -1053,121 +1053,210 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
         title: 'Adicionar saldo',
         showBackButton: true,
         child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: darkGreen,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: const Row(
-            children: [
-              Icon(Icons.account_balance_wallet_outlined, color: green, size: 42),
-              SizedBox(width: 16),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: darkGreen,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Row(
                 children: [
-                  Text('Saldo atual', style: TextStyle(color: Colors.white70, fontSize: 15)),
-                  SizedBox(height: 3),
-                  Text('R\$ 100,00', style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w700)),
+                  Icon(
+                    Icons.account_balance_wallet_outlined,
+                    color: green,
+                    size: 42,
+                  ),
+                  SizedBox(width: 16),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Saldo atual',
+                        style: TextStyle(color: Colors.white70, fontSize: 15),
+                      ),
+                      SizedBox(height: 3),
+                      Text(
+                        'R\$ 100,00',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 28,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 20),
-        const Text('Quanto você quer adicionar?', style: TextStyle(color: darkGreen, fontSize: 20, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 10),
-        TextField(
-          controller: amountController,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          onChanged: (_) => setState(() => selectedAmount = 0),
-          decoration: InputDecoration(
-            prefixIcon: const Padding(
-              padding: EdgeInsets.only(left: 16, right: 8),
-              child: Align(
-                widthFactor: 1,
-                alignment: Alignment.center,
-                child: Text(
-                  'R\$',
-                  style: TextStyle(
-                    color: darkGreen,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              'Quanto você quer adicionar?',
+              style: TextStyle(
+                color: darkGreen,
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: amountController,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              onChanged: (_) => setState(() => selectedAmount = 0),
+              decoration: InputDecoration(
+                prefixIcon: const Padding(
+                  padding: EdgeInsets.only(left: 16, right: 8),
+                  child: Align(
+                    widthFactor: 1,
+                    alignment: Alignment.center,
+                    child: Text(
+                      'R\$',
+                      style: TextStyle(
+                        color: darkGreen,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-            prefixIconConstraints: const BoxConstraints(minWidth: 58),
-            hintText: '0,00',
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: green, width: 2)),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Row(
-          children: [20, 50, 100].map((amount) => Expanded(
-            child: Padding(
-              padding: EdgeInsets.only(right: amount == 100 ? 0 : 8),
-              child: OutlinedButton(
-                onPressed: () => chooseAmount(amount),
-                style: OutlinedButton.styleFrom(
-                  backgroundColor: selectedAmount == amount ? const Color(0xFFE7F8EC) : null,
-                  foregroundColor: darkGreen,
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  side: BorderSide(color: selectedAmount == amount ? green : Colors.black26),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+                prefixIconConstraints: const BoxConstraints(minWidth: 58),
+                hintText: '0,00',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text('R\$ $amount', maxLines: 1, softWrap: false),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: const BorderSide(color: green, width: 2),
                 ),
               ),
             ),
-          )).toList(),
-        ),
-        const SizedBox(height: 22),
-        const Text('Forma de pagamento', style: TextStyle(color: darkGreen, fontSize: 20, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 8),
-        _paymentOption('Pix', 'Confirmação imediata', Icons.pix, 'Pix'),
-        const SizedBox(height: 8),
-        _paymentOption('Cartão de crédito', 'Até 12x, conforme seu cartão', Icons.credit_card, 'Cartão'),
-        const SizedBox(height: 24),
-        SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(
-            onPressed: () {
-              if (amountController.text.trim().isEmpty) {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Informe um valor para continuar.')));
-                return;
-              }
-              if (paymentMethod == 'Pix') {
-                Navigator.of(context).push(MaterialPageRoute(builder: (_) => PassengerPixQr(amount: amountController.text)));
-              } else {
-                Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerPaymentMethods()));
-              }
-            },
-            style: ElevatedButton.styleFrom(backgroundColor: darkGreen, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(54), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28))),
-            child: const Text('Continuar', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-          ),
-        ),
-        const SizedBox(height: 16),
-        const Row(
-          children: [
-            Icon(Icons.verified_user_outlined, color: green),
-            SizedBox(width: 8),
-            Expanded(child: Text('Pagamento seguro e com proteção de dados.', style: TextStyle(color: Colors.black54))),
+            const SizedBox(height: 12),
+            Row(
+              children: [20, 50, 100]
+                  .map(
+                    (amount) => Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.only(right: amount == 100 ? 0 : 8),
+                        child: OutlinedButton(
+                          onPressed: () => chooseAmount(amount),
+                          style: OutlinedButton.styleFrom(
+                            backgroundColor: selectedAmount == amount
+                                ? const Color(0xFFE7F8EC)
+                                : null,
+                            foregroundColor: darkGreen,
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            side: BorderSide(
+                              color: selectedAmount == amount
+                                  ? green
+                                  : Colors.black26,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(22),
+                            ),
+                          ),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              'R\$ $amount',
+                              maxLines: 1,
+                              softWrap: false,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+            const SizedBox(height: 22),
+            const Text(
+              'Forma de pagamento',
+              style: TextStyle(
+                color: darkGreen,
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            _paymentOption('Pix', 'Confirmação imediata', Icons.pix, 'Pix'),
+            const SizedBox(height: 8),
+            _paymentOption(
+              'Cartão de crédito',
+              'Até 12x, conforme seu cartão',
+              Icons.credit_card,
+              'Cartão',
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () {
+                  if (amountController.text.trim().isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Informe um valor para continuar.'),
+                      ),
+                    );
+                    return;
+                  }
+                  if (paymentMethod == 'Pix') {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            PassengerPixQr(amount: amountController.text),
+                      ),
+                    );
+                  } else {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const PassengerPaymentMethods(),
+                      ),
+                    );
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: darkGreen,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(54),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                ),
+                child: const Text(
+                  'Continuar',
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Row(
+              children: [
+                Icon(Icons.verified_user_outlined, color: green),
+                SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Pagamento seguro e com proteção de dados.',
+                    style: TextStyle(color: Colors.black54),
+                  ),
+                ),
+              ],
+            ),
           ],
-        ),
-        ],
         ),
       ),
     ),
   );
 
-  Widget _paymentOption(String title, String subtitle, IconData icon, String value) {
+  Widget _paymentOption(
+    String title,
+    String subtitle,
+    IconData icon,
+    String value,
+  ) {
     final selected = paymentMethod == value;
     return InkWell(
       borderRadius: BorderRadius.circular(16),
@@ -1176,15 +1265,35 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: selected ? const Color(0xFFF3FDEB) : Colors.white,
-          border: Border.all(color: selected ? green : Colors.black12, width: selected ? 2 : 1),
+          border: Border.all(
+            color: selected ? green : Colors.black12,
+            width: selected ? 2 : 1,
+          ),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
           children: [
             Icon(icon, color: darkGreen),
             const SizedBox(width: 12),
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(color: darkGreen, fontWeight: FontWeight.w700)), Text(subtitle, style: const TextStyle(color: Colors.black54))])),
-            Icon(selected ? Icons.radio_button_checked : Icons.radio_button_off, color: selected ? green : Colors.black38),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: darkGreen,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(subtitle, style: const TextStyle(color: Colors.black54)),
+                ],
+              ),
+            ),
+            Icon(
+              selected ? Icons.radio_button_checked : Icons.radio_button_off,
+              color: selected ? green : Colors.black38,
+            ),
           ],
         ),
       ),
@@ -1216,10 +1325,21 @@ class PassengerPixQr extends StatelessWidget {
               height: 230,
               color: Colors.white,
               alignment: Alignment.center,
-              child: const Icon(Icons.qr_code_2, size: 210, color: Colors.black),
+              child: const Icon(
+                Icons.qr_code_2,
+                size: 210,
+                color: Colors.black,
+              ),
             ),
             const SizedBox(height: 18),
-            Text('R\$ ${amount.isEmpty ? '0,00' : amount}', style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: darkGreen)),
+            Text(
+              'R\$ ${amount.isEmpty ? '0,00' : amount}',
+              style: const TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.w700,
+                color: darkGreen,
+              ),
+            ),
             const SizedBox(height: 14),
             const Chip(
               avatar: Icon(Icons.hourglass_empty, color: darkGreen),
@@ -1227,12 +1347,27 @@ class PassengerPixQr extends StatelessWidget {
               backgroundColor: Color(0xFFBDF2C5),
             ),
             const SizedBox(height: 12),
-            const Text('QR Code demonstrativo — não realiza pagamentos reais', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54)),
+            const Text(
+              'QR Code demonstrativo — não realiza pagamentos reais',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.black54),
+            ),
           ],
         ),
       ),
       const SizedBox(height: 14),
-      Center(child: TextButton.icon(onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Código Pix fictício copiado.'))), icon: const Icon(Icons.copy, color: darkGreen), label: const Text('Copiar código Pix', style: TextStyle(color: darkGreen)))),
+      Center(
+        child: TextButton.icon(
+          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Código Pix fictício copiado.')),
+          ),
+          icon: const Icon(Icons.copy, color: darkGreen),
+          label: const Text(
+            'Copiar código Pix',
+            style: TextStyle(color: darkGreen),
+          ),
+        ),
+      ),
     ],
   );
 }
@@ -1295,7 +1430,9 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
       onChanged: onChanged,
       decoration: InputDecoration(
         labelText: label,
-        suffixText: label == 'Número do cartão' && cardBrand.isNotEmpty ? cardBrand : null,
+        suffixText: label == 'Número do cartão' && cardBrand.isNotEmpty
+            ? cardBrand
+            : null,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       ),
     ),
@@ -1321,10 +1458,21 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
             ),
           ),
           const SizedBox(height: 16),
-          field('Número do cartão', cardNumber, type: TextInputType.number, onChanged: (value) {
-            final digits = value.replaceAll(RegExp(r'\D'), '');
-            setState(() => cardBrand = digits.startsWith('4') ? 'Visa' : (digits.startsWith(RegExp(r'[2345]')) ? 'Mastercard' : ''));
-          }),
+          field(
+            'Número do cartão',
+            cardNumber,
+            type: TextInputType.number,
+            onChanged: (value) {
+              final digits = value.replaceAll(RegExp(r'\D'), '');
+              setState(
+                () => cardBrand = digits.startsWith('4')
+                    ? 'Visa'
+                    : (digits.startsWith(RegExp(r'[2345]'))
+                          ? 'Mastercard'
+                          : ''),
+              );
+            },
+          ),
           field('Nome no cartão', cardName),
           Row(
             children: [
@@ -1364,7 +1512,9 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
       SecurityTile(
         icon: Icons.credit_card,
         title: 'Cartão principal',
-        subtitle: hasSavedCard ? '•••• 4567  •  Válido até 12/28' : 'Nenhum cartão cadastrado',
+        subtitle: hasSavedCard
+            ? '•••• 4567  •  Válido até 12/28'
+            : 'Nenhum cartão cadastrado',
         onTap: openCardForm,
       ),
       const SizedBox(height: 10),
@@ -1379,11 +1529,32 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
       if (hasSavedCard)
         TextButton.icon(
           onPressed: () async {
-            final confirm = await showDialog<bool>(context: context, builder: (context) => AlertDialog(title: const Text('Excluir cartão?'), content: const Text('O cartão salvo será removido deste dispositivo.'), actions: [TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')), FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Excluir'))]));
+            final confirm = await showDialog<bool>(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: const Text('Excluir cartão?'),
+                content: const Text(
+                  'O cartão salvo será removido deste dispositivo.',
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: const Text('Cancelar'),
+                  ),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(context, true),
+                    child: const Text('Excluir'),
+                  ),
+                ],
+              ),
+            );
             if (confirm == true) setState(() => hasSavedCard = false);
           },
           icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
-          label: const Text('Excluir cartão', style: TextStyle(color: Colors.redAccent)),
+          label: const Text(
+            'Excluir cartão',
+            style: TextStyle(color: Colors.redAccent),
+          ),
         ),
       const SizedBox(height: 20),
       const Text(
@@ -2452,13 +2623,91 @@ class PassengerAbout extends StatelessWidget {
         icon: Icons.description_outlined,
         title: 'Termos de uso',
         subtitle: 'Leia os termos do eMove',
-        onTap: () {},
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerTerms())),
       ),
       SecurityTile(
         icon: Icons.privacy_tip_outlined,
         title: 'Política de privacidade',
         subtitle: 'Saiba como cuidamos dos seus dados',
-        onTap: () {},
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const PassengerPrivacyPolicy()),
+        ),
+      ),
+    ],
+  );
+}
+
+class PassengerTerms extends StatelessWidget {
+  const PassengerTerms({super.key});
+  static const heading = TextStyle(
+    color: green,
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+  );
+  static const body = TextStyle(
+    color: Colors.black87,
+    height: 1.45,
+    fontSize: 15,
+  );
+
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    title: 'Termos de uso',
+    subtitle: 'Condições para utilizar o eMove',
+    children: const [
+      Text('1. Aceitação', style: heading),
+      Text(
+        'Ao criar uma conta ou utilizar o eMove, você concorda com estes Termos de uso. Caso não concorde, não utilize os serviços do aplicativo.',
+        style: body,
+      ),
+      SizedBox(height: 16),
+      Text('2. Uso do aplicativo', style: heading),
+      Text(
+        'O eMove permite solicitar viagens, acompanhar deslocamentos, consultar informações de pagamento e utilizar recursos relacionados à mobilidade. As funções disponíveis podem variar conforme a região e a etapa do serviço.',
+        style: body,
+      ),
+      SizedBox(height: 16),
+      Text('3. Cadastro e segurança', style: heading),
+      Text(
+        'Você deve fornecer informações verdadeiras, manter seus dados atualizados e proteger o acesso à sua conta. Não compartilhe sua senha ou códigos de segurança.',
+        style: body,
+      ),
+      SizedBox(height: 16),
+      Text('4. Pagamentos', style: heading),
+      Text(
+        'Valores, formas de pagamento e condições serão apresentados antes da confirmação, quando aplicável. Recursos demonstrativos do protótipo não representam cobranças reais.',
+        style: body,
+      ),
+      SizedBox(height: 16),
+      Text('5. Conduta', style: heading),
+      Text(
+        'É proibido utilizar o aplicativo para fraude, ameaças, assédio, atividades ilegais ou qualquer finalidade que prejudique outros usuários, motoristas ou a eMove.',
+        style: body,
+      ),
+      SizedBox(height: 16),
+      Text('6. Disponibilidade', style: heading),
+      Text(
+        'A eMove busca manter o aplicativo disponível e seguro, mas podem ocorrer interrupções para manutenção, atualizações ou por fatores fora do nosso controle.',
+        style: body,
+      ),
+      SizedBox(height: 16),
+      Text('7. Alterações', style: heading),
+      Text(
+        'Estes termos podem ser atualizados para refletir mudanças no aplicativo, nos serviços ou na legislação. Alterações relevantes poderão ser comunicadas no próprio app.',
+        style: body,
+      ),
+      SizedBox(height: 16),
+      Text('8. Suporte', style: heading),
+      Text(
+        'Em caso de dúvida ou problema, utilize o canal de suporte disponível no aplicativo.',
+        style: body,
+      ),
+      SizedBox(height: 16),
+      Text(
+        'Última atualização: [inserir data]',
+        style: TextStyle(color: Colors.black54, fontSize: 13),
       ),
     ],
   );
@@ -2733,21 +2982,17 @@ class PassengerPrivacy extends StatelessWidget {
         icon: Icons.location_on_outlined,
         title: 'Localização',
         subtitle: 'Usada para melhorar suas corridas',
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => const PassengerPermissions(),
-          ),
-        ),
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerPermissions())),
       ),
       SecurityTile(
         icon: Icons.notifications_none,
         title: 'Notificações',
         subtitle: 'Alertas de viagens e segurança',
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => const PassengerPermissions(),
-          ),
-        ),
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerPermissions())),
       ),
       SecurityTile(
         icon: Icons.storage_outlined,
@@ -2772,9 +3017,7 @@ class PassengerPrivacy extends StatelessWidget {
         title: 'Política de privacidade',
         subtitle: 'Leia como protegemos suas informações',
         onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => const PassengerPrivacyPolicy(),
-          ),
+          MaterialPageRoute(builder: (_) => const PassengerPrivacyPolicy()),
         ),
       ),
     ],
@@ -2783,33 +3026,62 @@ class PassengerPrivacy extends StatelessWidget {
 
 class PassengerPrivacyPolicy extends StatelessWidget {
   const PassengerPrivacyPolicy({super.key});
-  static const heading = TextStyle(color: green, fontSize: 18, fontWeight: FontWeight.w700);
-  static const body = TextStyle(color: Colors.black87, height: 1.45, fontSize: 15);
+  static const heading = TextStyle(
+    color: green,
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+  );
+  static const body = TextStyle(
+    color: Colors.black87,
+    height: 1.45,
+    fontSize: 15,
+  );
   @override
   Widget build(BuildContext context) => PassengerSubpage(
     title: 'Política de privacidade',
     subtitle: 'Como cuidamos dos seus dados',
     children: const [
       Text('Resumo', style: heading),
-      Text('A eMove coleta apenas os dados necessários para oferecer viagens, proteger sua conta, processar pagamentos e melhorar o aplicativo.', style: body),
+      Text(
+        'A eMove coleta apenas os dados necessários para oferecer viagens, proteger sua conta, processar pagamentos e melhorar o aplicativo.',
+        style: body,
+      ),
       SizedBox(height: 16),
       Text('Quais dados coletamos', style: heading),
-      Text('Podemos coletar nome, telefone, e-mail, localização autorizada, informações de viagens, dados de pagamento processados por empresas especializadas e informações técnicas do aparelho.', style: body),
+      Text(
+        'Podemos coletar nome, telefone, e-mail, localização autorizada, informações de viagens, dados de pagamento processados por empresas especializadas e informações técnicas do aparelho.',
+        style: body,
+      ),
       SizedBox(height: 16),
       Text('Como usamos seus dados', style: heading),
-      Text('Usamos os dados para criar sua conta, permitir viagens, calcular rotas e tarifas, processar pagamentos, enviar alertas, prevenir fraudes e oferecer suporte.', style: body),
+      Text(
+        'Usamos os dados para criar sua conta, permitir viagens, calcular rotas e tarifas, processar pagamentos, enviar alertas, prevenir fraudes e oferecer suporte.',
+        style: body,
+      ),
       SizedBox(height: 16),
       Text('Localização e notificações', style: heading),
-      Text('A localização e as notificações dependem da autorização do sistema do celular. Você pode permitir, negar ou alterar essas permissões nas configurações do aparelho.', style: body),
+      Text(
+        'A localização e as notificações dependem da autorização do sistema do celular. Você pode permitir, negar ou alterar essas permissões nas configurações do aparelho.',
+        style: body,
+      ),
       SizedBox(height: 16),
       Text('Compartilhamento e segurança', style: heading),
-      Text('Não vendemos seus dados. O compartilhamento ocorre somente quando necessário para pagamentos, tecnologia, segurança ou cumprimento de obrigações legais. Adotamos medidas para proteger as informações contra acesso indevido.', style: body),
+      Text(
+        'Não vendemos seus dados. O compartilhamento ocorre somente quando necessário para pagamentos, tecnologia, segurança ou cumprimento de obrigações legais. Adotamos medidas para proteger as informações contra acesso indevido.',
+        style: body,
+      ),
       SizedBox(height: 16),
       Text('Seus direitos', style: heading),
-      Text('Você pode solicitar acesso, correção, exclusão, informações sobre o uso dos dados e revogar permissões concedidas ao aplicativo, respeitadas as limitações legais.', style: body),
+      Text(
+        'Você pode solicitar acesso, correção, exclusão, informações sobre o uso dos dados e revogar permissões concedidas ao aplicativo, respeitadas as limitações legais.',
+        style: body,
+      ),
       SizedBox(height: 16),
       Text('Alterações e contato', style: heading),
-      Text('Esta política poderá ser atualizada. Em caso de dúvidas, fale com o suporte disponível no aplicativo.', style: body),
+      Text(
+        'Esta política poderá ser atualizada. Em caso de dúvidas, fale com o suporte disponível no aplicativo.',
+        style: body,
+      ),
     ],
   );
 }
