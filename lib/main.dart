@@ -370,7 +370,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 onPressed: accepted
                     ? () => Navigator.of(context).pushAndRemoveUntil(
                         MaterialPageRoute(
-                          builder: (_) => const PassengerShell(),
+                          builder: (_) => const PhoneVerificationScreen(),
                         ),
                         (_) => false,
                       )
@@ -575,7 +575,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 4),
                   FilledButton(
                     onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const PassengerShell()),
+                      MaterialPageRoute(
+                        builder: (_) => const PhoneVerificationScreen(),
+                      ),
                     ),
                     style: FilledButton.styleFrom(
                       backgroundColor: green,
@@ -628,6 +630,164 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     ),
   );
+}
+
+class PhoneVerificationScreen extends StatefulWidget {
+  const PhoneVerificationScreen({super.key});
+  @override
+  State<PhoneVerificationScreen> createState() =>
+      _PhoneVerificationScreenState();
+}
+
+class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
+  int step = 0;
+  final code = TextEditingController();
+  @override
+  void dispose() {
+    code.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (step == 0) {
+      return Scaffold(
+        backgroundColor: Colors.white,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(22),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Spacer(),
+                const Icon(
+                  Icons.phone_android_outlined,
+                  color: green,
+                  size: 72,
+                ),
+                const SizedBox(height: 18),
+                const Text(
+                  'Confirme seu número de telefone',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w700,
+                    color: darkGreen,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Para proteger sua conta, enviaremos um código para o número cadastrado.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.black54,
+                    fontSize: 16,
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                const Text(
+                  '(**) *****-1234',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: darkGreen,
+                  ),
+                ),
+                const Spacer(),
+                ElevatedButton(
+                  onPressed: () => setState(() => step = 1),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: green,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size.fromHeight(52),
+                  ),
+                  child: const Text('Enviar código'),
+                ),
+                const SizedBox(height: 12),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(22),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Spacer(),
+              const Icon(Icons.verified_outlined, color: green, size: 68),
+              const SizedBox(height: 18),
+              const Text(
+                'Digite o código recebido',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 25,
+                  fontWeight: FontWeight.w700,
+                  color: darkGreen,
+                ),
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                'Código de demonstração: use qualquer sequência de 6 dígitos.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.black54),
+              ),
+              const SizedBox(height: 22),
+              TextField(
+                controller: code,
+                keyboardType: TextInputType.number,
+                maxLength: 6,
+                textAlign: TextAlign.center,
+                decoration: const InputDecoration(
+                  labelText: 'Código de confirmação',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const Spacer(),
+              ElevatedButton(
+                onPressed: () {
+                  if (code.text.length == 6) {
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(builder: (_) => const PassengerShell()),
+                      (_) => false,
+                    );
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Digite os 6 dígitos.')),
+                    );
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: green,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(52),
+                ),
+                child: const Text('Confirmar número'),
+              ),
+              TextButton(
+                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Novo código enviado na simulação.'),
+                  ),
+                ),
+                child: const Text(
+                  'Reenviar código',
+                  style: TextStyle(color: green),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _ProfileNavIcon extends StatelessWidget {
@@ -2218,14 +2378,6 @@ class PassengerAccountSecurity extends StatelessWidget {
         ).push(MaterialPageRoute(builder: (_) => const PassengerPassword())),
       ),
       _HelpFlowTile(
-        icon: Icons.verified_user_outlined,
-        title: 'Verificação em duas etapas',
-        subtitle: 'Adicione uma camada extra de proteção',
-        onTap: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (_) => const PassengerTwoStep())),
-      ),
-      _HelpFlowTile(
         icon: Icons.devices_outlined,
         title: 'Dispositivos conectados',
         subtitle: 'Veja onde sua conta está conectada',
@@ -2936,14 +3088,6 @@ class PassengerSecurity extends StatelessWidget {
         onTap: () => Navigator.of(
           context,
         ).push(MaterialPageRoute(builder: (_) => const PassengerPrivacy())),
-      ),
-      SecurityTile(
-        icon: Icons.verified_user_outlined,
-        title: 'Verificação em duas etapas',
-        subtitle: 'Adicione uma camada extra de proteção',
-        onTap: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (_) => const PassengerTwoStep())),
       ),
       SecurityTile(
         icon: Icons.devices_outlined,
