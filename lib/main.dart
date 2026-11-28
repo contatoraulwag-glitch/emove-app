@@ -3012,14 +3012,6 @@ class PassengerPrivacy extends StatelessWidget {
           ),
         ),
       ),
-      SecurityTile(
-        icon: Icons.description_outlined,
-        title: 'Política de privacidade',
-        subtitle: 'Leia como protegemos suas informações',
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const PassengerPrivacyPolicy()),
-        ),
-      ),
     ],
   );
 }
