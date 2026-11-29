@@ -3321,52 +3321,77 @@ class PassengerPrivacy extends StatelessWidget {
   );
 }
 
-class PassengerDataPersonalization extends StatelessWidget {
+class PassengerDataPersonalization extends StatefulWidget {
   const PassengerDataPersonalization({super.key});
+  @override
+  State<PassengerDataPersonalization> createState() =>
+      _PassengerDataPersonalizationState();
+}
+
+class _PassengerDataPersonalizationState
+    extends State<PassengerDataPersonalization> {
+  bool history = true;
+  bool suggestions = true;
+  bool diagnostics = true;
+  bool improvements = false;
+
   @override
   Widget build(BuildContext context) => PassengerSubpage(
     title: 'Dados e personalização',
     subtitle: 'Escolha como seus dados são usados no eMove',
     children: [
-      SecurityTile(
+      const Text(
+        'Gerencie tudo nesta tela. Você pode ativar ou desativar cada opção quando quiser.',
+        style: TextStyle(color: Colors.black54, height: 1.4),
+      ),
+      const SizedBox(height: 12),
+      _dataSwitch(
         icon: Icons.route_outlined,
         title: 'Histórico de viagens',
-        subtitle: 'Consulte suas viagens anteriores',
-        onTap: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (_) => const PassengerTripHistory())),
+        subtitle: 'Salvar e consultar suas viagens anteriores',
+        value: history,
+        onChanged: (value) => setState(() => history = value),
       ),
-      SecurityTile(
+      _dataSwitch(
         icon: Icons.auto_awesome_outlined,
         title: 'Sugestões personalizadas',
-        subtitle: 'Recomendações de destinos e horários',
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => const PassengerPreferenceDetail.suggestions(),
-          ),
-        ),
+        subtitle: 'Receber recomendações de destinos e horários',
+        value: suggestions,
+        onChanged: (value) => setState(() => suggestions = value),
       ),
-      SecurityTile(
+      _dataSwitch(
         icon: Icons.bug_report_outlined,
         title: 'Dados de diagnóstico',
-        subtitle: 'Ajude a melhorar a estabilidade do app',
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => const PassengerPreferenceDetail.diagnostics(),
-          ),
-        ),
+        subtitle: 'Ajudar a melhorar a estabilidade do aplicativo',
+        value: diagnostics,
+        onChanged: (value) => setState(() => diagnostics = value),
       ),
-      SecurityTile(
+      _dataSwitch(
         icon: Icons.insights_outlined,
         title: 'Compartilhamento para melhorias',
-        subtitle: 'Dados agregados para aperfeiçoar o eMove',
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => const PassengerPreferenceDetail.improvements(),
-          ),
-        ),
+        subtitle: 'Usar dados agregados para aperfeiçoar o eMove',
+        value: improvements,
+        onChanged: (value) => setState(() => improvements = value),
       ),
     ],
+  );
+
+  Widget _dataSwitch({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) => Card(
+    margin: const EdgeInsets.only(bottom: 10),
+    child: SwitchListTile(
+      value: value,
+      onChanged: onChanged,
+      activeColor: green,
+      secondary: Icon(icon, color: green),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+      subtitle: Text(subtitle),
+    ),
   );
 }
 
