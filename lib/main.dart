@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'dart:io';
 import 'package:permission_handler/permission_handler.dart';
@@ -306,6 +307,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           duration: Duration(seconds: 2),
         ),
       );
+      if (!kDebugMode) return;
+    }
+    if (!accepted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Aceite os termos para continuar.')),
+      );
+      if (!kDebugMode) return;
     }
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(
