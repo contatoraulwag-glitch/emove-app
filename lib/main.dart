@@ -1314,17 +1314,46 @@ class _PassengerInboxState extends State<PassengerInbox> {
           child: Row(
             children: [
               for (final entry in const [
-                (0, 'Todas'),
-                (1, 'Cx de entrada'),
-                (2, 'Notificações'),
+                (0, 'Todas', false),
+                (1, 'Cx de entrada', true),
+                (2, 'Notificações', false),
               ])
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
-                  child: ChoiceChip(
-                    label: Text(entry.$2),
-                    selected: tab == entry.$1,
-                    selectedColor: green.withValues(alpha: .18),
-                    onSelected: (_) => setState(() => tab = entry.$1),
+                  child: SizedBox(
+                    width: 142,
+                    height: 42,
+                    child: ChoiceChip(
+                      label: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(entry.$2),
+                          if (entry.$3) ...[
+                            const SizedBox(width: 6),
+                            Container(
+                              width: 22,
+                              height: 22,
+                              alignment: Alignment.center,
+                              decoration: const BoxDecoration(
+                                color: Colors.orange,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Text(
+                                '9',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      selected: tab == entry.$1,
+                      selectedColor: green.withValues(alpha: .18),
+                      onSelected: (_) => setState(() => tab = entry.$1),
+                    ),
                   ),
                 ),
             ],
@@ -1335,21 +1364,44 @@ class _PassengerInboxState extends State<PassengerInbox> {
           if (tab == 0 ||
               (tab == 1 && messages[i].$1 == 'texto') ||
               (tab == 2 && messages[i].$1 != 'texto'))
-            Card(
-              margin: const EdgeInsets.only(bottom: 10),
-              color: i == 0 ? const Color(0xFFEAF9F0) : null,
-              child: ListTile(
+            SizedBox(
+              height: 92,
+              child: InkWell(
                 onTap: () => _openMessage(messages[i].$2, messages[i].$3),
-                leading: Icon(messages[i].$4, color: green),
-                title: Text(
-                  messages[i].$2,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
+                child: Row(
+                  children: [
+                    Icon(messages[i].$4, color: green),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            messages[i].$2,
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            messages[i].$3,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    const Text(
+                      'Agora',
+                      style: TextStyle(fontSize: 12, color: Colors.black54),
+                    ),
+                    const SizedBox(width: 5),
+                    const Icon(Icons.chevron_right, color: darkGreen),
+                  ],
                 ),
-                subtitle: Text('${messages[i].$3}\nAgora'),
-                isThreeLine: true,
-                trailing: const Icon(Icons.chevron_right, color: darkGreen),
               ),
             ),
+        const Divider(height: 1),
       ],
     ),
   );
@@ -1390,20 +1442,51 @@ class _PassengerInboxState extends State<PassengerInbox> {
   }
 
   void _openMessage(String title, String text) {
-    showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(title),
-        content: Text(text),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Fechar'),
-          ),
-        ],
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PassengerMessageDetail(title: title, text: text),
       ),
     );
   }
+}
+
+class PassengerMessageDetail extends StatelessWidget {
+  final String title;
+  final String text;
+  const PassengerMessageDetail({
+    super.key,
+    required this.title,
+    required this.text,
+  });
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: const Text('Mensagem'),
+      backgroundColor: Colors.white,
+      foregroundColor: darkGreen,
+    ),
+    body: Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.mail_outline, color: green, size: 48),
+          const SizedBox(height: 20),
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w700,
+              color: darkGreen,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(text, style: const TextStyle(fontSize: 17, height: 1.5)),
+        ],
+      ),
+    ),
+  );
 }
 
 class PassengerTrips extends StatelessWidget {
