@@ -347,11 +347,17 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.black54),
               ),
+              const SizedBox(height: 4),
+              const Text(
+                'Você pode completar estas informações depois.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.black45, fontSize: 12),
+              ),
               const SizedBox(height: 20),
               TextField(
                 controller: name,
                 decoration: InputDecoration(
-                  labelText: 'Nome completo',
+                  labelText: 'Nome completo (opcional)',
                   prefixIcon: Icon(Icons.person_outline),
                   border: OutlineInputBorder(),
                 ),
@@ -361,7 +367,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 controller: phone,
                 keyboardType: TextInputType.phone,
                 decoration: InputDecoration(
-                  labelText: 'Telefone',
+                  labelText: 'Telefone (opcional)',
                   prefixIcon: Icon(Icons.phone_outlined),
                   border: OutlineInputBorder(),
                 ),
@@ -371,7 +377,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 controller: email,
                 keyboardType: TextInputType.emailAddress,
                 decoration: InputDecoration(
-                  labelText: 'E-mail',
+                  labelText: 'E-mail (opcional)',
                   prefixIcon: Icon(Icons.mail_outline),
                   border: OutlineInputBorder(),
                 ),
@@ -381,7 +387,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 controller: password,
                 obscureText: obscure,
                 decoration: InputDecoration(
-                  labelText: 'Senha',
+                  labelText: 'Senha (opcional)',
                   prefixIcon: const Icon(Icons.lock_outline),
                   suffixIcon: IconButton(
                     onPressed: () => setState(() => obscure = !obscure),
