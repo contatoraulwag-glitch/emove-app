@@ -1094,8 +1094,8 @@ class _PassengerHomeState extends State<PassengerHome> {
               ),
             ),
             DraggableScrollableSheet(
-              initialChildSize: .13,
-              minChildSize: .11,
+              initialChildSize: .16,
+              minChildSize: .16,
               maxChildSize: .94,
               snap: true,
               snapSizes: const [.36, .94],
@@ -1127,18 +1127,24 @@ class _PassengerHomeState extends State<PassengerHome> {
                   child: ListView(
                     controller: controller,
                     physics: const ClampingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(22, 10, 22, 24),
+                    padding: EdgeInsets.fromLTRB(
+                      _savedSheetExpanded ? 22 : 0,
+                      10,
+                      _savedSheetExpanded ? 22 : 0,
+                      24,
+                    ),
                     children: [
-                      Center(
-                        child: Container(
-                          width: 42,
-                          height: 5,
-                          decoration: BoxDecoration(
-                            color: Colors.black26,
-                            borderRadius: BorderRadius.circular(5),
+                      if (_savedSheetExpanded)
+                        Center(
+                          child: Container(
+                            width: 42,
+                            height: 5,
+                            decoration: BoxDecoration(
+                              color: Colors.black26,
+                              borderRadius: BorderRadius.circular(5),
+                            ),
                           ),
                         ),
-                      ),
                       if (!_savedSheetExpanded)
                         GestureDetector(
                           onTap: () {
@@ -1150,10 +1156,10 @@ class _PassengerHomeState extends State<PassengerHome> {
                             );
                           },
                           child: Container(
-                            margin: const EdgeInsets.only(top: 6),
+                            margin: const EdgeInsets.only(top: 2),
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 10,
+                              horizontal: 20,
+                              vertical: 14,
                             ),
                             decoration: BoxDecoration(
                               color: darkGreen,
@@ -1168,27 +1174,16 @@ class _PassengerHomeState extends State<PassengerHome> {
                             ),
                             child: Row(
                               children: [
-                                const Text.rich(
-                                  TextSpan(
-                                    children: [
-                                      TextSpan(
-                                        text: 'e',
-                                        style: TextStyle(
-                                          color: green,
-                                          fontSize: 24,
-                                          fontWeight: FontWeight.w800,
-                                        ),
-                                      ),
-                                      TextSpan(
-                                        text: 'Move',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 24,
-                                          fontWeight: FontWeight.w800,
-                                        ),
-                                      ),
-                                    ],
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 2,
                                   ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: const EmoveLogo(width: 72, height: 24),
                                 ),
                                 const SizedBox(width: 10),
                                 const Expanded(
