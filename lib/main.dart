@@ -1103,7 +1103,7 @@ class _PassengerHomeState extends State<PassengerHome> {
               minChildSize: .16,
               maxChildSize: .94,
               snap: true,
-              snapSizes: const [.36, .94],
+              snapSizes: const [.16, .94],
               builder: (context, controller) => Container(
                 clipBehavior: Clip.hardEdge,
                 decoration: _savedSheetExpanded
@@ -1160,7 +1160,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                           onTap: () {
                             setState(() => _savedSheetExpanded = true);
                             _sheetController.animateTo(
-                              .48,
+                              .94,
                               duration: const Duration(milliseconds: 280),
                               curve: Curves.easeOut,
                             );
@@ -1195,7 +1195,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                                   onPressed: () {
                                     setState(() => _savedSheetExpanded = true);
                                     _sheetController.animateTo(
-                                      .48,
+                                      .94,
                                       duration: const Duration(
                                         milliseconds: 280,
                                       ),
@@ -1215,14 +1215,24 @@ class _PassengerHomeState extends State<PassengerHome> {
                           ),
                         ),
                       if (_savedSheetExpanded) ...[
-                        Container(
-                          margin: const EdgeInsets.only(top: 8, bottom: 14),
-                          padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
-                          decoration: const BoxDecoration(
-                            color: darkGreen,
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(18),
-                              bottom: Radius.circular(12),
+                        GestureDetector(
+                          onTap: () {
+                            setState(() => _savedSheetExpanded = false);
+                            _sheetController.animateTo(
+                              .16,
+                              duration: const Duration(milliseconds: 280),
+                              curve: Curves.easeOut,
+                            );
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.only(top: 8, bottom: 14),
+                            padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
+                            decoration: const BoxDecoration(
+                              color: darkGreen,
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(18),
+                                bottom: Radius.circular(12),
+                              ),
                             ),
                           ),
                           child: Row(
