@@ -1097,17 +1097,21 @@ class _PassengerHomeState extends State<PassengerHome> {
               snapSizes: const [.36, .94],
               builder: (context, controller) => Container(
                 clipBehavior: Clip.hardEdge,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black12,
-                      blurRadius: 12,
-                      offset: Offset(0, -3),
-                    ),
-                  ],
-                ),
+                decoration: _savedSheetExpanded
+                    ? const BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(26),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black12,
+                            blurRadius: 12,
+                            offset: Offset(0, -3),
+                          ),
+                        ],
+                      )
+                    : const BoxDecoration(color: Colors.transparent),
                 child: NotificationListener<DraggableScrollableNotification>(
                   onNotification: (notification) {
                     final expanded = notification.extent > .22;
