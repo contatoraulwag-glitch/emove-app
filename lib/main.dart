@@ -298,11 +298,16 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         password.text.length < 6;
     setState(() => attempted = true);
     if (incomplete) {
-      if (!kDebugMode) return;
+      if (kDebugMode) {
+        continueToVerification();
+      }
       return;
     }
     if (!accepted) {
       setState(() => attempted = true);
+      if (kDebugMode) {
+        continueToVerification();
+      }
       return;
     }
     continueToVerification();
