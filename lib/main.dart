@@ -1225,24 +1225,37 @@ class _PassengerHomeState extends State<PassengerHome> {
                             );
                           },
                           child: Container(
-                            margin: const EdgeInsets.only(bottom: 14),
-                            padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
+                            margin: EdgeInsets.zero,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 20,
+                              vertical: 14,
+                            ),
                             decoration: const BoxDecoration(
                               color: darkGreen,
                               borderRadius: BorderRadius.vertical(
                                 top: Radius.circular(18),
-                                bottom: Radius.circular(12),
+                                bottom: Radius.zero,
                               ),
                             ),
                             child: Row(
                               children: [
-                                const EmoveLogo(width: 72, height: 24),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: const EmoveLogo(width: 72, height: 24),
+                                ),
                                 const SizedBox(width: 10),
                                 const Expanded(
                                   child: Text(
                                     'Locais salvos',
                                     style: TextStyle(
-                                      fontSize: 21,
+                                      fontSize: 16,
                                       fontWeight: FontWeight.w700,
                                       color: Colors.white,
                                     ),
@@ -1255,6 +1268,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                                   style: IconButton.styleFrom(
                                     backgroundColor: green,
                                     shape: const CircleBorder(),
+                                    minimumSize: const Size(38, 38),
                                   ),
                                 ),
                               ],
