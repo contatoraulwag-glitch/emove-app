@@ -716,58 +716,61 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
       return Scaffold(
         backgroundColor: Colors.white,
         body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(22),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Icon(
-                  Icons.phone_android_outlined,
-                  color: green,
-                  size: 72,
-                ),
-                const SizedBox(height: 18),
-                const Text(
-                  'Confirmação obrigatória do telefone',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w700,
-                    color: darkGreen,
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(22),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Icon(
+                    Icons.phone_android_outlined,
+                    color: green,
+                    size: 72,
                   ),
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'Para proteger sua conta, enviaremos um código para o número cadastrado.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.black54,
-                    fontSize: 16,
-                    height: 1.4,
+                  const SizedBox(height: 18),
+                  const Text(
+                    'Confirme seu telefone',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.w700,
+                      color: darkGreen,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 18),
-                Text(
-                  widget.phone.isEmpty ? '(**) *****-1234' : widget.phone,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: darkGreen,
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Para proteger sua conta, enviaremos um código para o número cadastrado.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.black54,
+                      fontSize: 16,
+                      height: 1.4,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 28),
-                ElevatedButton(
-                  onPressed: () => setState(() => step = 1),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: green,
-                    foregroundColor: Colors.white,
-                    minimumSize: const Size.fromHeight(52),
+                  const SizedBox(height: 18),
+                  Text(
+                    widget.phone.isEmpty ? '(**) *****-1234' : widget.phone,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      color: darkGreen,
+                    ),
                   ),
-                  child: const Text('Enviar código'),
-                ),
-                const SizedBox(height: 12),
-              ],
+                  const SizedBox(height: 28),
+                  ElevatedButton(
+                    onPressed: () => setState(() => step = 1),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: green,
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size.fromHeight(52),
+                    ),
+                    child: const Text('Enviar código'),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+              ),
             ),
           ),
         ),
