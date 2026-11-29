@@ -1225,7 +1225,10 @@ class _PassengerHomeState extends State<PassengerHome> {
                             );
                           },
                           child: Container(
-                            margin: EdgeInsets.zero,
+                            margin: const EdgeInsets.only(
+                              left: -22,
+                              right: -22,
+                            ),
                             padding: const EdgeInsets.symmetric(
                               horizontal: 20,
                               vertical: 14,
