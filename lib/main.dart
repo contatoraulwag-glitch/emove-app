@@ -1137,12 +1137,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                   child: ListView(
                     controller: controller,
                     physics: const ClampingScrollPhysics(),
-                    padding: EdgeInsets.fromLTRB(
-                      _savedSheetExpanded ? 22 : 0,
-                      10,
-                      _savedSheetExpanded ? 22 : 0,
-                      24,
-                    ),
+                    padding: const EdgeInsets.fromLTRB(0, 10, 0, 24),
                     children: [
                       if (_savedSheetExpanded)
                         Center(
@@ -1225,10 +1220,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                             );
                           },
                           child: Container(
-                            margin: const EdgeInsets.only(
-                              left: -22,
-                              right: -22,
-                            ),
+                            margin: EdgeInsets.zero,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 20,
                               vertical: 14,
