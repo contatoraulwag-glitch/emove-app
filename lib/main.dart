@@ -1317,7 +1317,6 @@ class _PassengerInboxState extends State<PassengerInbox> {
                 (0, 'Todas'),
                 (1, 'Cx de entrada'),
                 (2, 'Notificações'),
-                (3, 'Ofertas'),
               ])
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
@@ -1335,8 +1334,7 @@ class _PassengerInboxState extends State<PassengerInbox> {
         for (var i = 0; i < messages.length; i++)
           if (tab == 0 ||
               (tab == 1 && messages[i].$1 == 'texto') ||
-              (tab == 2 && messages[i].$1 == 'notificacao') ||
-              (tab == 3 && messages[i].$1 == 'oferta'))
+              (tab == 2 && messages[i].$1 != 'texto'))
             Card(
               margin: const EdgeInsets.only(bottom: 10),
               color: i == 0 ? const Color(0xFFEAF9F0) : null,
