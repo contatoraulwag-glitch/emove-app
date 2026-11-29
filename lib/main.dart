@@ -1161,8 +1161,8 @@ class _PassengerHomeState extends State<PassengerHome> {
                             setState(() => _savedSheetExpanded = true);
                             _sheetController.animateTo(
                               .94,
-                              duration: const Duration(milliseconds: 280),
-                              curve: Curves.easeOut,
+                              duration: const Duration(milliseconds: 480),
+                              curve: Curves.easeInOutCubic,
                             );
                           },
                           child: Padding(
@@ -1197,9 +1197,9 @@ class _PassengerHomeState extends State<PassengerHome> {
                                     _sheetController.animateTo(
                                       .94,
                                       duration: const Duration(
-                                        milliseconds: 280,
+                                        milliseconds: 480,
                                       ),
-                                      curve: Curves.easeOut,
+                                      curve: Curves.easeInOutCubic,
                                     );
                                   },
                                   icon: const Icon(Icons.add),
@@ -1220,8 +1220,8 @@ class _PassengerHomeState extends State<PassengerHome> {
                             setState(() => _savedSheetExpanded = false);
                             _sheetController.animateTo(
                               .16,
-                              duration: const Duration(milliseconds: 280),
-                              curve: Curves.easeOut,
+                              duration: const Duration(milliseconds: 480),
+                              curve: Curves.easeInOutCubic,
                             );
                           },
                           child: Container(
