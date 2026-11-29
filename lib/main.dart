@@ -298,7 +298,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     if (incomplete) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Você pode completar seus dados depois.'),
+          content: Text(
+            'Campos obrigatórios: nome completo, telefone, e-mail e senha. '
+            'No protótipo, você pode continuar.',
+          ),
+          backgroundColor: Colors.redAccent,
           duration: Duration(seconds: 2),
         ),
       );
@@ -347,17 +351,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.black54),
               ),
-              const SizedBox(height: 4),
-              const Text(
-                'Você pode completar estas informações depois.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.black45, fontSize: 12),
-              ),
               const SizedBox(height: 20),
               TextField(
                 controller: name,
                 decoration: InputDecoration(
-                  labelText: 'Nome completo (opcional)',
+                  labelText: 'Nome completo',
                   prefixIcon: Icon(Icons.person_outline),
                   border: OutlineInputBorder(),
                 ),
@@ -367,7 +365,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 controller: phone,
                 keyboardType: TextInputType.phone,
                 decoration: InputDecoration(
-                  labelText: 'Telefone (opcional)',
+                  labelText: 'Telefone',
                   prefixIcon: Icon(Icons.phone_outlined),
                   border: OutlineInputBorder(),
                 ),
@@ -377,7 +375,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 controller: email,
                 keyboardType: TextInputType.emailAddress,
                 decoration: InputDecoration(
-                  labelText: 'E-mail (opcional)',
+                  labelText: 'E-mail',
                   prefixIcon: Icon(Icons.mail_outline),
                   border: OutlineInputBorder(),
                 ),
@@ -387,7 +385,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 controller: password,
                 obscureText: obscure,
                 decoration: InputDecoration(
-                  labelText: 'Senha (opcional)',
+                  labelText: 'Senha',
                   prefixIcon: const Icon(Icons.lock_outline),
                   suffixIcon: IconButton(
                     onPressed: () => setState(() => obscure = !obscure),
