@@ -1019,6 +1019,72 @@ class _PassengerHomeState extends State<PassengerHome> {
                 ),
               ),
             ),
+            Positioned(
+              top: 16,
+              left: 18,
+              right: 72,
+              child: Material(
+                elevation: 3,
+                borderRadius: BorderRadius.circular(28),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(28),
+                  onTap: () {},
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+                    child: Row(
+                      children: [
+                        Icon(Icons.search, color: darkGreen, size: 28),
+                        SizedBox(width: 12),
+                        Text(
+                          'Para onde você vai?',
+                          style: TextStyle(fontSize: 17, color: Colors.black54),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              top: 18,
+              right: 18,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Material(
+                    color: Colors.white,
+                    elevation: 3,
+                    shape: const CircleBorder(),
+                    child: IconButton(
+                      onPressed: () {},
+                      icon: const Icon(
+                        Icons.notifications_none,
+                        color: darkGreen,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    right: -1,
+                    top: -3,
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: const BoxDecoration(
+                        color: green,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Text(
+                        '3',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
             DraggableScrollableSheet(
               initialChildSize: .45,
               minChildSize: .36,
@@ -1053,7 +1119,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 56),
                     const Text(
                       'Olá, Raul',
                       style: TextStyle(
@@ -1067,12 +1133,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                       'Pra onde iremos?',
                       style: TextStyle(fontSize: 17, color: Colors.black54),
                     ),
-                    const SizedBox(height: 18),
-                    const PassengerCard(
-                      icon: Icons.search,
-                      text: 'Digite seu destino',
-                    ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 8),
                     const Text(
                       'Locais salvos',
                       style: TextStyle(
