@@ -1224,17 +1224,27 @@ class _PassengerHomeState extends State<PassengerHome> {
                               curve: Curves.easeInOutCubic,
                             );
                           },
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(4, 8, 4, 14),
+                          child: Container(
+                            margin: const EdgeInsets.only(bottom: 14),
+                            padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
+                            decoration: const BoxDecoration(
+                              color: darkGreen,
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(18),
+                                bottom: Radius.circular(12),
+                              ),
+                            ),
                             child: Row(
                               children: [
+                                const EmoveLogo(width: 72, height: 24),
+                                const SizedBox(width: 10),
                                 const Expanded(
                                   child: Text(
                                     'Locais salvos',
                                     style: TextStyle(
                                       fontSize: 21,
                                       fontWeight: FontWeight.w700,
-                                      color: darkGreen,
+                                      color: Colors.white,
                                     ),
                                   ),
                                 ),
@@ -1243,9 +1253,8 @@ class _PassengerHomeState extends State<PassengerHome> {
                                   icon: const Icon(Icons.add),
                                   color: darkGreen,
                                   style: IconButton.styleFrom(
-                                    backgroundColor: green.withValues(
-                                      alpha: .18,
-                                    ),
+                                    backgroundColor: green,
+                                    shape: const CircleBorder(),
                                   ),
                                 ),
                               ],
