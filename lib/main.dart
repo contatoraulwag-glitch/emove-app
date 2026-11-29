@@ -1168,11 +1168,32 @@ class _PassengerHomeState extends State<PassengerHome> {
                             ),
                             child: Row(
                               children: [
-                                const EmoveLogo(width: 68, height: 22),
+                                const Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: 'e',
+                                        style: TextStyle(
+                                          color: green,
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text: 'Move',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                                 const SizedBox(width: 10),
                                 const Expanded(
                                   child: Text(
-                                    'Seus locais salvos',
+                                    'Locais salvos',
                                     style: TextStyle(
                                       color: Colors.white,
                                       fontSize: 16,
@@ -1195,6 +1216,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                                   color: darkGreen,
                                   style: IconButton.styleFrom(
                                     backgroundColor: green,
+                                    shape: const CircleBorder(),
                                     minimumSize: const Size(38, 38),
                                   ),
                                 ),
@@ -1209,7 +1231,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                             children: [
                               const Expanded(
                                 child: Text(
-                                  'Seus locais salvos',
+                                  'Locais salvos',
                                   style: TextStyle(
                                     fontSize: 21,
                                     fontWeight: FontWeight.w700,
