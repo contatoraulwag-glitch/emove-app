@@ -1140,21 +1140,65 @@ class _PassengerHomeState extends State<PassengerHome> {
                         ),
                       ),
                       if (!_savedSheetExpanded)
-                        Center(
-                          child: IconButton.filled(
-                            onPressed: () {
-                              setState(() => _savedSheetExpanded = true);
-                              _sheetController.animateTo(
-                                .48,
-                                duration: const Duration(milliseconds: 280),
-                                curve: Curves.easeOut,
-                              );
-                            },
-                            icon: const Icon(Icons.keyboard_arrow_up),
-                            style: IconButton.styleFrom(
-                              backgroundColor: green,
-                              foregroundColor: Colors.white,
-                              minimumSize: const Size(52, 52),
+                        GestureDetector(
+                          onTap: () {
+                            setState(() => _savedSheetExpanded = true);
+                            _sheetController.animateTo(
+                              .48,
+                              duration: const Duration(milliseconds: 280),
+                              curve: Curves.easeOut,
+                            );
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.only(top: 6),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 10,
+                            ),
+                            decoration: BoxDecoration(
+                              color: darkGreen,
+                              borderRadius: BorderRadius.circular(18),
+                              boxShadow: const [
+                                BoxShadow(
+                                  color: Colors.black26,
+                                  blurRadius: 8,
+                                  offset: Offset(0, 3),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              children: [
+                                const EmoveLogo(width: 68, height: 22),
+                                const SizedBox(width: 10),
+                                const Expanded(
+                                  child: Text(
+                                    'Seus locais salvos',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                                IconButton(
+                                  onPressed: () {
+                                    setState(() => _savedSheetExpanded = true);
+                                    _sheetController.animateTo(
+                                      .48,
+                                      duration: const Duration(
+                                        milliseconds: 280,
+                                      ),
+                                      curve: Curves.easeOut,
+                                    );
+                                  },
+                                  icon: const Icon(Icons.add),
+                                  color: darkGreen,
+                                  style: IconButton.styleFrom(
+                                    backgroundColor: green,
+                                    minimumSize: const Size(38, 38),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
