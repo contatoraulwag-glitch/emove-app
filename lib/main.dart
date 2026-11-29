@@ -1203,16 +1203,8 @@ class _PassengerHomeState extends State<PassengerHome> {
                           ),
                         ),
                       if (_savedSheetExpanded) ...[
-                        Container(
-                          margin: const EdgeInsets.only(top: 8, bottom: 14),
-                          padding: const EdgeInsets.fromLTRB(18, 16, 12, 16),
-                          decoration: const BoxDecoration(
-                            color: darkGreen,
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(18),
-                              bottom: Radius.circular(12),
-                            ),
-                          ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(4, 8, 4, 14),
                           child: Row(
                             children: [
                               const Expanded(
@@ -1221,16 +1213,16 @@ class _PassengerHomeState extends State<PassengerHome> {
                                   style: TextStyle(
                                     fontSize: 21,
                                     fontWeight: FontWeight.w700,
-                                    color: Colors.white,
+                                    color: darkGreen,
                                   ),
                                 ),
                               ),
-                              IconButton.filled(
+                              IconButton(
                                 onPressed: () {},
                                 icon: const Icon(Icons.add),
+                                color: darkGreen,
                                 style: IconButton.styleFrom(
-                                  backgroundColor: green,
-                                  foregroundColor: darkGreen,
+                                  backgroundColor: green.withValues(alpha: .18),
                                 ),
                               ),
                             ],
