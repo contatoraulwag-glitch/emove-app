@@ -1115,7 +1115,12 @@ class _PassengerHomeState extends State<PassengerHome> {
                           ),
                         ],
                       )
-                    : const BoxDecoration(color: Colors.transparent),
+                    : const BoxDecoration(
+                        color: darkGreen,
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(18),
+                        ),
+                      ),
                 child: NotificationListener<DraggableScrollableNotification>(
                   onNotification: (notification) {
                     final expanded = notification.extent > .22;
@@ -1155,23 +1160,8 @@ class _PassengerHomeState extends State<PassengerHome> {
                               curve: Curves.easeOut,
                             );
                           },
-                          child: Container(
-                            margin: const EdgeInsets.only(top: 2),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 14,
-                            ),
-                            decoration: BoxDecoration(
-                              color: darkGreen,
-                              borderRadius: BorderRadius.circular(18),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: Colors.black26,
-                                  blurRadius: 8,
-                                  offset: Offset(0, 3),
-                                ),
-                              ],
-                            ),
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 12, 20, 14),
                             child: Row(
                               children: [
                                 Container(
