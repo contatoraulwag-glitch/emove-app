@@ -1235,27 +1235,28 @@ class _PassengerHomeState extends State<PassengerHome> {
                               ),
                             ),
                             child: Row(
-                            children: [
-                              const Expanded(
-                                child: Text(
-                                  'Locais salvos',
-                                  style: TextStyle(
-                                    fontSize: 21,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white,
+                              children: [
+                                const Expanded(
+                                  child: Text(
+                                    'Locais salvos',
+                                    style: TextStyle(
+                                      fontSize: 21,
+                                      fontWeight: FontWeight.w700,
+                                      color: Colors.white,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              IconButton(
-                                onPressed: () {},
-                                icon: const Icon(Icons.add),
-                                color: darkGreen,
-                                style: IconButton.styleFrom(
-                                  backgroundColor: green,
-                                  shape: const CircleBorder(),
+                                IconButton(
+                                  onPressed: () {},
+                                  icon: const Icon(Icons.add),
+                                  color: darkGreen,
+                                  style: IconButton.styleFrom(
+                                    backgroundColor: green,
+                                    shape: const CircleBorder(),
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(height: 12),
