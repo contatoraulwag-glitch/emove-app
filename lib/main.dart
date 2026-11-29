@@ -1224,16 +1224,8 @@ class _PassengerHomeState extends State<PassengerHome> {
                               curve: Curves.easeInOutCubic,
                             );
                           },
-                          child: Container(
-                            margin: const EdgeInsets.only(top: 8, bottom: 14),
-                            padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
-                            decoration: const BoxDecoration(
-                              color: darkGreen,
-                              borderRadius: BorderRadius.vertical(
-                                top: Radius.circular(18),
-                                bottom: Radius.circular(12),
-                              ),
-                            ),
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(4, 8, 4, 14),
                             child: Row(
                               children: [
                                 const Expanded(
@@ -1242,7 +1234,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                                     style: TextStyle(
                                       fontSize: 21,
                                       fontWeight: FontWeight.w700,
-                                      color: Colors.white,
+                                      color: darkGreen,
                                     ),
                                   ),
                                 ),
@@ -1251,8 +1243,9 @@ class _PassengerHomeState extends State<PassengerHome> {
                                   icon: const Icon(Icons.add),
                                   color: darkGreen,
                                   style: IconButton.styleFrom(
-                                    backgroundColor: green,
-                                    shape: const CircleBorder(),
+                                    backgroundColor: green.withValues(
+                                      alpha: .18,
+                                    ),
                                   ),
                                 ),
                               ],
