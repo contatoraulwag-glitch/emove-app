@@ -1159,16 +1159,39 @@ class _PassengerHomeState extends State<PassengerHome> {
                           ),
                         ),
                       if (_savedSheetExpanded) ...[
-                        const SizedBox(height: 18),
-                        const Text(
-                          'Seus locais salvos',
-                          style: TextStyle(
-                            fontSize: 25,
-                            fontWeight: FontWeight.w700,
+                        Container(
+                          margin: const EdgeInsets.only(top: 8, bottom: 14),
+                          padding: const EdgeInsets.fromLTRB(18, 16, 12, 16),
+                          decoration: const BoxDecoration(
                             color: darkGreen,
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(18),
+                              bottom: Radius.circular(12),
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              const Expanded(
+                                child: Text(
+                                  'Seus locais salvos',
+                                  style: TextStyle(
+                                    fontSize: 21,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                              IconButton.filled(
+                                onPressed: () {},
+                                icon: const Icon(Icons.add),
+                                style: IconButton.styleFrom(
+                                  backgroundColor: green,
+                                  foregroundColor: darkGreen,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(height: 12),
                         const Text(
                           'Locais salvos',
                           style: TextStyle(
