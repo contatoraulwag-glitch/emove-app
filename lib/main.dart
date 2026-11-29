@@ -1364,44 +1364,50 @@ class _PassengerInboxState extends State<PassengerInbox> {
           if (tab == 0 ||
               (tab == 1 && messages[i].$1 == 'texto') ||
               (tab == 2 && messages[i].$1 != 'texto'))
-            SizedBox(
-              height: 92,
-              child: InkWell(
-                onTap: () => _openMessage(messages[i].$2, messages[i].$3),
-                child: Row(
-                  children: [
-                    Icon(messages[i].$4, color: green),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            messages[i].$2,
-                            style: const TextStyle(fontWeight: FontWeight.w700),
+            Column(
+              children: [
+                SizedBox(
+                  height: 92,
+                  child: InkWell(
+                    onTap: () => _openMessage(messages[i].$2, messages[i].$3),
+                    child: Row(
+                      children: [
+                        Icon(messages[i].$4, color: green),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                messages[i].$2,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              Text(
+                                messages[i].$3,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 5),
-                          Text(
-                            messages[i].$3,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
+                        ),
+                        const SizedBox(width: 8),
+                        const Text(
+                          'Agora',
+                          style: TextStyle(fontSize: 12, color: Colors.black54),
+                        ),
+                        const SizedBox(width: 5),
+                        const Icon(Icons.chevron_right, color: darkGreen),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    const Text(
-                      'Agora',
-                      style: TextStyle(fontSize: 12, color: Colors.black54),
-                    ),
-                    const SizedBox(width: 5),
-                    const Icon(Icons.chevron_right, color: darkGreen),
-                  ],
+                  ),
                 ),
-              ),
+                const Divider(height: 1),
+              ],
             ),
-        const Divider(height: 1),
       ],
     ),
   );
