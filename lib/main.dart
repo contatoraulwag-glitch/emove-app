@@ -1060,7 +1060,11 @@ class _PassengerHomeState extends State<PassengerHome> {
                     elevation: 3,
                     shape: const CircleBorder(),
                     child: IconButton(
-                      onPressed: () {},
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const PassengerInbox(),
+                        ),
+                      ),
                       icon: const Icon(
                         Icons.notifications_none,
                         color: darkGreen,
@@ -1235,6 +1239,141 @@ class _PassengerHomeState extends State<PassengerHome> {
       ),
     ],
   );
+}
+
+class PassengerInbox extends StatefulWidget {
+  const PassengerInbox({super.key});
+  @override
+  State<PassengerInbox> createState() => _PassengerInboxState();
+}
+
+class _PassengerInboxState extends State<PassengerInbox> {
+  final selected = <int>{};
+  final messages = const [
+    (
+      'Sua corrida foi aceita',
+      'Seu motorista está a caminho.',
+      Icons.directions_car_outlined,
+    ),
+    (
+      'Pagamento confirmado',
+      'Sua corrida foi paga com sucesso.',
+      Icons.account_balance_wallet_outlined,
+    ),
+    (
+      'Oferta e novidade',
+      'Ganhe benefícios nas próximas viagens.',
+      Icons.local_offer_outlined,
+    ),
+    (
+      'Dica de segurança',
+      'Confirme os dados do motorista antes de embarcar.',
+      Icons.shield_outlined,
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    appBar: AppBar(
+      backgroundColor: Colors.white,
+      foregroundColor: darkGreen,
+      title: const Text('Caixa de entrada'),
+      actions: [
+        if (selected.isNotEmpty)
+          IconButton(
+            tooltip: 'Mais ações',
+            onPressed: _showActions,
+            icon: const Icon(Icons.more_vert),
+          ),
+      ],
+    ),
+    body: ListView(
+      padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              'Todas as mensagens',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: darkGreen,
+              ),
+            ),
+            TextButton(
+              onPressed: () => setState(
+                () => selected.length == messages.length
+                    ? selected.clear()
+                    : selected.addAll(List.generate(messages.length, (i) => i)),
+              ),
+              child: Text(
+                selected.length == messages.length
+                    ? 'Limpar seleção'
+                    : 'Selecionar tudo',
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        for (var i = 0; i < messages.length; i++)
+          Card(
+            margin: const EdgeInsets.only(bottom: 10),
+            color: i == 0 ? const Color(0xFFEAF9F0) : Colors.white,
+            child: CheckboxListTile(
+              value: selected.contains(i),
+              onChanged: (value) => setState(
+                () => value == true ? selected.add(i) : selected.remove(i),
+              ),
+              secondary: Icon(messages[i].$3, color: green),
+              title: Text(
+                messages[i].$1,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: Text('${messages[i].$2}\nAgora'),
+              isThreeLine: true,
+              controlAffinity: ListTileControlAffinity.leading,
+            ),
+          ),
+      ],
+    ),
+  );
+
+  void _showActions() {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Wrap(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.mark_email_read_outlined),
+              title: const Text('Marcar como lida'),
+              onTap: () => Navigator.pop(context),
+            ),
+            ListTile(
+              leading: const Icon(Icons.bookmark_border),
+              title: const Text('Salvar'),
+              onTap: () => Navigator.pop(context),
+            ),
+            ListTile(
+              leading: const Icon(Icons.archive_outlined),
+              title: const Text('Arquivar'),
+              onTap: () => Navigator.pop(context),
+            ),
+            ListTile(
+              leading: const Icon(
+                Icons.delete_outline,
+                color: Colors.redAccent,
+              ),
+              title: const Text('Excluir'),
+              onTap: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class PassengerTrips extends StatelessWidget {
