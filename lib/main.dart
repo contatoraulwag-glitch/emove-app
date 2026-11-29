@@ -1300,15 +1300,6 @@ class _PassengerInboxState extends State<PassengerInbox> {
     body: ListView(
       padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
       children: [
-        const Text(
-          'Mensagens e atividades',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-            color: darkGreen,
-          ),
-        ),
-        const SizedBox(height: 12),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -1321,8 +1312,8 @@ class _PassengerInboxState extends State<PassengerInbox> {
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: SizedBox(
-                    width: 142,
-                    height: 42,
+                    width: 150,
+                    height: 40,
                     child: ChoiceChip(
                       label: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -1367,13 +1358,13 @@ class _PassengerInboxState extends State<PassengerInbox> {
             Column(
               children: [
                 SizedBox(
-                  height: 92,
+                  height: 76,
                   child: InkWell(
                     onTap: () => _openMessage(messages[i].$2, messages[i].$3),
                     child: Row(
                       children: [
-                        Icon(messages[i].$4, color: green),
-                        const SizedBox(width: 14),
+                        Icon(messages[i].$4, color: green, size: 24),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -1382,10 +1373,11 @@ class _PassengerInboxState extends State<PassengerInbox> {
                               Text(
                                 messages[i].$2,
                                 style: const TextStyle(
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
-                              const SizedBox(height: 5),
+                              const SizedBox(height: 3),
                               Text(
                                 messages[i].$3,
                                 maxLines: 1,
@@ -1400,7 +1392,11 @@ class _PassengerInboxState extends State<PassengerInbox> {
                           style: TextStyle(fontSize: 12, color: Colors.black54),
                         ),
                         const SizedBox(width: 5),
-                        const Icon(Icons.chevron_right, color: darkGreen),
+                        const Icon(
+                          Icons.chevron_right,
+                          color: darkGreen,
+                          size: 20,
+                        ),
                       ],
                     ),
                   ),
@@ -1471,24 +1467,45 @@ class PassengerMessageDetail extends StatelessWidget {
       title: const Text('Mensagem'),
       backgroundColor: Colors.white,
       foregroundColor: darkGreen,
+      actions: [
+        IconButton(
+          tooltip: 'Arquivar',
+          onPressed: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Mensagem arquivada.')),
+            );
+          },
+          icon: const Icon(Icons.archive_outlined),
+        ),
+        IconButton(
+          tooltip: 'Excluir',
+          onPressed: () {
+            Navigator.pop(context);
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('Mensagem excluída.')));
+          },
+          icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
+        ),
+      ],
     ),
     body: Padding(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.mail_outline, color: green, size: 48),
-          const SizedBox(height: 20),
+          const Icon(Icons.mail_outline, color: green, size: 32),
+          const SizedBox(height: 14),
           Text(
             title,
             style: const TextStyle(
-              fontSize: 24,
+              fontSize: 20,
               fontWeight: FontWeight.w700,
               color: darkGreen,
             ),
           ),
-          const SizedBox(height: 16),
-          Text(text, style: const TextStyle(fontSize: 17, height: 1.5)),
+          const SizedBox(height: 12),
+          Text(text, style: const TextStyle(fontSize: 16, height: 1.45)),
         ],
       ),
     ),
