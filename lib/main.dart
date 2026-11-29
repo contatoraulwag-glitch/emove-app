@@ -1086,8 +1086,8 @@ class _PassengerHomeState extends State<PassengerHome> {
               ),
             ),
             DraggableScrollableSheet(
-              initialChildSize: .45,
-              minChildSize: .36,
+              initialChildSize: .25,
+              minChildSize: .20,
               maxChildSize: .94,
               snap: true,
               snapSizes: const [.36, .94],
@@ -1128,12 +1128,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                         color: darkGreen,
                       ),
                     ),
-                    const SizedBox(height: 5),
-                    const Text(
-                      'Acesse rapidamente seus destinos favoritos',
-                      style: TextStyle(fontSize: 17, color: Colors.black54),
-                    ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 12),
                     const Text(
                       'Locais salvos',
                       style: TextStyle(
