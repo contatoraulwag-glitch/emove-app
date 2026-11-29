@@ -276,7 +276,7 @@ class RegistrationScreen extends StatefulWidget {
 }
 
 class _RegistrationScreenState extends State<RegistrationScreen> {
-  bool obscure = true, accepted = false;
+  bool obscure = true, accepted = false, attempted = false;
   final name = TextEditingController();
   final phone = TextEditingController();
   final email = TextEditingController();
@@ -296,25 +296,19 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         phone.text.replaceAll(RegExp(r'\D'), '').length < 10 ||
         email.text.trim().isEmpty ||
         password.text.length < 6;
+    setState(() => attempted = true);
     if (incomplete) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Campos obrigatórios: nome completo, telefone, e-mail e senha. '
-            'No protótipo, você pode continuar.',
-          ),
-          backgroundColor: Colors.redAccent,
-          duration: Duration(seconds: 2),
-        ),
-      );
       if (!kDebugMode) return;
+      return;
     }
     if (!accepted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Aceite os termos para continuar.')),
-      );
-      if (!kDebugMode) return;
+      setState(() => attempted = true);
+      return;
     }
+    continueToVerification();
+  }
+
+  void continueToVerification() {
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(
         builder: (_) => PhoneVerificationScreen(phone: phone.text.trim()),
@@ -364,6 +358,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 controller: name,
                 decoration: InputDecoration(
                   labelText: 'Nome completo',
+                  errorText: attempted && name.text.trim().isEmpty
+                      ? 'Nome completo é obrigatório'
+                      : null,
                   prefixIcon: Icon(Icons.person_outline),
                   border: OutlineInputBorder(),
                 ),
@@ -374,6 +371,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 keyboardType: TextInputType.phone,
                 decoration: InputDecoration(
                   labelText: 'Telefone',
+                  errorText:
+                      attempted &&
+                          phone.text.replaceAll(RegExp(r'\D'), '').length < 10
+                      ? 'Telefone é obrigatório'
+                      : null,
                   prefixIcon: Icon(Icons.phone_outlined),
                   border: OutlineInputBorder(),
                 ),
@@ -384,6 +386,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 keyboardType: TextInputType.emailAddress,
                 decoration: InputDecoration(
                   labelText: 'E-mail',
+                  errorText: attempted && email.text.trim().isEmpty
+                      ? 'E-mail é obrigatório'
+                      : null,
                   prefixIcon: Icon(Icons.mail_outline),
                   border: OutlineInputBorder(),
                 ),
@@ -394,6 +399,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 obscureText: obscure,
                 decoration: InputDecoration(
                   labelText: 'Senha',
+                  errorText: attempted && password.text.length < 6
+                      ? 'Senha é obrigatória'
+                      : null,
                   prefixIcon: const Icon(Icons.lock_outline),
                   suffixIcon: IconButton(
                     onPressed: () => setState(() => obscure = !obscure),
@@ -425,6 +433,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 ),
                 child: const Text('Criar conta'),
               ),
+              if (kDebugMode && attempted)
+                TextButton(
+                  onPressed: continueToVerification,
+                  child: const Text('Continuar no protótipo'),
+                ),
               const SizedBox(height: 16),
               const OrDivider(),
               const SizedBox(height: 16),
