@@ -1248,24 +1248,34 @@ class PassengerInbox extends StatefulWidget {
 }
 
 class _PassengerInboxState extends State<PassengerInbox> {
-  final selected = <int>{};
+  int tab = 0;
   final messages = const [
     (
+      'texto',
+      'Mensagem do eMove',
+      'Seu cadastro está quase completo. Confira as novidades na sua conta.',
+      Icons.mail_outline,
+    ),
+    (
+      'notificacao',
       'Sua corrida foi aceita',
       'Seu motorista está a caminho.',
       Icons.directions_car_outlined,
     ),
     (
+      'notificacao',
       'Pagamento confirmado',
       'Sua corrida foi paga com sucesso.',
       Icons.account_balance_wallet_outlined,
     ),
     (
+      'oferta',
       'Oferta e novidade',
       'Ganhe benefícios nas próximas viagens.',
       Icons.local_offer_outlined,
     ),
     (
+      'notificacao',
       'Dica de segurança',
       'Confirme os dados do motorista antes de embarcar.',
       Icons.shield_outlined,
@@ -1280,62 +1290,68 @@ class _PassengerInboxState extends State<PassengerInbox> {
       foregroundColor: darkGreen,
       title: const Text('Caixa de entrada'),
       actions: [
-        if (selected.isNotEmpty)
-          IconButton(
-            tooltip: 'Mais ações',
-            onPressed: _showActions,
-            icon: const Icon(Icons.more_vert),
-          ),
+        IconButton(
+          tooltip: 'Mais ações',
+          onPressed: _showActions,
+          icon: const Icon(Icons.more_vert),
+        ),
       ],
     ),
     body: ListView(
       padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const Text(
-              'Todas as mensagens',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: darkGreen,
-              ),
-            ),
-            TextButton(
-              onPressed: () => setState(
-                () => selected.length == messages.length
-                    ? selected.clear()
-                    : selected.addAll(List.generate(messages.length, (i) => i)),
-              ),
-              child: Text(
-                selected.length == messages.length
-                    ? 'Limpar seleção'
-                    : 'Selecionar tudo',
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        for (var i = 0; i < messages.length; i++)
-          Card(
-            margin: const EdgeInsets.only(bottom: 10),
-            color: i == 0 ? const Color(0xFFEAF9F0) : Colors.white,
-            child: CheckboxListTile(
-              value: selected.contains(i),
-              onChanged: (value) => setState(
-                () => value == true ? selected.add(i) : selected.remove(i),
-              ),
-              secondary: Icon(messages[i].$3, color: green),
-              title: Text(
-                messages[i].$1,
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-              subtitle: Text('${messages[i].$2}\nAgora'),
-              isThreeLine: true,
-              controlAffinity: ListTileControlAffinity.leading,
-            ),
+        const Text(
+          'Mensagens e atividades',
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: darkGreen,
           ),
+        ),
+        const SizedBox(height: 12),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final entry in const [
+                (0, 'Todas'),
+                (1, 'Cx de entrada'),
+                (2, 'Notificações'),
+                (3, 'Ofertas'),
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(entry.$2),
+                    selected: tab == entry.$1,
+                    selectedColor: green.withValues(alpha: .18),
+                    onSelected: (_) => setState(() => tab = entry.$1),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        for (var i = 0; i < messages.length; i++)
+          if (tab == 0 ||
+              (tab == 1 && messages[i].$1 == 'texto') ||
+              (tab == 2 && messages[i].$1 == 'notificacao') ||
+              (tab == 3 && messages[i].$1 == 'oferta'))
+            Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              color: i == 0 ? const Color(0xFFEAF9F0) : null,
+              child: ListTile(
+                onTap: () => _openMessage(messages[i].$2, messages[i].$3),
+                leading: Icon(messages[i].$4, color: green),
+                title: Text(
+                  messages[i].$2,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                subtitle: Text('${messages[i].$3}\nAgora'),
+                isThreeLine: true,
+                trailing: const Icon(Icons.chevron_right, color: darkGreen),
+              ),
+            ),
       ],
     ),
   );
@@ -1371,6 +1387,22 @@ class _PassengerInboxState extends State<PassengerInbox> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  void _openMessage(String title, String text) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(text),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Fechar'),
+          ),
+        ],
       ),
     );
   }
