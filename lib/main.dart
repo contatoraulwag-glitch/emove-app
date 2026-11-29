@@ -1121,7 +1121,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                     ),
                     const SizedBox(height: 56),
                     const Text(
-                      'Olá, Raul',
+                      'Seus locais salvos',
                       style: TextStyle(
                         fontSize: 25,
                         fontWeight: FontWeight.w700,
@@ -1130,7 +1130,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                     ),
                     const SizedBox(height: 5),
                     const Text(
-                      'Pra onde iremos?',
+                      'Acesse rapidamente seus destinos favoritos',
                       style: TextStyle(fontSize: 17, color: Colors.black54),
                     ),
                     const SizedBox(height: 8),
