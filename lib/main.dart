@@ -1002,6 +1002,7 @@ class PassengerHome extends StatefulWidget {
 class _PassengerHomeState extends State<PassengerHome> {
   final DraggableScrollableController _sheetController =
       DraggableScrollableController();
+  bool _savedSheetExpanded = false;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -1086,8 +1087,8 @@ class _PassengerHomeState extends State<PassengerHome> {
               ),
             ),
             DraggableScrollableSheet(
-              initialChildSize: .25,
-              minChildSize: .20,
+              initialChildSize: .13,
+              minChildSize: .11,
               maxChildSize: .94,
               snap: true,
               snapSizes: const [.36, .94],
@@ -1104,91 +1105,121 @@ class _PassengerHomeState extends State<PassengerHome> {
                     ),
                   ],
                 ),
-                child: ListView(
-                  controller: controller,
-                  physics: const ClampingScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(22, 10, 22, 24),
-                  children: [
-                    Center(
-                      child: Container(
-                        width: 42,
-                        height: 5,
-                        decoration: BoxDecoration(
-                          color: Colors.black26,
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 56),
-                    const Text(
-                      'Seus locais salvos',
-                      style: TextStyle(
-                        fontSize: 25,
-                        fontWeight: FontWeight.w700,
-                        color: darkGreen,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'Locais salvos',
-                      style: TextStyle(
-                        fontSize: 19,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    const PassengerListTile(
-                      icon: Icons.home_outlined,
-                      title: 'Casa',
-                      subtitle: 'Rua das Flores, 123',
-                    ),
-                    const PassengerListTile(
-                      icon: Icons.work_outline,
-                      title: 'Trabalho',
-                      subtitle: 'Av. Paulista, 1000',
-                    ),
-                    const PassengerListTile(
-                      icon: Icons.family_restroom_outlined,
-                      title: 'Casa da família',
-                      subtitle: 'Rua das Palmeiras, 45',
-                    ),
-                    const PassengerListTile(
-                      icon: Icons.school_outlined,
-                      title: 'Faculdade',
-                      subtitle: 'Av. Universitária, 800',
-                    ),
-                    const PassengerListTile(
-                      icon: Icons.local_grocery_store_outlined,
-                      title: 'Supermercado',
-                      subtitle: 'Rua do Comércio, 210',
-                    ),
-                    const PassengerListTile(
-                      icon: Icons.fitness_center_outlined,
-                      title: 'Academia',
-                      subtitle: 'Av. Central, 1500',
-                    ),
-                    PassengerListTile(
-                      icon: Icons.add_circle_outline,
-                      title: 'Adicionar local',
-                      subtitle: 'Salve um novo destino favorito',
-                      iconColor: darkGreen,
-                      onTap: () => showDialog<void>(
-                        context: context,
-                        builder: (context) => AlertDialog(
-                          title: const Text('Adicionar local'),
-                          content: const Text(
-                            'A busca e o salvamento de novos locais serão conectados ao mapa na próxima etapa.',
+                child: NotificationListener<DraggableScrollableNotification>(
+                  onNotification: (notification) {
+                    final expanded = notification.extent > .22;
+                    if (expanded != _savedSheetExpanded) {
+                      setState(() => _savedSheetExpanded = expanded);
+                    }
+                    return false;
+                  },
+                  child: ListView(
+                    controller: controller,
+                    physics: const ClampingScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(22, 10, 22, 24),
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 42,
+                          height: 5,
+                          decoration: BoxDecoration(
+                            color: Colors.black26,
+                            borderRadius: BorderRadius.circular(5),
                           ),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context),
-                              child: const Text('Fechar'),
-                            ),
-                          ],
                         ),
                       ),
-                    ),
-                  ],
+                      if (!_savedSheetExpanded)
+                        Center(
+                          child: IconButton.filled(
+                            onPressed: () {
+                              setState(() => _savedSheetExpanded = true);
+                              _sheetController.animateTo(
+                                .48,
+                                duration: const Duration(milliseconds: 280),
+                                curve: Curves.easeOut,
+                              );
+                            },
+                            icon: const Icon(Icons.keyboard_arrow_up),
+                            style: IconButton.styleFrom(
+                              backgroundColor: green,
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size(52, 52),
+                            ),
+                          ),
+                        ),
+                      if (_savedSheetExpanded) ...[
+                        const SizedBox(height: 18),
+                        const Text(
+                          'Seus locais salvos',
+                          style: TextStyle(
+                            fontSize: 25,
+                            fontWeight: FontWeight.w700,
+                            color: darkGreen,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Locais salvos',
+                          style: TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const PassengerListTile(
+                          icon: Icons.home_outlined,
+                          title: 'Casa',
+                          subtitle: 'Rua das Flores, 123',
+                        ),
+                        const PassengerListTile(
+                          icon: Icons.work_outline,
+                          title: 'Trabalho',
+                          subtitle: 'Av. Paulista, 1000',
+                        ),
+                        const PassengerListTile(
+                          icon: Icons.family_restroom_outlined,
+                          title: 'Casa da família',
+                          subtitle: 'Rua das Palmeiras, 45',
+                        ),
+                        const PassengerListTile(
+                          icon: Icons.school_outlined,
+                          title: 'Faculdade',
+                          subtitle: 'Av. Universitária, 800',
+                        ),
+                        const PassengerListTile(
+                          icon: Icons.local_grocery_store_outlined,
+                          title: 'Supermercado',
+                          subtitle: 'Rua do Comércio, 210',
+                        ),
+                        const PassengerListTile(
+                          icon: Icons.fitness_center_outlined,
+                          title: 'Academia',
+                          subtitle: 'Av. Central, 1500',
+                        ),
+                        PassengerListTile(
+                          icon: Icons.add_circle_outline,
+                          title: 'Adicionar local',
+                          subtitle: 'Salve um novo destino favorito',
+                          iconColor: darkGreen,
+                          onTap: () => showDialog<void>(
+                            context: context,
+                            builder: (context) => AlertDialog(
+                              title: const Text('Adicionar local'),
+                              content: const Text(
+                                'A busca e o salvamento de novos locais serão conectados ao mapa na próxima etapa.',
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.pop(context),
+                                  child: const Text('Fechar'),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
               ),
             ),
