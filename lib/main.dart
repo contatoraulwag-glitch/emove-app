@@ -817,7 +817,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                   ],
                 ],
               ),
-              const Spacer(),
+              const SizedBox(height: 28),
               ElevatedButton(
                 onPressed: () {
                   if (code.text.length == 6) {
