@@ -1234,8 +1234,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                                 bottom: Radius.circular(12),
                               ),
                             ),
-                          ),
-                          child: Row(
+                            child: Row(
                             children: [
                               const Expanded(
                                 child: Text(
