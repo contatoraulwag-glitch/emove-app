@@ -1140,6 +1140,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                   child: Column(
                     children: [
                       GestureDetector(
+                        behavior: HitTestBehavior.opaque,
                         onVerticalDragUpdate: (details) {
                           if (!_sheetController.isAttached) return;
                           final height = MediaQuery.sizeOf(context).height;
