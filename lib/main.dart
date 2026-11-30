@@ -1011,6 +1011,8 @@ class _PassengerHomeState extends State<PassengerHome> {
   final DraggableScrollableController _sheetController =
       DraggableScrollableController();
   bool _savedSheetExpanded = false;
+  double _headerPointerStartY = 0;
+  bool _headerPointerMoved = false;
 
   Widget _sheetHandle() => Center(
     child: Container(
@@ -1140,8 +1142,16 @@ class _PassengerHomeState extends State<PassengerHome> {
                   child: Column(
                     children: [
                       Listener(
+                        onPointerDown: (event) {
+                          _headerPointerStartY = event.position.dy;
+                          _headerPointerMoved = false;
+                        },
                         onPointerMove: (event) {
                           if (!_sheetController.isAttached) return;
+                          if ((event.position.dy - _headerPointerStartY).abs() >
+                              6) {
+                            _headerPointerMoved = true;
+                          }
                           final height = MediaQuery.sizeOf(context).height;
                           final next =
                               (_sheetController.size - event.delta.dy / height)
@@ -1150,6 +1160,17 @@ class _PassengerHomeState extends State<PassengerHome> {
                         },
                         onPointerUp: (_) {
                           if (!_sheetController.isAttached) return;
+                          if (!_headerPointerMoved) {
+                            final target = _sheetController.size < .55
+                                ? .94
+                                : .16;
+                            _sheetController.animateTo(
+                              target,
+                              duration: const Duration(milliseconds: 480),
+                              curve: Curves.easeInOutCubic,
+                            );
+                            return;
+                          }
                           final target = _sheetController.size > .55
                               ? .94
                               : .16;
@@ -1179,17 +1200,6 @@ class _PassengerHomeState extends State<PassengerHome> {
                               target,
                               duration: const Duration(milliseconds: 300),
                               curve: Curves.easeOutCubic,
-                            );
-                          },
-                          onTap: () {
-                            if (!_sheetController.isAttached) return;
-                            final target = _sheetController.size < .55
-                                ? .94
-                                : .16;
-                            _sheetController.animateTo(
-                              target,
-                              duration: const Duration(milliseconds: 480),
-                              curve: Curves.easeInOutCubic,
                             );
                           },
                           child: Container(
