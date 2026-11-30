@@ -1118,26 +1118,19 @@ class _PassengerHomeState extends State<PassengerHome> {
               snapSizes: const [.16, .94],
               builder: (context, controller) => Container(
                 clipBehavior: Clip.hardEdge,
-                decoration: _savedSheetExpanded
-                    ? const BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(18),
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black12,
-                            blurRadius: 12,
-                            offset: Offset(0, -3),
-                          ),
-                        ],
-                      )
-                    : const BoxDecoration(
-                        color: darkGreen,
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(18),
-                        ),
-                      ),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(18),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 12,
+                      offset: Offset(0, -3),
+                    ),
+                  ],
+                ),
                 child: NotificationListener<DraggableScrollableNotification>(
                   onNotification: (notification) {
                     final expanded = notification.extent > .22;
@@ -1161,7 +1154,14 @@ class _PassengerHomeState extends State<PassengerHome> {
                               curve: Curves.easeInOutCubic,
                             );
                           },
-                          child: SizedBox(
+                          child: Container(
+                            decoration: const BoxDecoration(
+                              color: darkGreen,
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(18),
+                              ),
+                            ),
+                            child: SizedBox(
                             height: 78,
                             child: Padding(
                               padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
@@ -1222,6 +1222,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                                   ),
                                 ],
                               ),
+                            ),
                             ),
                           ),
                         ),
