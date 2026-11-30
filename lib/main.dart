@@ -1462,14 +1462,18 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
                               ],
                             ),
                           ),
-                          child: Container(
-                            width: 38,
-                            height: 38,
-                            decoration: const BoxDecoration(
-                              color: green,
-                              shape: BoxShape.circle,
+                          child: Material(
+                            color: green,
+                            shape: const CircleBorder(),
+                            child: InkWell(
+                              customBorder: const CircleBorder(),
+                              splashColor: darkGreen.withValues(alpha: .18),
+                              child: const SizedBox(
+                                width: 38,
+                                height: 38,
+                                child: Icon(Icons.add, color: darkGreen),
+                              ),
                             ),
-                            child: const Icon(Icons.add, color: darkGreen),
                           ),
                         ),
                       ],
