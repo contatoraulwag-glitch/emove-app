@@ -1370,6 +1370,7 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
   double extent = .16;
   bool moved = false;
   double startY = 0;
+  double totalDragDelta = 0;
 
   @override
   Widget build(BuildContext context) => Align(
@@ -1389,10 +1390,12 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
             Listener(
               onPointerDown: (event) {
                 startY = event.position.dy;
+                totalDragDelta = 0;
                 moved = false;
               },
               onPointerMove: (event) {
                 final dy = event.position.dy - startY;
+                totalDragDelta += dy;
                 if (dy.abs() > 6) moved = true;
                 setState(() {
                   extent = (extent - dy / MediaQuery.sizeOf(context).height)
@@ -1403,6 +1406,8 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
               onPointerUp: (_) {
                 if (!moved) {
                   setState(() => extent = extent < .55 ? .94 : .16);
+                } else {
+                  setState(() => extent = totalDragDelta < 0 ? .94 : .16);
                 }
               },
               child: Container(
@@ -1457,54 +1462,40 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
               ),
             ),
             Expanded(
-              child: NotificationListener<ScrollNotification>(
-                onNotification: (notification) {
-                  if (notification is OverscrollNotification &&
-                      notification.dragDetails != null &&
-                      notification.overscroll < 0 &&
-                      notification.overscroll.abs() > 10 &&
-                      notification.metrics.pixels <=
-                          notification.metrics.minScrollExtent &&
-                      extent > .16) {
-                    setState(() => extent = .16);
-                  }
-                  return false;
-                },
-                child: ListView(
-                  padding: const EdgeInsets.only(bottom: 24),
-                  children: [
-                    const PassengerListTile(
-                      icon: Icons.home_outlined,
-                      title: 'Casa',
-                      subtitle: 'Rua das Flores, 123',
-                      bordered: false,
-                    ),
-                    const PassengerListTile(
-                      icon: Icons.work_outline,
-                      title: 'Trabalho',
-                      subtitle: 'Av. Paulista, 1000',
-                      bordered: false,
-                    ),
-                    const PassengerListTile(
-                      icon: Icons.family_restroom_outlined,
-                      title: 'Casa da família',
-                      subtitle: 'Rua das Palmeiras, 45',
-                      bordered: false,
-                    ),
-                    const PassengerListTile(
-                      icon: Icons.school_outlined,
-                      title: 'Faculdade',
-                      subtitle: 'Av. Universitária, 800',
-                      bordered: false,
-                    ),
-                    const PassengerListTile(
-                      icon: Icons.local_grocery_store_outlined,
-                      title: 'Supermercado',
-                      subtitle: 'Rua do Comércio, 210',
-                      bordered: false,
-                    ),
-                  ],
-                ),
+              child: ListView(
+                padding: const EdgeInsets.only(bottom: 24),
+                children: [
+                  const PassengerListTile(
+                    icon: Icons.home_outlined,
+                    title: 'Casa',
+                    subtitle: 'Rua das Flores, 123',
+                    bordered: false,
+                  ),
+                  const PassengerListTile(
+                    icon: Icons.work_outline,
+                    title: 'Trabalho',
+                    subtitle: 'Av. Paulista, 1000',
+                    bordered: false,
+                  ),
+                  const PassengerListTile(
+                    icon: Icons.family_restroom_outlined,
+                    title: 'Casa da família',
+                    subtitle: 'Rua das Palmeiras, 45',
+                    bordered: false,
+                  ),
+                  const PassengerListTile(
+                    icon: Icons.school_outlined,
+                    title: 'Faculdade',
+                    subtitle: 'Av. Universitária, 800',
+                    bordered: false,
+                  ),
+                  const PassengerListTile(
+                    icon: Icons.local_grocery_store_outlined,
+                    title: 'Supermercado',
+                    subtitle: 'Rua do Comércio, 210',
+                    bordered: false,
+                  ),
+                ],
               ),
             ),
           ],
