@@ -1221,7 +1221,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                           ),
                         ),
                       ),
-                      if (_savedSheetExpanded) ...[
+                      ...[
                         const PassengerListTile(
                           icon: Icons.home_outlined,
                           title: 'Casa',
