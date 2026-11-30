@@ -1140,6 +1140,26 @@ class _PassengerHomeState extends State<PassengerHome> {
                   child: Column(
                     children: [
                       GestureDetector(
+                        onVerticalDragUpdate: (details) {
+                          if (!_sheetController.isAttached) return;
+                          final height = MediaQuery.sizeOf(context).height;
+                          final next =
+                              (_sheetController.size -
+                                      (details.primaryDelta ?? 0) / height)
+                                  .clamp(.16, .94);
+                          _sheetController.jumpTo(next);
+                        },
+                        onVerticalDragEnd: (_) {
+                          if (!_sheetController.isAttached) return;
+                          final target = _sheetController.size > .55
+                              ? .94
+                              : .16;
+                          _sheetController.animateTo(
+                            target,
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeOutCubic,
+                          );
+                        },
                         onTap: () {
                           final target = _savedSheetExpanded ? .16 : .94;
                           setState(
