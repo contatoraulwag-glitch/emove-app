@@ -1137,150 +1137,197 @@ class _PassengerHomeState extends State<PassengerHome> {
                     }
                     return false;
                   },
-                  child: ListView(
-                    controller: controller,
-                    physics: const ClampingScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: 24),
+                  child: Column(
                     children: [
-                      GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () {
-                          final target = _savedSheetExpanded ? .16 : .94;
-                          setState(
-                            () => _savedSheetExpanded = !_savedSheetExpanded,
-                          );
+                      Listener(
+                        onPointerMove: (event) {
+                          if (!_sheetController.isAttached) return;
+                          final height = MediaQuery.sizeOf(context).height;
+                          final next =
+                              (_sheetController.size - event.delta.dy / height)
+                                  .clamp(.16, .94);
+                          _sheetController.jumpTo(next);
+                        },
+                        onPointerUp: (_) {
+                          if (!_sheetController.isAttached) return;
+                          final target = _sheetController.size > .55
+                              ? .94
+                              : .16;
                           _sheetController.animateTo(
                             target,
-                            duration: const Duration(milliseconds: 480),
-                            curve: Curves.easeInOutCubic,
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeOutCubic,
                           );
                         },
-                        child: Container(
-                          height: 78,
-                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
-                          decoration: const BoxDecoration(
-                            color: darkGreen,
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(18),
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onVerticalDragUpdate: (details) {
+                            if (!_sheetController.isAttached) return;
+                            final height = MediaQuery.sizeOf(context).height;
+                            final next =
+                                (_sheetController.size -
+                                        (details.primaryDelta ?? 0) / height)
+                                    .clamp(.16, .94);
+                            _sheetController.jumpTo(next);
+                          },
+                          onVerticalDragEnd: (_) {
+                            if (!_sheetController.isAttached) return;
+                            final target = _sheetController.size > .55
+                                ? .94
+                                : .16;
+                            _sheetController.animateTo(
+                              target,
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeOutCubic,
+                            );
+                          },
+                          onTap: () {
+                            final target = _savedSheetExpanded ? .16 : .94;
+                            setState(
+                              () => _savedSheetExpanded = !_savedSheetExpanded,
+                            );
+                            _sheetController.animateTo(
+                              target,
+                              duration: const Duration(milliseconds: 480),
+                              curve: Curves.easeInOutCubic,
+                            );
+                          },
+                          child: Container(
+                            height: 78,
+                            padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
+                            decoration: const BoxDecoration(
+                              color: darkGreen,
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(18),
+                              ),
                             ),
-                          ),
-                          child: Column(
-                            children: [
-                              _sheetHandle(),
-                              Row(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 6,
-                                      vertical: 2,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    child: const EmoveLogo(
-                                      width: 72,
-                                      height: 24,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 10),
-                                  const Expanded(
-                                    child: Text(
-                                      'Locais salvos',
-                                      style: TextStyle(
+                            child: Column(
+                              children: [
+                                _sheetHandle(),
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 6,
+                                        vertical: 2,
+                                      ),
+                                      decoration: BoxDecoration(
                                         color: Colors.white,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w700,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: const EmoveLogo(
+                                        width: 72,
+                                        height: 24,
                                       ),
                                     ),
-                                  ),
-                                  IconButton(
-                                    onPressed: () {
-                                      setState(
-                                        () => _savedSheetExpanded = true,
-                                      );
-                                      _sheetController.animateTo(
-                                        .94,
-                                        duration: const Duration(
-                                          milliseconds: 480,
+                                    const SizedBox(width: 10),
+                                    const Expanded(
+                                      child: Text(
+                                        'Locais salvos',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w700,
                                         ),
-                                        curve: Curves.easeInOutCubic,
-                                      );
-                                    },
-                                    icon: const Icon(Icons.add),
-                                    color: darkGreen,
-                                    style: IconButton.styleFrom(
-                                      backgroundColor: green,
-                                      shape: const CircleBorder(),
-                                      minimumSize: const Size(38, 38),
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      ...[
-                        const PassengerListTile(
-                          icon: Icons.home_outlined,
-                          title: 'Casa',
-                          subtitle: 'Rua das Flores, 123',
-                          bordered: false,
-                        ),
-                        const PassengerListTile(
-                          icon: Icons.work_outline,
-                          title: 'Trabalho',
-                          subtitle: 'Av. Paulista, 1000',
-                          bordered: false,
-                        ),
-                        const PassengerListTile(
-                          icon: Icons.family_restroom_outlined,
-                          title: 'Casa da família',
-                          subtitle: 'Rua das Palmeiras, 45',
-                          bordered: false,
-                        ),
-                        const PassengerListTile(
-                          icon: Icons.school_outlined,
-                          title: 'Faculdade',
-                          subtitle: 'Av. Universitária, 800',
-                          bordered: false,
-                        ),
-                        const PassengerListTile(
-                          icon: Icons.local_grocery_store_outlined,
-                          title: 'Supermercado',
-                          subtitle: 'Rua do Comércio, 210',
-                          bordered: false,
-                        ),
-                        const PassengerListTile(
-                          icon: Icons.fitness_center_outlined,
-                          title: 'Academia',
-                          subtitle: 'Av. Central, 1500',
-                          bordered: false,
-                        ),
-                        PassengerListTile(
-                          icon: Icons.add_circle_outline,
-                          title: 'Adicionar local',
-                          subtitle: 'Salve um novo destino favorito',
-                          iconColor: darkGreen,
-                          bordered: false,
-                          onTap: () => showDialog<void>(
-                            context: context,
-                            builder: (context) => AlertDialog(
-                              title: const Text('Adicionar local'),
-                              content: const Text(
-                                'A busca e o salvamento de novos locais serão conectados ao mapa na próxima etapa.',
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () => Navigator.pop(context),
-                                  child: const Text('Fechar'),
+                                    IconButton(
+                                      onPressed: () {
+                                        setState(
+                                          () => _savedSheetExpanded = true,
+                                        );
+                                        _sheetController.animateTo(
+                                          .94,
+                                          duration: const Duration(
+                                            milliseconds: 480,
+                                          ),
+                                          curve: Curves.easeInOutCubic,
+                                        );
+                                      },
+                                      icon: const Icon(Icons.add),
+                                      color: darkGreen,
+                                      style: IconButton.styleFrom(
+                                        backgroundColor: green,
+                                        shape: const CircleBorder(),
+                                        minimumSize: const Size(38, 38),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
                           ),
                         ),
-                      ],
+                      ),
+                      Expanded(
+                        child: ListView(
+                          controller: controller,
+                          physics: const ClampingScrollPhysics(),
+                          padding: const EdgeInsets.fromLTRB(0, 0, 0, 24),
+                          children: [
+                            ...[
+                              const PassengerListTile(
+                                icon: Icons.home_outlined,
+                                title: 'Casa',
+                                subtitle: 'Rua das Flores, 123',
+                                bordered: false,
+                              ),
+                              const PassengerListTile(
+                                icon: Icons.work_outline,
+                                title: 'Trabalho',
+                                subtitle: 'Av. Paulista, 1000',
+                                bordered: false,
+                              ),
+                              const PassengerListTile(
+                                icon: Icons.family_restroom_outlined,
+                                title: 'Casa da família',
+                                subtitle: 'Rua das Palmeiras, 45',
+                                bordered: false,
+                              ),
+                              const PassengerListTile(
+                                icon: Icons.school_outlined,
+                                title: 'Faculdade',
+                                subtitle: 'Av. Universitária, 800',
+                                bordered: false,
+                              ),
+                              const PassengerListTile(
+                                icon: Icons.local_grocery_store_outlined,
+                                title: 'Supermercado',
+                                subtitle: 'Rua do Comércio, 210',
+                                bordered: false,
+                              ),
+                              const PassengerListTile(
+                                icon: Icons.fitness_center_outlined,
+                                title: 'Academia',
+                                subtitle: 'Av. Central, 1500',
+                                bordered: false,
+                              ),
+                              PassengerListTile(
+                                icon: Icons.add_circle_outline,
+                                title: 'Adicionar local',
+                                subtitle: 'Salve um novo destino favorito',
+                                iconColor: darkGreen,
+                                bordered: false,
+                                onTap: () => showDialog<void>(
+                                  context: context,
+                                  builder: (context) => AlertDialog(
+                                    title: const Text('Adicionar local'),
+                                    content: const Text(
+                                      'A busca e o salvamento de novos locais serão conectados ao mapa na próxima etapa.',
+                                    ),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () => Navigator.pop(context),
+                                        child: const Text('Fechar'),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
