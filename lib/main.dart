@@ -1370,19 +1370,6 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
   double extent = .16;
   bool moved = false;
   double startY = 0;
-  double dragStartY = 0;
-  double totalDragDelta = 0;
-
-  void settle() {
-    final target = totalDragDelta > 6
-        ? .16
-        : totalDragDelta < -6
-        ? .94
-        : extent >= .55
-        ? .94
-        : .16;
-    setState(() => extent = target);
-  }
 
   @override
   Widget build(BuildContext context) => Align(
@@ -1391,7 +1378,7 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOutCubic,
       width: double.infinity,
-      height: MediaQuery.sizeOf(context).height * extent,
+      height: extent <= .16 ? 78 : MediaQuery.sizeOf(context).height * extent,
       child: Material(
         color: Colors.white,
         elevation: 12,
@@ -1402,13 +1389,10 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
             Listener(
               onPointerDown: (event) {
                 startY = event.position.dy;
-                dragStartY = event.position.dy;
-                totalDragDelta = 0;
                 moved = false;
               },
               onPointerMove: (event) {
                 final dy = event.position.dy - startY;
-                totalDragDelta = event.position.dy - dragStartY;
                 if (dy.abs() > 6) moved = true;
                 setState(() {
                   extent = (extent - dy / MediaQuery.sizeOf(context).height)
@@ -1419,8 +1403,6 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
               onPointerUp: (_) {
                 if (!moved) {
                   setState(() => extent = extent < .55 ? .94 : .16);
-                } else {
-                  settle();
                 }
               },
               child: Container(
