@@ -1446,14 +1446,31 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
                             ),
                           ),
                         ),
-                        Container(
-                          width: 38,
-                          height: 38,
-                          decoration: const BoxDecoration(
-                            color: green,
-                            shape: BoxShape.circle,
+                        GestureDetector(
+                          onTap: () => showDialog<void>(
+                            context: context,
+                            builder: (context) => AlertDialog(
+                              title: const Text('Adicionar local'),
+                              content: const Text(
+                                'A busca e o salvamento de novos locais serão conectados ao mapa na próxima etapa.',
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.pop(context),
+                                  child: const Text('Fechar'),
+                                ),
+                              ],
+                            ),
                           ),
-                          child: const Icon(Icons.add, color: darkGreen),
+                          child: Container(
+                            width: 38,
+                            height: 38,
+                            decoration: const BoxDecoration(
+                              color: green,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.add, color: darkGreen),
+                          ),
                         ),
                       ],
                     ),
@@ -1536,6 +1553,28 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
                       title: 'Hospital',
                       subtitle: 'Av. da Saúde, 900',
                       bordered: false,
+                    ),
+                    PassengerListTile(
+                      icon: Icons.add_circle_outline,
+                      title: 'Adicionar local',
+                      subtitle: 'Salve um novo destino favorito',
+                      iconColor: darkGreen,
+                      bordered: false,
+                      onTap: () => showDialog<void>(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          title: const Text('Adicionar local'),
+                          content: const Text(
+                            'A busca e o salvamento de novos locais serão conectados ao mapa na próxima etapa.',
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context),
+                              child: const Text('Fechar'),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ],
                 ),
