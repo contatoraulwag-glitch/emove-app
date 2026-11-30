@@ -1300,37 +1300,44 @@ class _PassengerHomeState extends State<PassengerHome> {
                           icon: Icons.home_outlined,
                           title: 'Casa',
                           subtitle: 'Rua das Flores, 123',
+                          bordered: false,
                         ),
                         const PassengerListTile(
                           icon: Icons.work_outline,
                           title: 'Trabalho',
                           subtitle: 'Av. Paulista, 1000',
+                          bordered: false,
                         ),
                         const PassengerListTile(
                           icon: Icons.family_restroom_outlined,
                           title: 'Casa da família',
                           subtitle: 'Rua das Palmeiras, 45',
+                          bordered: false,
                         ),
                         const PassengerListTile(
                           icon: Icons.school_outlined,
                           title: 'Faculdade',
                           subtitle: 'Av. Universitária, 800',
+                          bordered: false,
                         ),
                         const PassengerListTile(
                           icon: Icons.local_grocery_store_outlined,
                           title: 'Supermercado',
                           subtitle: 'Rua do Comércio, 210',
+                          bordered: false,
                         ),
                         const PassengerListTile(
                           icon: Icons.fitness_center_outlined,
                           title: 'Academia',
                           subtitle: 'Av. Central, 1500',
+                          bordered: false,
                         ),
                         PassengerListTile(
                           icon: Icons.add_circle_outline,
                           title: 'Adicionar local',
                           subtitle: 'Salve um novo destino favorito',
                           iconColor: darkGreen,
+                          bordered: false,
                           onTap: () => showDialog<void>(
                             context: context,
                             builder: (context) => AlertDialog(
@@ -5082,6 +5089,7 @@ class PassengerListTile extends StatelessWidget {
   final String subtitle;
   final VoidCallback? onTap;
   final Color? iconColor;
+  final bool bordered;
   const PassengerListTile({
     super.key,
     required this.icon,
@@ -5089,6 +5097,7 @@ class PassengerListTile extends StatelessWidget {
     required this.subtitle,
     this.onTap,
     this.iconColor,
+    this.bordered = true,
   });
   @override
   Widget build(BuildContext context) => GestureDetector(
@@ -5096,10 +5105,14 @@ class PassengerListTile extends StatelessWidget {
     child: Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.black12),
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: bordered
+          ? BoxDecoration(
+              border: Border.all(color: Colors.black12),
+              borderRadius: BorderRadius.circular(16),
+            )
+          : const BoxDecoration(
+              border: Border(bottom: BorderSide(color: Colors.black12)),
+            ),
       child: Row(
         children: [
           Icon(icon, color: iconColor ?? green),
