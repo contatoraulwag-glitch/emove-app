@@ -1149,7 +1149,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                   child: ListView(
                     controller: controller,
                     physics: const ClampingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(0, 10, 0, 24),
+                    padding: const EdgeInsets.fromLTRB(0, 0, 0, 24),
                     children: [
                       if (!_savedSheetExpanded)
                         GestureDetector(
