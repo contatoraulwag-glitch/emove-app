@@ -1123,7 +1123,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                     ? const BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(26),
+                          top: Radius.circular(18),
                         ),
                         boxShadow: [
                           BoxShadow(
