@@ -1012,6 +1012,18 @@ class _PassengerHomeState extends State<PassengerHome> {
       DraggableScrollableController();
   bool _savedSheetExpanded = false;
 
+  Widget _sheetHandle() => Center(
+    child: Container(
+      width: 42,
+      height: 5,
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        color: Colors.white54,
+        borderRadius: BorderRadius.circular(5),
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) => Column(
     children: [
@@ -1139,17 +1151,6 @@ class _PassengerHomeState extends State<PassengerHome> {
                     physics: const ClampingScrollPhysics(),
                     padding: const EdgeInsets.fromLTRB(0, 10, 0, 24),
                     children: [
-                      if (_savedSheetExpanded)
-                        Center(
-                          child: Container(
-                            width: 42,
-                            height: 5,
-                            decoration: BoxDecoration(
-                              color: Colors.black26,
-                              borderRadius: BorderRadius.circular(5),
-                            ),
-                          ),
-                        ),
                       if (!_savedSheetExpanded)
                         GestureDetector(
                           onTap: () {
@@ -1162,48 +1163,58 @@ class _PassengerHomeState extends State<PassengerHome> {
                           },
                           child: Padding(
                             padding: const EdgeInsets.fromLTRB(20, 12, 20, 14),
-                            child: Row(
+                            child: Column(
                               children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 6,
-                                    vertical: 2,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: const EmoveLogo(width: 72, height: 24),
-                                ),
-                                const SizedBox(width: 10),
-                                const Expanded(
-                                  child: Text(
-                                    'Locais salvos',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                                IconButton(
-                                  onPressed: () {
-                                    setState(() => _savedSheetExpanded = true);
-                                    _sheetController.animateTo(
-                                      .94,
-                                      duration: const Duration(
-                                        milliseconds: 480,
+                                _sheetHandle(),
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 6,
+                                        vertical: 2,
                                       ),
-                                      curve: Curves.easeInOutCubic,
-                                    );
-                                  },
-                                  icon: const Icon(Icons.add),
-                                  color: darkGreen,
-                                  style: IconButton.styleFrom(
-                                    backgroundColor: green,
-                                    shape: const CircleBorder(),
-                                    minimumSize: const Size(38, 38),
-                                  ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: const EmoveLogo(
+                                        width: 72,
+                                        height: 24,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    const Expanded(
+                                      child: Text(
+                                        'Locais salvos',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                    IconButton(
+                                      onPressed: () {
+                                        setState(
+                                          () => _savedSheetExpanded = true,
+                                        );
+                                        _sheetController.animateTo(
+                                          .94,
+                                          duration: const Duration(
+                                            milliseconds: 480,
+                                          ),
+                                          curve: Curves.easeInOutCubic,
+                                        );
+                                      },
+                                      icon: const Icon(Icons.add),
+                                      color: darkGreen,
+                                      style: IconButton.styleFrom(
+                                        backgroundColor: green,
+                                        shape: const CircleBorder(),
+                                        minimumSize: const Size(38, 38),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
@@ -1232,39 +1243,47 @@ class _PassengerHomeState extends State<PassengerHome> {
                                 bottom: Radius.zero,
                               ),
                             ),
-                            child: Row(
+                            child: Column(
                               children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 6,
-                                    vertical: 2,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: const EmoveLogo(width: 72, height: 24),
-                                ),
-                                const SizedBox(width: 10),
-                                const Expanded(
-                                  child: Text(
-                                    'Locais salvos',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w700,
-                                      color: Colors.white,
+                                _sheetHandle(),
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 6,
+                                        vertical: 2,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: const EmoveLogo(
+                                        width: 72,
+                                        height: 24,
+                                      ),
                                     ),
-                                  ),
-                                ),
-                                IconButton(
-                                  onPressed: () {},
-                                  icon: const Icon(Icons.add),
-                                  color: darkGreen,
-                                  style: IconButton.styleFrom(
-                                    backgroundColor: green,
-                                    shape: const CircleBorder(),
-                                    minimumSize: const Size(38, 38),
-                                  ),
+                                    const SizedBox(width: 10),
+                                    const Expanded(
+                                      child: Text(
+                                        'Locais salvos',
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w700,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                    IconButton(
+                                      onPressed: () {},
+                                      icon: const Icon(Icons.add),
+                                      color: darkGreen,
+                                      style: IconButton.styleFrom(
+                                        backgroundColor: green,
+                                        shape: const CircleBorder(),
+                                        minimumSize: const Size(38, 38),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
