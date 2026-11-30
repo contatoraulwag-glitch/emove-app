@@ -1111,6 +1111,7 @@ class _PassengerHomeState extends State<PassengerHome> {
               ),
             ),
             DraggableScrollableSheet(
+              expand: false,
               initialChildSize: .16,
               minChildSize: .16,
               maxChildSize: .94,
