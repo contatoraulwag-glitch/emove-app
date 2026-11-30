@@ -1460,7 +1460,11 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
               child: NotificationListener<ScrollNotification>(
                 onNotification: (notification) {
                   if (notification is OverscrollNotification &&
+                      notification.dragDetails != null &&
                       notification.overscroll < 0 &&
+                      notification.overscroll.abs() > 10 &&
+                      notification.metrics.pixels <=
+                          notification.metrics.minScrollExtent &&
                       extent > .16) {
                     setState(() => extent = .16);
                   }
