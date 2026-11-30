@@ -1016,7 +1016,7 @@ class _PassengerHomeState extends State<PassengerHome> {
     child: Container(
       width: 42,
       height: 5,
-      margin: const EdgeInsets.only(bottom: 8),
+      margin: const EdgeInsets.only(bottom: 4),
       decoration: BoxDecoration(
         color: Colors.white54,
         borderRadius: BorderRadius.circular(5),
@@ -1162,7 +1162,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                             );
                           },
                           child: Padding(
-                            padding: const EdgeInsets.fromLTRB(20, 12, 20, 14),
+                            padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
                             child: Column(
                               children: [
                                 _sheetHandle(),
@@ -1234,7 +1234,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                             margin: EdgeInsets.zero,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 20,
-                              vertical: 14,
+                              vertical: 10,
                             ),
                             decoration: const BoxDecoration(
                               color: darkGreen,
