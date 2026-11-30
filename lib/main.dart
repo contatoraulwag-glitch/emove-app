@@ -1182,10 +1182,10 @@ class _PassengerHomeState extends State<PassengerHome> {
                             );
                           },
                           onTap: () {
-                            final target = _savedSheetExpanded ? .16 : .94;
-                            setState(
-                              () => _savedSheetExpanded = !_savedSheetExpanded,
-                            );
+                            if (!_sheetController.isAttached) return;
+                            final target = _sheetController.size < .55
+                                ? .94
+                                : .16;
                             _sheetController.animateTo(
                               target,
                               duration: const Duration(milliseconds: 480),
