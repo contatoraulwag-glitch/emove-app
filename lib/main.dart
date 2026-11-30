@@ -1161,62 +1161,67 @@ class _PassengerHomeState extends State<PassengerHome> {
                               curve: Curves.easeInOutCubic,
                             );
                           },
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
-                            child: Column(
-                              children: [
-                                _sheetHandle(),
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 6,
-                                        vertical: 2,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      child: const EmoveLogo(
-                                        width: 72,
-                                        height: 24,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 10),
-                                    const Expanded(
-                                      child: Text(
-                                        'Locais salvos',
-                                        style: TextStyle(
+                          child: SizedBox(
+                            height: 78,
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
+                              child: Column(
+                                children: [
+                                  _sheetHandle(),
+                                  Row(
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 6,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
                                           color: Colors.white,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w700,
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                        ),
+                                        child: const EmoveLogo(
+                                          width: 72,
+                                          height: 24,
                                         ),
                                       ),
-                                    ),
-                                    IconButton(
-                                      onPressed: () {
-                                        setState(
-                                          () => _savedSheetExpanded = true,
-                                        );
-                                        _sheetController.animateTo(
-                                          .94,
-                                          duration: const Duration(
-                                            milliseconds: 480,
+                                      const SizedBox(width: 10),
+                                      const Expanded(
+                                        child: Text(
+                                          'Locais salvos',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w700,
                                           ),
-                                          curve: Curves.easeInOutCubic,
-                                        );
-                                      },
-                                      icon: const Icon(Icons.add),
-                                      color: darkGreen,
-                                      style: IconButton.styleFrom(
-                                        backgroundColor: green,
-                                        shape: const CircleBorder(),
-                                        minimumSize: const Size(38, 38),
+                                        ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                              ],
+                                      IconButton(
+                                        onPressed: () {
+                                          setState(
+                                            () => _savedSheetExpanded = true,
+                                          );
+                                          _sheetController.animateTo(
+                                            .94,
+                                            duration: const Duration(
+                                              milliseconds: 480,
+                                            ),
+                                            curve: Curves.easeInOutCubic,
+                                          );
+                                        },
+                                        icon: const Icon(Icons.add),
+                                        color: darkGreen,
+                                        style: IconButton.styleFrom(
+                                          backgroundColor: green,
+                                          shape: const CircleBorder(),
+                                          minimumSize: const Size(38, 38),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -1232,6 +1237,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                           },
                           child: Container(
                             margin: EdgeInsets.zero,
+                            height: 78,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 20,
                               vertical: 10,
@@ -1289,7 +1295,7 @@ class _PassengerHomeState extends State<PassengerHome> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 0),
                         const PassengerListTile(
                           icon: Icons.home_outlined,
                           title: 'Casa',
