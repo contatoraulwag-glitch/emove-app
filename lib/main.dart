@@ -1427,14 +1427,7 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
                     ),
                     Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          color: Colors.white,
-                          child: const EmoveLogo(width: 72, height: 24),
-                        ),
+                        const EmoveLogo(width: 72, height: 24),
                         const SizedBox(width: 10),
                         const Expanded(
                           child: Text(
