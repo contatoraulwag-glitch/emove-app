@@ -1446,23 +1446,21 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
                             ),
                           ),
                         ),
-                        GestureDetector(
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => const SavedLocationAddScreen(),
-                            ),
-                          ),
-                          child: Material(
-                            color: green,
-                            shape: const CircleBorder(),
-                            child: InkWell(
-                              customBorder: const CircleBorder(),
-                              splashColor: darkGreen.withValues(alpha: .18),
-                              child: const SizedBox(
-                                width: 38,
-                                height: 38,
-                                child: Icon(Icons.add, color: darkGreen),
+                        Material(
+                          color: green,
+                          shape: const CircleBorder(),
+                          child: InkWell(
+                            customBorder: const CircleBorder(),
+                            splashColor: darkGreen.withValues(alpha: .18),
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => const SavedLocationAddScreen(),
                               ),
+                            ),
+                            child: const SizedBox(
+                              width: 38,
+                              height: 38,
+                              child: Icon(Icons.add, color: Colors.white),
                             ),
                           ),
                         ),
@@ -1580,19 +1578,17 @@ class SavedLocationAddScreen extends StatefulWidget {
 
 class _SavedLocationAddScreenState extends State<SavedLocationAddScreen> {
   final searchController = TextEditingController();
-  final nameController = TextEditingController();
   String selectedAddress = '';
 
   @override
   void dispose() {
     searchController.dispose();
-    nameController.dispose();
     super.dispose();
   }
 
-  void selectAddress(String address) {
+  void selectAddress(String address, {bool fillSearch = true}) {
     setState(() => selectedAddress = address);
-    searchController.text = address;
+    if (fillSearch) searchController.text = address;
   }
 
   @override
@@ -1624,7 +1620,7 @@ class _SavedLocationAddScreenState extends State<SavedLocationAddScreen> {
           ),
           const SizedBox(height: 16),
           ListTile(
-            tileColor: const Color(0xFFE8FFD0),
+            tileColor: green.withValues(alpha: .12),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
@@ -1634,7 +1630,8 @@ class _SavedLocationAddScreenState extends State<SavedLocationAddScreen> {
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
             trailing: const Icon(Icons.chevron_right, color: darkGreen),
-            onTap: () => selectAddress('Minha localização atual'),
+            onTap: () =>
+                selectAddress('Minha localização atual', fillSearch: false),
           ),
           const SizedBox(height: 26),
           const Text(
@@ -1661,18 +1658,7 @@ class _SavedLocationAddScreenState extends State<SavedLocationAddScreen> {
             title: 'Academia',
             address: 'Rua Augusta, 567 – Consolação',
           ),
-          const SizedBox(height: 20),
-          TextField(
-            controller: nameController,
-            decoration: InputDecoration(
-              labelText: 'Nome do local',
-              hintText: 'Ex.: Casa, Trabalho ou Academia',
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 24),
           SizedBox(
             height: 54,
             child: ElevatedButton(
@@ -1681,7 +1667,7 @@ class _SavedLocationAddScreenState extends State<SavedLocationAddScreen> {
                   : () => Navigator.of(context).pop(),
               style: ElevatedButton.styleFrom(
                 backgroundColor: green,
-                foregroundColor: darkGreen,
+                foregroundColor: Colors.white,
                 disabledBackgroundColor: const Color(0xFFE0E6E2),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(28),
@@ -1705,7 +1691,7 @@ class _SavedLocationAddScreenState extends State<SavedLocationAddScreen> {
   }) => ListTile(
     contentPadding: EdgeInsets.zero,
     leading: CircleAvatar(
-      backgroundColor: const Color(0xFFE8FFD0),
+      backgroundColor: green.withValues(alpha: .12),
       foregroundColor: darkGreen,
       child: Icon(icon),
     ),
