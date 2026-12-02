@@ -1702,6 +1702,127 @@ class _SavedLocationAddScreenState extends State<SavedLocationAddScreen> {
   );
 }
 
+class SavedLocationEditScreen extends StatelessWidget {
+  final String title;
+  final String address;
+  const SavedLocationEditScreen({
+    super.key,
+    required this.title,
+    required this.address,
+  });
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      backgroundColor: darkGreen,
+      foregroundColor: Colors.white,
+      title: const Text('Editar local salvo'),
+    ),
+    body: ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        TextField(
+          controller: TextEditingController(text: title),
+          decoration: const InputDecoration(labelText: 'Nome do local'),
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          controller: TextEditingController(text: address),
+          decoration: const InputDecoration(labelText: 'Endereço'),
+        ),
+        const SizedBox(height: 20),
+        SwitchListTile(
+          value: false,
+          onChanged: (_) {},
+          title: const Text('Definir como local principal'),
+          activeColor: green,
+        ),
+        const SizedBox(height: 18),
+        ElevatedButton(
+          onPressed: () => Navigator.pop(context),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: green,
+            foregroundColor: Colors.white,
+          ),
+          child: const Text('Salvar alterações'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text(
+            'Excluir local salvo',
+            style: TextStyle(color: Colors.red),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class RideConfirmationScreen extends StatelessWidget {
+  final String title;
+  final String address;
+  const RideConfirmationScreen({
+    super.key,
+    required this.title,
+    required this.address,
+  });
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      backgroundColor: darkGreen,
+      foregroundColor: Colors.white,
+      title: const Text('Confirmar corrida'),
+    ),
+    body: ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        ListTile(
+          tileColor: green.withValues(alpha: .12),
+          leading: const Icon(Icons.home_outlined, color: darkGreen),
+          title: Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          subtitle: Text(address),
+        ),
+        const SizedBox(height: 18),
+        const ListTile(
+          leading: Icon(Icons.my_location, color: darkGreen),
+          title: Text('Ponto de embarque'),
+          subtitle: Text('Sua localização atual'),
+        ),
+        const ListTile(
+          leading: Icon(Icons.schedule, color: darkGreen),
+          title: Text('Tempo estimado'),
+          trailing: Text('12 min'),
+        ),
+        const ListTile(
+          leading: Icon(Icons.credit_card, color: darkGreen),
+          title: Text('Forma de pagamento'),
+          trailing: Text('Cartão'),
+        ),
+        const SizedBox(height: 24),
+        SizedBox(
+          height: 54,
+          child: ElevatedButton(
+            onPressed: () => Navigator.pop(context),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: green,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Confirmar corrida'),
+          ),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancelar'),
+        ),
+      ],
+    ),
+  );
+}
+
 class PassengerInbox extends StatefulWidget {
   const PassengerInbox({super.key});
   @override
@@ -5435,47 +5556,102 @@ class PassengerListTile extends StatelessWidget {
     this.bordered = true,
   });
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTap: onTap,
-    child: Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(14),
-      decoration: bordered
-          ? BoxDecoration(
-              border: Border.all(color: Colors.black12),
-              borderRadius: BorderRadius.circular(16),
-            )
-          : const BoxDecoration(
-              border: Border(bottom: BorderSide(color: Colors.black12)),
-            ),
-      child: Row(
-        children: [
-          Icon(icon, color: iconColor ?? green),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
+  Widget build(BuildContext context) {
+    const savedTitles = {
+      'Casa',
+      'Trabalho',
+      'Casa da família',
+      'Faculdade',
+      'Supermercado',
+      'Academia',
+      'Casa da mãe',
+      'Parque central',
+      'Aeroporto',
+      'Restaurante favorito',
+      'Hospital',
+    };
+    final effectiveOnTap =
+        onTap ??
+        (savedTitles.contains(title)
+            ? () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) =>
+                      RideConfirmationScreen(title: title, address: subtitle),
+                ),
+              )
+            : null);
+    return GestureDetector(
+      onTap: effectiveOnTap,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.all(14),
+        decoration: bordered
+            ? BoxDecoration(
+                border: Border.all(color: Colors.black12),
+                borderRadius: BorderRadius.circular(16),
+              )
+            : const BoxDecoration(
+                border: Border(bottom: BorderSide(color: Colors.black12)),
+              ),
+        child: Row(
+          children: [
+            Icon(icon, color: iconColor ?? green),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  subtitle,
-                  style: const TextStyle(fontSize: 13, color: Colors.black54),
-                ),
-              ],
+                  const SizedBox(height: 3),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(fontSize: 13, color: Colors.black54),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const Icon(Icons.chevron_right, color: Colors.black45),
-        ],
+            Builder(
+              builder: (context) {
+                const savedTitles = {
+                  'Casa',
+                  'Trabalho',
+                  'Casa da família',
+                  'Faculdade',
+                  'Supermercado',
+                  'Academia',
+                  'Casa da mãe',
+                  'Parque central',
+                  'Aeroporto',
+                  'Restaurante favorito',
+                  'Hospital',
+                };
+                if (!savedTitles.contains(title)) {
+                  return const Icon(Icons.chevron_right, color: Colors.black45);
+                }
+                return GestureDetector(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => SavedLocationEditScreen(
+                        title: title,
+                        address: subtitle,
+                      ),
+                    ),
+                  ),
+                  child: const Icon(Icons.edit_outlined, color: darkGreen),
+                );
+              },
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class PersonalDataTile extends StatefulWidget {
