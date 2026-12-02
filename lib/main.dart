@@ -1447,19 +1447,9 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
                           ),
                         ),
                         GestureDetector(
-                          onTap: () => showDialog<void>(
-                            context: context,
-                            builder: (context) => AlertDialog(
-                              title: const Text('Adicionar local'),
-                              content: const Text(
-                                'A busca e o salvamento de novos locais serão conectados ao mapa na próxima etapa.',
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () => Navigator.pop(context),
-                                  child: const Text('Fechar'),
-                                ),
-                              ],
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const SavedLocationAddScreen(),
                             ),
                           ),
                           child: Material(
@@ -1564,19 +1554,9 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
                       subtitle: 'Salve um novo destino favorito',
                       iconColor: darkGreen,
                       bordered: false,
-                      onTap: () => showDialog<void>(
-                        context: context,
-                        builder: (context) => AlertDialog(
-                          title: const Text('Adicionar local'),
-                          content: const Text(
-                            'A busca e o salvamento de novos locais serão conectados ao mapa na próxima etapa.',
-                          ),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context),
-                              child: const Text('Fechar'),
-                            ),
-                          ],
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const SavedLocationAddScreen(),
                         ),
                       ),
                     ),
@@ -1588,6 +1568,151 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
         ),
       ),
     ),
+  );
+}
+
+class SavedLocationAddScreen extends StatefulWidget {
+  const SavedLocationAddScreen({super.key});
+
+  @override
+  State<SavedLocationAddScreen> createState() => _SavedLocationAddScreenState();
+}
+
+class _SavedLocationAddScreenState extends State<SavedLocationAddScreen> {
+  final searchController = TextEditingController();
+  final nameController = TextEditingController();
+  String selectedAddress = '';
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    nameController.dispose();
+    super.dispose();
+  }
+
+  void selectAddress(String address) {
+    setState(() => selectedAddress = address);
+    searchController.text = address;
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    appBar: AppBar(
+      backgroundColor: darkGreen,
+      foregroundColor: Colors.white,
+      title: const Text('Adicionar local'),
+      elevation: 0,
+    ),
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+        children: [
+          TextField(
+            controller: searchController,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              hintText: 'Digite o endereço ou nome do local',
+              prefixIcon: const Icon(Icons.search, color: darkGreen),
+              filled: true,
+              fillColor: const Color(0xFFF1F3F2),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(18),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          ListTile(
+            tileColor: const Color(0xFFE8FFD0),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+            leading: const Icon(Icons.my_location, color: darkGreen),
+            title: const Text(
+              'Usar localização atual',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            trailing: const Icon(Icons.chevron_right, color: darkGreen),
+            onTap: () => selectAddress('Minha localização atual'),
+          ),
+          const SizedBox(height: 26),
+          const Text(
+            'Locais recentes',
+            style: TextStyle(
+              color: darkGreen,
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 8),
+          _recentLocation(
+            icon: Icons.home_outlined,
+            title: 'Casa',
+            address: 'Rua das Palmeiras, 210 – Jardim Europa',
+          ),
+          _recentLocation(
+            icon: Icons.work_outline,
+            title: 'Trabalho',
+            address: 'Av. Paulista, 1000 – Bela Vista',
+          ),
+          _recentLocation(
+            icon: Icons.fitness_center_outlined,
+            title: 'Academia',
+            address: 'Rua Augusta, 567 – Consolação',
+          ),
+          const SizedBox(height: 20),
+          TextField(
+            controller: nameController,
+            decoration: InputDecoration(
+              labelText: 'Nome do local',
+              hintText: 'Ex.: Casa, Trabalho ou Academia',
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            height: 54,
+            child: ElevatedButton(
+              onPressed: selectedAddress.isEmpty
+                  ? null
+                  : () => Navigator.of(context).pop(),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: green,
+                foregroundColor: darkGreen,
+                disabledBackgroundColor: const Color(0xFFE0E6E2),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(28),
+                ),
+              ),
+              child: const Text(
+                'Salvar local',
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _recentLocation({
+    required IconData icon,
+    required String title,
+    required String address,
+  }) => ListTile(
+    contentPadding: EdgeInsets.zero,
+    leading: CircleAvatar(
+      backgroundColor: const Color(0xFFE8FFD0),
+      foregroundColor: darkGreen,
+      child: Icon(icon),
+    ),
+    title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+    subtitle: Text(address),
+    trailing: const Icon(Icons.chevron_right, color: darkGreen),
+    onTap: () => selectAddress(address),
   );
 }
 
