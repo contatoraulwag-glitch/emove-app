@@ -53,6 +53,18 @@ Implementar inicialmente a nova Home do passageiro do eMove em Flutter, usando o
 
 Na retomada, `flutter pub get --offline` confirmou que `flutter_lints` não está no cache. Com rede habilitada, o Pub consultou pub.dev mas encerrou com código nativo `-1073741816` antes de concluir. As tentativas `flutter analyze --no-pub`, `flutter test --no-pub` e `flutter build apk --debug --no-pub` não produziram resultado conclusivo; o processo de validação foi interrompido para evitar deixar tarefas presas.
 
+## Diagnóstico e resolução ambiental — retomada posterior
+
+- Acesso HTTPS via `curl` a `https://pub.dev/api/packages/flutter_lints` respondeu HTTP 200; não foi identificado erro de certificado ou proxy configurado.
+- O Dart Pub falhava com `-1073741816` ao fazer o primeiro GET para pub.dev. O cache persistente foi criado em `C:\Users\Usuario\Documents\Codex\work\pub-cache` e preenchido com as versões fixadas em `pubspec.lock`, sem alterar versões nem remover dependências.
+- O SDK Flutter tinha `packages/flutter_web_plugins` removido no Git interno. Com autorização explícita, somente esse diretório foi restaurado a partir de `HEAD`; a versão Flutter/Dart foi preservada.
+- `flutter pub get --offline` concluiu com sucesso e atualizou apenas content-hashes do `pubspec.lock`.
+- O teste legado foi corrigido para inicializar `EmoveApp` em vez do template inexistente `MyApp`.
+- `flutter analyze --no-fatal-infos --no-fatal-warnings` passou com código 0. Permanecem avisos/depreciações preexistentes em `main.dart`.
+- `flutter test` compila até a etapa de iniciar `flutter_tester.exe`, mas o Windows/App Control bloqueia esse executável.
+- `flutter build apk --debug` chega ao Gradle, mas falha ao baixar Gradle 8.14 por `UnknownHostException: services.gradle.org`. O arquivo Gradle não está disponível em cache local.
+- ADB está instalado, porém o daemon não iniciou nesta sessão (`could not read ok from ADB Server`), portanto não houve instalação/execução visual no dispositivo.
+
 ## Pendências para a próxima sessão
 
 1. Executar `flutter analyze --offline` com `FLUTTER_SUPPRESS_ANALYTICS=true`.

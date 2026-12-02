@@ -489,10 +489,12 @@ class _MapPainter extends CustomPainter {
         alpha: dark ? .08 : .08,
       )
       ..strokeWidth = 2;
-    for (var x = 0.0; x < size.width; x += 58)
+    for (var x = 0.0; x < size.width; x += 58) {
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
-    for (var y = 0.0; y < size.height; y += 48)
+    }
+    for (var y = 0.0; y < size.height; y += 48) {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
+    }
     final route = Paint()
       ..color = EmoveTokens.electricGreen
       ..strokeWidth = 5
