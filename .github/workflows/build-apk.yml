@@ -31,7 +31,20 @@ jobs:
         run: flutter pub get
 
       - name: Gerar APK
-        run: flutter build apk --debug --android-skip-build-dependency-validation --verbose
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            echo "Tentativa de build $attempt/3"
+            if flutter build apk --debug --android-skip-build-dependency-validation --verbose; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Build falhou; aguardando antes de tentar novamente..."
+              sleep 45
+            fi
+          done
+          exit 1
 
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
