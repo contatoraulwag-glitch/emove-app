@@ -2,6 +2,8 @@
 
 Última atualização: 2026-12-02
 
+Retomada da sessão: o checkpoint `d556feb` foi confirmado. O Flutter SDK local foi localizado em `C:\Users\Usuario\Documents\Codex\work\flutter-sdk` e o caminho foi registrado no PATH do usuário. Versões confirmadas: Flutter 3.35.6 e Dart 3.9.2.
+
 ## Objetivo atual
 
 Implementar inicialmente a nova Home do passageiro do eMove em Flutter, usando o design aprovado no Google Stitch como referência. As demais telas ainda não foram alteradas.
@@ -48,6 +50,8 @@ Implementar inicialmente a nova Home do passageiro do eMove em Flutter, usando o
 - A resolução de dependências falhou por falta de acesso à rede/DNS para `pub.dev` e GitHub.
 - Por isso, `flutter analyze`, testes e build não foram concluídos nesta sessão.
 - `android/.kotlin/` contém artefatos gerados não rastreados e foi deixado fora do checkpoint.
+
+Na retomada, `flutter pub get --offline` confirmou que `flutter_lints` não está no cache. Com rede habilitada, o Pub consultou pub.dev mas encerrou com código nativo `-1073741816` antes de concluir. As tentativas `flutter analyze --no-pub`, `flutter test --no-pub` e `flutter build apk --debug --no-pub` não produziram resultado conclusivo; o processo de validação foi interrompido para evitar deixar tarefas presas.
 
 ## Pendências para a próxima sessão
 
