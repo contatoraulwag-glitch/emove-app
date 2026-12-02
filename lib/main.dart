@@ -1758,7 +1758,7 @@ class SavedLocationEditScreen extends StatelessWidget {
   );
 }
 
-class RideConfirmationScreen extends StatelessWidget {
+class RideConfirmationScreen extends StatefulWidget {
   final String title;
   final String address;
   const RideConfirmationScreen({
@@ -1766,6 +1766,13 @@ class RideConfirmationScreen extends StatelessWidget {
     required this.title,
     required this.address,
   });
+
+  @override
+  State<RideConfirmationScreen> createState() => _RideConfirmationScreenState();
+}
+
+class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
+  String selectedPayment = 'Cartão de crédito';
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -1781,10 +1788,10 @@ class RideConfirmationScreen extends StatelessWidget {
           tileColor: green.withValues(alpha: .12),
           leading: const Icon(Icons.home_outlined, color: darkGreen),
           title: Text(
-            title,
+            widget.title,
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
-          subtitle: Text(address),
+          subtitle: Text(widget.address),
         ),
         const SizedBox(height: 18),
         const ListTile(
@@ -1797,10 +1804,36 @@ class RideConfirmationScreen extends StatelessWidget {
           title: Text('Tempo estimado'),
           trailing: Text('12 min'),
         ),
-        const ListTile(
-          leading: Icon(Icons.credit_card, color: darkGreen),
-          title: Text('Forma de pagamento'),
-          trailing: Text('Cartão'),
+        const Text(
+          'Forma de pagamento',
+          style: TextStyle(
+            color: darkGreen,
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final option in const [
+              'Pix',
+              'Cartão de débito',
+              'Cartão de crédito',
+              'Carteira eMove',
+            ])
+              ChoiceChip(
+                label: Text(option),
+                selected: selectedPayment == option,
+                selectedColor: green,
+                labelStyle: TextStyle(
+                  color: selectedPayment == option ? Colors.white : darkGreen,
+                  fontWeight: FontWeight.w600,
+                ),
+                onSelected: (_) => setState(() => selectedPayment = option),
+              ),
+          ],
         ),
         const SizedBox(height: 24),
         SizedBox(
