@@ -1427,7 +1427,12 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
                     ),
                     Row(
                       children: [
-                        const EmoveLogo(width: 72, height: 24),
+                        Image.asset(
+                          'assets/logo_header_transparente.png',
+                          width: 72,
+                          height: 24,
+                          fit: BoxFit.contain,
+                        ),
                         const SizedBox(width: 10),
                         const Expanded(
                           child: Text(
