@@ -1429,8 +1429,8 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
                       children: [
                         Image.asset(
                           'assets/logo_header_transparente.png',
-                          width: 72,
-                          height: 24,
+                          width: 94,
+                          height: 30,
                           fit: BoxFit.contain,
                         ),
                         const SizedBox(width: 10),
