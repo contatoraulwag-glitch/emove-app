@@ -1,0 +1,64 @@
+# Estado do redesign da Home do passageiro
+
+Última atualização: 2026-12-02
+
+## Objetivo atual
+
+Implementar inicialmente a nova Home do passageiro do eMove em Flutter, usando o design aprovado no Google Stitch como referência. As demais telas ainda não foram alteradas.
+
+## Alterações realizadas
+
+- `lib/design_system.dart`
+  - Criado Design System centralizado com tokens oficiais do eMove.
+  - Temas claro e escuro.
+  - Cores principais: `#003E2F`, `#24D995`, `#FFFFFF`.
+  - Superfícies, bordas, tipografia, espaçamento, estados de foco e navegação Material 3.
+  - `emoveThemeMode` permite alternar o tema durante a execução.
+
+- `lib/home_redesign.dart`
+  - Criada nova Home nativa Flutter, sem HTML/WebView.
+  - Cabeçalho com logo, perfil, notificações e alternância de tema.
+  - Card de origem/destino e CTA “Pedir eMove”.
+  - Mapa visual nativo com `CustomPainter`, rota e indicadores.
+  - Seleção de modalidades com estados selecionado/não selecionado.
+  - Locais salvos e navegação preparada para uso com uma mão.
+
+- `lib/main.dart`
+  - MaterialApp passou a usar os temas globais claro/escuro.
+  - Shell do passageiro passou a renderizar a nova Home.
+  - Navegação existente para Viagens, Carteira, Perfil e Caixa de entrada foi preservada.
+  - Home antiga foi mantida como `LegacyPassengerHome` para facilitar rollback/comparação.
+
+## Checkpoints Git
+
+- `a930528` — `chore: checkpoint before passenger home redesign`
+  - Estado anterior à implementação da nova Home.
+- Este commit — checkpoint de retomada da implementação atual.
+
+## Verificações concluídas
+
+- `dart format` executado nos três arquivos alterados/criados.
+- `git diff --check` sem erros de whitespace.
+- Código revisado estaticamente após a separação dos componentes.
+
+## Problemas encontrados
+
+- `flutter` e `dart` não estavam no PATH inicialmente; foi localizada uma instalação em `C:\Users\Usuario\Documents\Codex\work\flutter-sdk`.
+- O Flutter tentou acessar `C:\Users\Usuario\AppData\Roaming\.dart-tool\dart-flutter-telemetry-session.json` e recebeu `Acesso negado`.
+- A resolução de dependências falhou por falta de acesso à rede/DNS para `pub.dev` e GitHub.
+- Por isso, `flutter analyze`, testes e build não foram concluídos nesta sessão.
+- `android/.kotlin/` contém artefatos gerados não rastreados e foi deixado fora do checkpoint.
+
+## Pendências para a próxima sessão
+
+1. Executar `flutter analyze --offline` com `FLUTTER_SUPPRESS_ANALYTICS=true`.
+2. Executar `flutter test` em modo offline, se as dependências estiverem disponíveis.
+3. Corrigir eventuais erros de compilação ou lint.
+4. Executar `flutter build apk --debug` ou iniciar o app no dispositivo/emulador.
+5. Validar visualmente a Home clara e escura.
+6. Ajustar logo em modo escuro caso o asset oficial precise de uma variante de contraste.
+7. Só depois da validação da Home, avançar para as demais telas.
+
+## Regra de segurança
+
+Não modificar as demais telas até a Home ser validada visualmente. Preservar autenticação, navegação, mapas, Supabase, permissões e regras de negócio existentes.

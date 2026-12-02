@@ -6,8 +6,10 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:app_settings/app_settings.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'design_system.dart';
+import 'home_redesign.dart';
 
-const green = Color(0xFF0BBF72);
+const green = EmoveTokens.electricGreen;
 const darkGreen = Color(0xFF003E2F);
 final ValueNotifier<String?> profileImagePath = ValueNotifier<String?>(null);
 
@@ -23,18 +25,16 @@ Future<void> main() async {
 class EmoveApp extends StatelessWidget {
   const EmoveApp({super.key});
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    title: 'eMove',
-    themeMode: ThemeMode.light,
-    theme: ThemeData(
-      brightness: Brightness.light,
-      colorScheme: ColorScheme.fromSeed(seedColor: green),
-      scaffoldBackgroundColor: Colors.white,
-      canvasColor: Colors.white,
-      useMaterial3: true,
+  Widget build(BuildContext context) => ValueListenableBuilder<ThemeMode>(
+    valueListenable: emoveThemeMode,
+    builder: (_, mode, __) => MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'eMove',
+      themeMode: mode,
+      theme: EmoveTokens.lightTheme(),
+      darkTheme: EmoveTokens.darkTheme(),
+      home: const SplashScreen(),
     ),
-    home: const SplashScreen(),
   );
 }
 
@@ -916,8 +916,12 @@ class PassengerShell extends StatefulWidget {
 class _PassengerShellState extends State<PassengerShell> {
   late int index = widget.initialIndex;
 
-  static const pages = [
-    PassengerHome(),
+  List<Widget> _pages(BuildContext context) => [
+    PassengerHome(
+      onOpenInbox: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const PassengerInbox())),
+    ),
     PassengerTrips(),
     PassengerWallet(),
     PassengerProfile(),
@@ -963,7 +967,7 @@ class _PassengerShellState extends State<PassengerShell> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: IndexedStack(index: index, children: pages),
+    body: IndexedStack(index: index, children: _pages(context)),
     bottomNavigationBar: NavigationBar(
       selectedIndex: index,
       onDestinationSelected: (value) => setState(() => index = value),
@@ -1001,13 +1005,13 @@ class _PassengerShellState extends State<PassengerShell> {
   );
 }
 
-class PassengerHome extends StatefulWidget {
-  const PassengerHome({super.key});
+class LegacyPassengerHome extends StatefulWidget {
+  const LegacyPassengerHome({super.key});
   @override
-  State<PassengerHome> createState() => _PassengerHomeState();
+  State<LegacyPassengerHome> createState() => _LegacyPassengerHomeState();
 }
 
-class _PassengerHomeState extends State<PassengerHome> {
+class _LegacyPassengerHomeState extends State<LegacyPassengerHome> {
   final DraggableScrollableController _sheetController =
       DraggableScrollableController();
   bool _savedSheetExpanded = false;
