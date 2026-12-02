@@ -1601,7 +1601,7 @@ class _SavedLocationAddScreenState extends State<SavedLocationAddScreen> {
     appBar: AppBar(
       backgroundColor: darkGreen,
       foregroundColor: Colors.white,
-      title: const Text('Adicionar local'),
+      title: const Text('Adicionar local favorito'),
       elevation: 0,
     ),
     body: SafeArea(
