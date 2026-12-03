@@ -78,6 +78,14 @@ Na retomada, `flutter pub get --offline` confirmou que `flutter_lints` não est�
 1. Solicitar ao administrador do Windows uma regra App Control permitindo `flutter_tester.exe` em `C:\Users\Usuario\Documents\Codex\work\flutter-sdk\bin\cache\artifacts\engine\windows-x64\flutter_tester.exe`, preferencialmente por hash/caminho específico.
 2. Se o Gradle continuar sem progresso, executar o build em um terminal Windows normal com o cache `C:\Users\Usuario\Documents\Codex\work\gradle-home` e acesso permitido aos repositórios Google/Maven; não é necessário reinstalar o SDK.
 
+## GitHub Actions
+
+- Remote configurado: `https://github.com/contatoraulwag-glitch/emove-app.git`.
+- `git ls-remote` confirmou acesso ao remote e as branches `main` e `master`.
+- A visibilidade privada não foi confirmada pela API nesta sessão, pois não há GitHub CLI/API autenticada disponível; não foi criado nem conectado outro repositório.
+- `.github/workflows/build-apk.yml` foi atualizado para Flutter 3.35.6/Dart 3.9.2, `dart format`, `flutter analyze`, `flutter test`, `flutter build apk --debug` e upload do artefato `emove-apk` por 14 dias.
+- O workflow usa somente `contents: read` e não contém tokens, credenciais ou segredos.
+
 ## Pendências para a próxima sessão
 
 1. Executar `flutter analyze --offline` com `FLUTTER_SUPPRESS_ANALYTICS=true`.
