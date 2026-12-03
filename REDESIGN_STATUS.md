@@ -1,6 +1,15 @@
 # Estado do redesign da Home do passageiro
 
-Última atualização: 2026-12-02
+Última atualização: 2026-12-03
+
+## Estado atual para retomada
+
+- O redesign desenvolvido com Google Stitch foi reprovado e está suspenso para alterações visuais.
+- A Home original do passageiro foi restaurada seletivamente a partir do checkpoint `a930528`, incluindo o card de solicitação de corrida em desenvolvimento.
+- A restauração foi registrada no commit `0cbd995` (`revert: restore original passenger home`) e enviada à branch remota `main` sem force push.
+- O workflow do GitHub Actions e a compilação em nuvem foram preservados; a execução disparada pelo commit `0cbd995` ainda estava em andamento no encerramento desta sessão.
+- Os arquivos do redesign (`lib/design_system.dart` e `lib/home_redesign.dart`) permanecem preservados no histórico Git como referência da versão reprovada, mas não são importados nem renderizados pela aplicação.
+- Não foram feitas novas alterações estéticas, nem alteradas autenticação, mapas, integrações ou regras de negócio.
 
 Retomada da sessão: o checkpoint `d556feb` foi confirmado. O Flutter SDK local foi localizado em `C:\Users\Usuario\Documents\Codex\work\flutter-sdk` e o caminho foi registrado no PATH do usuário. Versões confirmadas: Flutter 3.35.6 e Dart 3.9.2.
 
@@ -88,13 +97,10 @@ Na retomada, `flutter pub get --offline` confirmou que `flutter_lints` não est�
 
 ## Pendências para a próxima sessão
 
-1. Executar `flutter analyze --offline` com `FLUTTER_SUPPRESS_ANALYTICS=true`.
-2. Executar `flutter test` em modo offline, se as dependências estiverem disponíveis.
-3. Corrigir eventuais erros de compilação ou lint.
-4. Executar `flutter build apk --debug` ou iniciar o app no dispositivo/emulador.
-5. Validar visualmente a Home clara e escura.
-6. Ajustar logo em modo escuro caso o asset oficial precise de uma variante de contraste.
-7. Só depois da validação da Home, avançar para as demais telas.
+1. Confirmar a conclusão da execução do GitHub Actions disparada pelo commit `0cbd995` e verificar o artefato `emove-apk`.
+2. Validar visualmente a Home original no APK gerado, incluindo o card de solicitação de corrida.
+3. Retomar o desenvolvimento visual a partir da interface original, sem utilizar Stitch para novas alterações até nova decisão.
+4. Só depois da validação da Home, avançar para as demais telas.
 
 ## Regra de segurança
 
