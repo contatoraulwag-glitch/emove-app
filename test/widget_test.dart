@@ -7,7 +7,7 @@ void main() {
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const EmoveApp());
-    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
 
     expect(find.byType(EmoveApp), findsOneWidget);
   });
