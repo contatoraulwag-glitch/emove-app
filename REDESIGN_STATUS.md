@@ -65,6 +65,19 @@ Na retomada, `flutter pub get --offline` confirmou que `flutter_lints` não est�
 - `flutter build apk --debug` chega ao Gradle, mas falha ao baixar Gradle 8.14 por `UnknownHostException: services.gradle.org`. O arquivo Gradle não está disponível em cache local.
 - ADB está instalado, porém o daemon não iniciou nesta sessão (`could not read ok from ADB Server`), portanto não houve instalação/execução visual no dispositivo.
 
+## Pendências ambientais — diagnóstico final
+
+- `flutter_tester.exe` é um binário não assinado e é bloqueado pelo Windows App Control quando o teste tenta iniciá-lo. A leitura dos logs Code Integrity/AppLocker exigiu privilégios administrativos. A solução segura é uma exceção de allow-list para este binário/caminho específico, ou execução dos testes em um ambiente de desenvolvimento aprovado; não desativar globalmente o App Control.
+- Gradle 8.14 foi baixado da distribuição oficial `https://services.gradle.org/distributions/gradle-8.14-all.zip`, extraído no cache isolado e validado com SHA-256 `EFE9A3D147D948D7528A9887FA35ABCF24CA1A43AD06439996490F77569B02D1`.
+- O build Android encontra o Gradle local, mas permanece sem progresso no daemon durante `assembleDebug`, inclusive fora do sandbox. Nenhum APK foi produzido.
+- ADB foi resolvido fora do sandbox com diretório de configuração gravável; `adb start-server` iniciou e detectou o Samsung SM-G990E (`RXCT20189CL`).
+- O APK só pode ser instalado após o build concluir. A avaliação visual via navegador exigiria adicionar a plataforma Web ao projeto, que ainda não está configurada; isso deve ser feito apenas como alternativa explícita ao build Android.
+
+### Intervenção manual necessária
+
+1. Solicitar ao administrador do Windows uma regra App Control permitindo `flutter_tester.exe` em `C:\Users\Usuario\Documents\Codex\work\flutter-sdk\bin\cache\artifacts\engine\windows-x64\flutter_tester.exe`, preferencialmente por hash/caminho específico.
+2. Se o Gradle continuar sem progresso, executar o build em um terminal Windows normal com o cache `C:\Users\Usuario\Documents\Codex\work\gradle-home` e acesso permitido aos repositórios Google/Maven; não é necessário reinstalar o SDK.
+
 ## Pendências para a próxima sessão
 
 1. Executar `flutter analyze --offline` com `FLUTTER_SUPPRESS_ANALYTICS=true`.
