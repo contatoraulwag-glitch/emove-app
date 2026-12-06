@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:app_settings/app_settings.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const green = Color(0xFF0BBF72);
@@ -3051,81 +3052,6 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
   );
 }
 
-class ProfilePhotoCropScreen extends StatefulWidget {
-  final XFile image;
-  const ProfilePhotoCropScreen({super.key, required this.image});
-
-  @override
-  State<ProfilePhotoCropScreen> createState() => _ProfilePhotoCropScreenState();
-}
-
-class _ProfilePhotoCropScreenState extends State<ProfilePhotoCropScreen> {
-  double scale = 1;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      backgroundColor: darkGreen,
-      foregroundColor: Colors.white,
-      title: const Text('Ajustar foto'),
-    ),
-    body: Column(
-      children: [
-        Expanded(
-          child: Container(
-            color: Colors.black,
-            alignment: Alignment.center,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                InteractiveViewer(
-                  minScale: 1,
-                  maxScale: 3,
-                  child: Image.file(File(widget.image.path), scale: 1 / scale),
-                ),
-                IgnorePointer(
-                  child: Container(
-                    width: 250,
-                    height: 250,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: green, width: 3),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
-          child: Column(
-            children: [
-              const Text(
-                'Arraste e ajuste o enquadramento',
-                style: TextStyle(color: Colors.black54),
-              ),
-              const SizedBox(height: 10),
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: () => Navigator.pop(context, widget.image),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: green,
-                    foregroundColor: Colors.white,
-                  ),
-                  child: const Text('Usar esta foto'),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
 class PassengerProfile extends StatefulWidget {
   const PassengerProfile({super.key});
   @override
@@ -3158,14 +3084,32 @@ class _PassengerProfileState extends State<PassengerProfile> {
     );
     if (choice == null) return;
     final image = await picker.pickImage(source: choice, imageQuality: 85);
-    if (image != null && mounted) {
-      final cropped = await Navigator.of(context).push<XFile>(
-        MaterialPageRoute(builder: (_) => ProfilePhotoCropScreen(image: image)),
-      );
-      if (cropped != null && mounted) {
-        setState(() => profileImage = cropped);
-        profileImagePath.value = cropped.path;
-      }
+    if (image == null || !mounted) return;
+    final cropped = await ImageCropper().cropImage(
+      sourcePath: image.path,
+      compressFormat: ImageCompressFormat.jpg,
+      compressQuality: 90,
+      uiSettings: [
+        AndroidUiSettings(
+          toolbarTitle: 'Ajustar foto',
+          toolbarColor: darkGreen,
+          toolbarWidgetColor: Colors.white,
+          activeControlsWidgetColor: green,
+          lockAspectRatio: true,
+          aspectRatioPresets: [CropAspectRatioPreset.square],
+        ),
+        IOSUiSettings(
+          title: 'Ajustar foto',
+          aspectRatioLockEnabled: true,
+          resetAspectRatioEnabled: false,
+          aspectRatioPresets: [CropAspectRatioPreset.square],
+        ),
+      ],
+    );
+    if (cropped != null && mounted) {
+      final result = XFile(cropped.path);
+      setState(() => profileImage = result);
+      profileImagePath.value = result.path;
     }
   }
 
