@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'dart:io';
 import 'package:permission_handler/permission_handler.dart';
@@ -328,7 +329,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(22, 16, 22, 24),
+          padding: const EdgeInsets.fromLTRB(18, 6, 18, 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -341,24 +342,24 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   const Spacer(),
                 ],
               ),
-              const Center(child: EmoveLogo()),
-              const SizedBox(height: 12),
+              const Center(child: EmoveLogo(width: 190, height: 42)),
+              const SizedBox(height: 4),
               const Text(
                 'Criar sua conta',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 28,
+                  fontSize: 23,
                   fontWeight: FontWeight.w700,
                   color: darkGreen,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 2),
               const Text(
                 'Preencha seus dados para começar',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.black54),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: () {},
                 icon: const Text(
@@ -367,12 +368,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 ),
                 label: const Text('Continuar com Google'),
                 style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(50),
+                  minimumSize: const Size.fromHeight(40),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 6),
               const OrDivider(),
-              const SizedBox(height: 16),
+              const SizedBox(height: 8),
               TextField(
                 controller: name,
                 decoration: InputDecoration(
@@ -381,10 +382,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       ? 'Nome completo é obrigatório'
                       : null,
                   prefixIcon: Icon(Icons.person_outline),
-                  border: OutlineInputBorder(),
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: 11,
+                    horizontal: 12,
+                  ),
+                  border: const OutlineInputBorder(),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 6),
               TextField(
                 controller: phone,
                 keyboardType: TextInputType.phone,
@@ -396,10 +402,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       ? 'Telefone é obrigatório'
                       : null,
                   prefixIcon: Icon(Icons.phone_outlined),
-                  border: OutlineInputBorder(),
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: 11,
+                    horizontal: 12,
+                  ),
+                  border: const OutlineInputBorder(),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 6),
               TextField(
                 controller: email,
                 keyboardType: TextInputType.emailAddress,
@@ -409,10 +420,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       ? 'E-mail é obrigatório'
                       : null,
                   prefixIcon: Icon(Icons.mail_outline),
-                  border: OutlineInputBorder(),
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: 11,
+                    horizontal: 12,
+                  ),
+                  border: const OutlineInputBorder(),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 6),
               TextField(
                 controller: password,
                 obscureText: obscure,
@@ -430,6 +446,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           : Icons.visibility_outlined,
                     ),
                   ),
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: 11,
+                    horizontal: 12,
+                  ),
                   border: const OutlineInputBorder(),
                 ),
               ),
@@ -437,18 +458,51 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               CheckboxListTile(
                 value: accepted,
                 onChanged: (value) => setState(() => accepted = value ?? false),
-                title: const Text(
-                  'Li e aceito os Termos de uso e a Política de privacidade.',
+                title: Text.rich(
+                  TextSpan(
+                    text: 'Li e aceito os ',
+                    children: [
+                      TextSpan(
+                        text: 'Termos de uso',
+                        style: const TextStyle(
+                          decoration: TextDecoration.underline,
+                          color: darkGreen,
+                        ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const PassengerTerms(),
+                            ),
+                          ),
+                      ),
+                      const TextSpan(text: ' e a '),
+                      TextSpan(
+                        text: 'Política de privacidade',
+                        style: const TextStyle(
+                          decoration: TextDecoration.underline,
+                          color: darkGreen,
+                        ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const PassengerPrivacyPolicy(),
+                            ),
+                          ),
+                      ),
+                      const TextSpan(text: '.'),
+                    ],
+                  ),
                 ),
                 controlAffinity: ListTileControlAffinity.leading,
                 contentPadding: EdgeInsets.zero,
+                dense: true,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
               FilledButton(
                 onPressed: submit,
                 style: FilledButton.styleFrom(
                   backgroundColor: green,
-                  minimumSize: const Size.fromHeight(50),
+                  minimumSize: const Size.fromHeight(44),
                 ),
                 child: const Text('Criar conta'),
               ),
@@ -457,7 +511,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   onPressed: continueToVerification,
                   child: const Text('Continuar no protótipo'),
                 ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 8),
               Center(
                 child: GestureDetector(
                   onTap: () => Navigator.of(context).push(
