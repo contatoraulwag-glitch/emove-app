@@ -862,48 +862,53 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                 style: TextStyle(color: Colors.black54),
               ),
               const SizedBox(height: 18),
-              Row(
-                children: [
-                  for (var i = 0; i < 6; i++) ...[
-                    Expanded(
-                      child: TextField(
-                        controller: codeDigits[i],
-                        keyboardType: TextInputType.number,
-                        maxLength: 1,
-                        textAlign: TextAlign.center,
-                        decoration: InputDecoration(
-                          counterText: '',
-                          contentPadding: const EdgeInsets.symmetric(
-                            vertical: 10,
+              Center(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < 6; i++) ...[
+                      SizedBox(
+                        width: 42,
+                        child: TextField(
+                          controller: codeDigits[i],
+                          keyboardType: TextInputType.number,
+                          maxLength: 1,
+                          textAlign: TextAlign.center,
+                          decoration: InputDecoration(
+                            counterText: '',
+                            contentPadding: const EdgeInsets.symmetric(
+                              vertical: 10,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
                           ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        onChanged: (value) {
-                          code.text = codeDigits
-                              .map((item) => item.text)
-                              .join();
-                          if (value.isNotEmpty && i < 5)
-                            FocusScope.of(context).nextFocus();
-                        },
-                      ),
-                    ),
-                    if (i == 2)
-                      const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 4),
-                        child: Text(
-                          '-',
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w700,
-                            color: darkGreen,
-                          ),
+                          onChanged: (value) {
+                            code.text = codeDigits
+                                .map((item) => item.text)
+                                .join();
+                            if (value.isNotEmpty && i < 5) {
+                              FocusScope.of(context).nextFocus();
+                            }
+                          },
                         ),
                       ),
-                    if (i != 2 && i != 5) const SizedBox(width: 5),
+                      if (i == 2)
+                        const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 4),
+                          child: Text(
+                            '-',
+                            style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w700,
+                              color: darkGreen,
+                            ),
+                          ),
+                        ),
+                      if (i != 2 && i != 5) const SizedBox(width: 5),
+                    ],
                   ],
-                ],
+                ),
               ),
               const SizedBox(height: 28),
               ElevatedButton(
