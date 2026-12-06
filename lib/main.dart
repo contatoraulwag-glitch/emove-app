@@ -2113,9 +2113,10 @@ class _PassengerInboxState extends State<PassengerInbox> {
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: SizedBox(
-                    width: 150,
+                    width: entry.$1 == 1 ? 178 : 128,
                     height: 40,
                     child: ChoiceChip(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
                       label: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
