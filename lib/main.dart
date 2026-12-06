@@ -817,7 +817,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                         keyboardType: TextInputType.number,
                         maxLength: 1,
                         textAlign: TextAlign.center,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           counterText: '',
                           contentPadding: const EdgeInsets.symmetric(
                             vertical: 10,
