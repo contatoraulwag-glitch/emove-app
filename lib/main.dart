@@ -359,6 +359,20 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 style: TextStyle(color: Colors.black54),
               ),
               const SizedBox(height: 20),
+              OutlinedButton.icon(
+                onPressed: () {},
+                icon: const Text(
+                  'G',
+                  style: TextStyle(fontSize: 22, color: Color(0xFF4285F4)),
+                ),
+                label: const Text('Continuar com Google'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(50),
+                ),
+              ),
+              const SizedBox(height: 12),
+              const OrDivider(),
+              const SizedBox(height: 16),
               TextField(
                 controller: name,
                 decoration: InputDecoration(
@@ -443,20 +457,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   onPressed: continueToVerification,
                   child: const Text('Continuar no protótipo'),
                 ),
-              const SizedBox(height: 16),
-              const OrDivider(),
-              const SizedBox(height: 16),
-              OutlinedButton.icon(
-                onPressed: () {},
-                icon: const Text(
-                  'G',
-                  style: TextStyle(fontSize: 22, color: Color(0xFF4285F4)),
-                ),
-                label: const Text('Continuar com Google'),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(50),
-                ),
-              ),
               const SizedBox(height: 18),
               Center(
                 child: GestureDetector(
@@ -723,7 +723,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
         body: SafeArea(
           child: Center(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(22),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -731,14 +731,14 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                   const Icon(
                     Icons.phone_android_outlined,
                     color: green,
-                    size: 72,
+                    size: 54,
                   ),
                   const SizedBox(height: 18),
                   const Text(
                     'Confirme seu telefone',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 26,
+                  fontSize: 22,
                       fontWeight: FontWeight.w700,
                       color: darkGreen,
                     ),
@@ -785,18 +785,18 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(22),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 28),
-              const Icon(Icons.verified_outlined, color: green, size: 68),
+              const SizedBox(height: 20),
+              const Icon(Icons.verified_outlined, color: green, size: 52),
               const SizedBox(height: 18),
               const Text(
                 'Digite o código recebido',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 25,
+                  fontSize: 22,
                   fontWeight: FontWeight.w700,
                   color: darkGreen,
                 ),
@@ -807,7 +807,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.black54),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 18),
               Row(
                 children: [
                   for (var i = 0; i < 6; i++) ...[
@@ -819,7 +819,10 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                         textAlign: TextAlign.center,
                         decoration: const InputDecoration(
                           counterText: '',
-                          border: OutlineInputBorder(),
+                          contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
                         ),
                         onChanged: (value) {
                           code.text = codeDigits
@@ -863,7 +866,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: green,
                   foregroundColor: Colors.white,
-                  minimumSize: const Size.fromHeight(52),
+                      minimumSize: const Size.fromHeight(46),
                 ),
                 child: const Text('Confirmar número'),
               ),
@@ -1567,6 +1570,102 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
   );
 }
 
+class LocationPickerScreen extends StatefulWidget {
+  const LocationPickerScreen({super.key});
+
+  @override
+  State<LocationPickerScreen> createState() => _LocationPickerScreenState();
+}
+
+class _LocationPickerScreenState extends State<LocationPickerScreen> {
+  Offset marker = const Offset(.5, .5);
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      backgroundColor: darkGreen,
+      foregroundColor: Colors.white,
+      title: const Text('Escolher localização'),
+    ),
+    body: Column(
+      children: [
+        const Padding(
+          padding: EdgeInsets.all(16),
+          child: Text(
+            'Arraste o marcador até o ponto correto no mapa.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.black54, fontSize: 16),
+          ),
+        ),
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, constraints) => GestureDetector(
+              onPanUpdate: (details) => setState(() {
+                marker = Offset(
+                  ((marker.dx * constraints.maxWidth + details.delta.dx) /
+                          constraints.maxWidth)
+                      .clamp(.08, .92),
+                  ((marker.dy * constraints.maxHeight + details.delta.dy) /
+                          constraints.maxHeight)
+                      .clamp(.08, .92),
+                );
+              }),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: Container(
+                      color: const Color(0xFFE2E5E4),
+                      child: CustomPaint(painter: _MapGridPainter()),
+                    ),
+                  ),
+                  Align(
+                    alignment: Alignment(
+                      marker.dx * 2 - 1,
+                      marker.dy * 2 - 1,
+                    ),
+                    child: const Icon(Icons.location_pin, color: green, size: 54),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(18),
+          child: SizedBox(
+            width: double.infinity,
+            height: 52,
+            child: ElevatedButton(
+              onPressed: () => Navigator.pop(context, 'Local marcado no mapa'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: green,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text('Usar este local'),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _MapGridPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = Colors.white.withValues(alpha: .55);
+    for (var x = 0.0; x < size.width; x += 48) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
+    }
+    for (var y = 0.0; y < size.height; y += 48) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 class SavedLocationAddScreen extends StatefulWidget {
   const SavedLocationAddScreen({super.key});
 
@@ -1628,8 +1727,12 @@ class _SavedLocationAddScreenState extends State<SavedLocationAddScreen> {
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
             trailing: const Icon(Icons.chevron_right, color: darkGreen),
-            onTap: () =>
-                selectAddress('Minha localização atual', fillSearch: false),
+            onTap: () async {
+              final address = await Navigator.of(context).push<String>(
+                MaterialPageRoute(builder: (_) => const LocationPickerScreen()),
+              );
+              if (address != null && mounted) selectAddress(address);
+            },
           ),
           const SizedBox(height: 26),
           const Text(
@@ -2255,32 +2358,49 @@ class PassengerWallet extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        const PassengerListTile(
+        PassengerListTile(
           icon: Icons.directions_car_outlined,
           iconColor: Color(0xFF0BBF72),
           title: 'Viagem',
           subtitle: '20 de jan de 2025   - R\$ 18,90',
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => const TransactionDetailsScreen(
+              title: 'Viagem',
+              subtitle: '20 de jan de 2025   - R\$ 18,90',
+              icon: Icons.directions_car_outlined,
+            ),
+          )),
         ),
-        const PassengerListTile(
+        PassengerListTile(
           icon: Icons.add_circle_outline,
           iconColor: Color(0xFF1789D5),
           title: 'Recarga de saldo',
           subtitle: '20 de jan de 2025   + R\$ 100,00',
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => const TransactionDetailsScreen(
+              title: 'Recarga de saldo',
+              subtitle: '20 de jan de 2025   + R\$ 100,00',
+              icon: Icons.add_circle_outline,
+            ),
+          )),
         ),
-        const PassengerListTile(
+        PassengerListTile(
           icon: Icons.directions_car_outlined,
           iconColor: Color(0xFFF08A24),
           title: 'Viagem',
           subtitle: '19 de jan de 2025   - R\$ 24,50',
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => const TransactionDetailsScreen(
+              title: 'Viagem',
+              subtitle: '19 de jan de 2025   - R\$ 24,50',
+              icon: Icons.directions_car_outlined,
+            ),
+          )),
         ),
         Center(
           child: TextButton(
-            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Histórico completo estará disponível nesta etapa.',
-                ),
-              ),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const AllTransactionsScreen()),
             ),
             child: const Text(
               'Ver todas as transações',
@@ -2863,6 +2983,75 @@ class _PassengerPaymentMethodsState extends State<PassengerPaymentMethods> {
   );
 }
 
+class ProfilePhotoCropScreen extends StatefulWidget {
+  final XFile image;
+  const ProfilePhotoCropScreen({super.key, required this.image});
+
+  @override
+  State<ProfilePhotoCropScreen> createState() => _ProfilePhotoCropScreenState();
+}
+
+class _ProfilePhotoCropScreenState extends State<ProfilePhotoCropScreen> {
+  double scale = 1;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      backgroundColor: darkGreen,
+      foregroundColor: Colors.white,
+      title: const Text('Ajustar foto'),
+    ),
+    body: Column(
+      children: [
+        Expanded(
+          child: Container(
+            color: Colors.black,
+            alignment: Alignment.center,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                InteractiveViewer(
+                  minScale: 1,
+                  maxScale: 3,
+                  child: Image.file(File(widget.image.path), scale: 1 / scale),
+                ),
+                IgnorePointer(
+                  child: Container(
+                    width: 250,
+                    height: 250,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: green, width: 3),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+          child: Column(
+            children: [
+              const Text('Arraste e ajuste o enquadramento', style: TextStyle(color: Colors.black54)),
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  onPressed: () => Navigator.pop(context, widget.image),
+                  style: ElevatedButton.styleFrom(backgroundColor: green, foregroundColor: Colors.white),
+                  child: const Text('Usar esta foto'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 class PassengerProfile extends StatefulWidget {
   const PassengerProfile({super.key});
   @override
@@ -2896,8 +3085,13 @@ class _PassengerProfileState extends State<PassengerProfile> {
     if (choice == null) return;
     final image = await picker.pickImage(source: choice, imageQuality: 85);
     if (image != null && mounted) {
-      setState(() => profileImage = image);
-      profileImagePath.value = image.path;
+      final cropped = await Navigator.of(context).push<XFile>(
+        MaterialPageRoute(builder: (_) => ProfilePhotoCropScreen(image: image)),
+      );
+      if (cropped != null && mounted) {
+        setState(() => profileImage = cropped);
+        profileImagePath.value = cropped.path;
+      }
     }
   }
 
@@ -5846,6 +6040,85 @@ class DigitsMaskFormatter extends TextInputFormatter {
   }
 }
 
+class TripDetailsScreen extends StatelessWidget {
+  final String date;
+  final String from;
+  final String to;
+  const TripDetailsScreen({
+    super.key,
+    required this.date,
+    required this.from,
+    required this.to,
+  });
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      backgroundColor: darkGreen,
+      foregroundColor: Colors.white,
+      title: const Text('Detalhes da viagem'),
+    ),
+    body: ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        const Icon(Icons.directions_car_outlined, color: green, size: 56),
+        const SizedBox(height: 12),
+        Text('$from → $to', textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: darkGreen)),
+        const SizedBox(height: 24),
+        PassengerListTile(icon: Icons.calendar_today_outlined, title: 'Data', subtitle: date),
+        const PassengerListTile(icon: Icons.check_circle_outline, title: 'Status', subtitle: 'Concluída'),
+        const PassengerListTile(icon: Icons.payments_outlined, title: 'Pagamento', subtitle: 'Cartão de crédito •••• 4567'),
+        const PassengerListTile(icon: Icons.receipt_long_outlined, title: 'Valor', subtitle: 'R\$ 18,90'),
+      ],
+    ),
+  );
+}
+
+class TransactionDetailsScreen extends StatelessWidget {
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  const TransactionDetailsScreen({super.key, required this.title, required this.subtitle, required this.icon});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      backgroundColor: darkGreen,
+      foregroundColor: Colors.white,
+      title: const Text('Detalhes da transação'),
+    ),
+    body: ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        Icon(icon, color: green, size: 58),
+        const SizedBox(height: 14),
+        Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: darkGreen)),
+        const SizedBox(height: 8),
+        Text(subtitle, textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54, fontSize: 16)),
+        const SizedBox(height: 28),
+        const PassengerListTile(icon: Icons.check_circle_outline, title: 'Status', subtitle: 'Processada com sucesso'),
+        const PassengerListTile(icon: Icons.lock_outline, title: 'Segurança', subtitle: 'Transação protegida pelo eMove'),
+      ],
+    ),
+  );
+}
+
+class AllTransactionsScreen extends StatelessWidget {
+  const AllTransactionsScreen({super.key});
+  @override
+  Widget build(BuildContext context) => PassengerSubpage(
+    selectedIndex: 2,
+    title: 'Todas as transações',
+    subtitle: 'O histórico completo ficará disponível nesta área.',
+    children: const [
+      SizedBox(height: 140),
+      Center(child: Icon(Icons.receipt_long_outlined, size: 54, color: green)),
+      SizedBox(height: 14),
+      Center(child: Text('Nenhuma transação para exibir ainda.', textAlign: TextAlign.center)),
+    ],
+  );
+}
+
 class TripCard extends StatelessWidget {
   final String date;
   final String from;
@@ -5861,6 +6134,11 @@ class TripCard extends StatelessWidget {
     icon: Icons.directions_car_outlined,
     title: '$from → $to',
     subtitle: '$date   •   Concluída',
+    onTap: () => Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => TripDetailsScreen(date: date, from: from, to: to),
+      ),
+    ),
   );
 }
 
