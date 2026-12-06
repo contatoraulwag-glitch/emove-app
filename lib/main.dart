@@ -738,7 +738,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                     'Confirme seu telefone',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                  fontSize: 22,
+                      fontSize: 22,
                       fontWeight: FontWeight.w700,
                       color: darkGreen,
                     ),
@@ -819,7 +819,9 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                         textAlign: TextAlign.center,
                         decoration: const InputDecoration(
                           counterText: '',
-                          contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                          contentPadding: const EdgeInsets.symmetric(
+                            vertical: 10,
+                          ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
@@ -866,7 +868,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: green,
                   foregroundColor: Colors.white,
-                      minimumSize: const Size.fromHeight(46),
+                  minimumSize: const Size.fromHeight(46),
                 ),
                 child: const Text('Confirmar número'),
               ),
@@ -1619,11 +1621,12 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                     ),
                   ),
                   Align(
-                    alignment: Alignment(
-                      marker.dx * 2 - 1,
-                      marker.dy * 2 - 1,
+                    alignment: Alignment(marker.dx * 2 - 1, marker.dy * 2 - 1),
+                    child: const Icon(
+                      Icons.location_pin,
+                      color: green,
+                      size: 54,
                     ),
-                    child: const Icon(Icons.location_pin, color: green, size: 54),
                   ),
                 ],
               ),
@@ -2363,39 +2366,45 @@ class PassengerWallet extends StatelessWidget {
           iconColor: Color(0xFF0BBF72),
           title: 'Viagem',
           subtitle: '20 de jan de 2025   - R\$ 18,90',
-          onTap: () => Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => const TransactionDetailsScreen(
-              title: 'Viagem',
-              subtitle: '20 de jan de 2025   - R\$ 18,90',
-              icon: Icons.directions_car_outlined,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => const TransactionDetailsScreen(
+                title: 'Viagem',
+                subtitle: '20 de jan de 2025   - R\$ 18,90',
+                icon: Icons.directions_car_outlined,
+              ),
             ),
-          )),
+          ),
         ),
         PassengerListTile(
           icon: Icons.add_circle_outline,
           iconColor: Color(0xFF1789D5),
           title: 'Recarga de saldo',
           subtitle: '20 de jan de 2025   + R\$ 100,00',
-          onTap: () => Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => const TransactionDetailsScreen(
-              title: 'Recarga de saldo',
-              subtitle: '20 de jan de 2025   + R\$ 100,00',
-              icon: Icons.add_circle_outline,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => const TransactionDetailsScreen(
+                title: 'Recarga de saldo',
+                subtitle: '20 de jan de 2025   + R\$ 100,00',
+                icon: Icons.add_circle_outline,
+              ),
             ),
-          )),
+          ),
         ),
         PassengerListTile(
           icon: Icons.directions_car_outlined,
           iconColor: Color(0xFFF08A24),
           title: 'Viagem',
           subtitle: '19 de jan de 2025   - R\$ 24,50',
-          onTap: () => Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => const TransactionDetailsScreen(
-              title: 'Viagem',
-              subtitle: '19 de jan de 2025   - R\$ 24,50',
-              icon: Icons.directions_car_outlined,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => const TransactionDetailsScreen(
+                title: 'Viagem',
+                subtitle: '19 de jan de 2025   - R\$ 24,50',
+                icon: Icons.directions_car_outlined,
+              ),
             ),
-          )),
+          ),
         ),
         Center(
           child: TextButton(
@@ -3033,14 +3042,20 @@ class _ProfilePhotoCropScreenState extends State<ProfilePhotoCropScreen> {
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
           child: Column(
             children: [
-              const Text('Arraste e ajuste o enquadramento', style: TextStyle(color: Colors.black54)),
+              const Text(
+                'Arraste e ajuste o enquadramento',
+                style: TextStyle(color: Colors.black54),
+              ),
               const SizedBox(height: 10),
               SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context, widget.image),
-                  style: ElevatedButton.styleFrom(backgroundColor: green, foregroundColor: Colors.white),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: green,
+                    foregroundColor: Colors.white,
+                  ),
                   child: const Text('Usar esta foto'),
                 ),
               ),
@@ -6063,12 +6078,36 @@ class TripDetailsScreen extends StatelessWidget {
       children: [
         const Icon(Icons.directions_car_outlined, color: green, size: 56),
         const SizedBox(height: 12),
-        Text('$from → $to', textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: darkGreen)),
+        Text(
+          '$from → $to',
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+            color: darkGreen,
+          ),
+        ),
         const SizedBox(height: 24),
-        PassengerListTile(icon: Icons.calendar_today_outlined, title: 'Data', subtitle: date),
-        const PassengerListTile(icon: Icons.check_circle_outline, title: 'Status', subtitle: 'Concluída'),
-        const PassengerListTile(icon: Icons.payments_outlined, title: 'Pagamento', subtitle: 'Cartão de crédito •••• 4567'),
-        const PassengerListTile(icon: Icons.receipt_long_outlined, title: 'Valor', subtitle: 'R\$ 18,90'),
+        PassengerListTile(
+          icon: Icons.calendar_today_outlined,
+          title: 'Data',
+          subtitle: date,
+        ),
+        const PassengerListTile(
+          icon: Icons.check_circle_outline,
+          title: 'Status',
+          subtitle: 'Concluída',
+        ),
+        const PassengerListTile(
+          icon: Icons.payments_outlined,
+          title: 'Pagamento',
+          subtitle: 'Cartão de crédito •••• 4567',
+        ),
+        const PassengerListTile(
+          icon: Icons.receipt_long_outlined,
+          title: 'Valor',
+          subtitle: 'R\$ 18,90',
+        ),
       ],
     ),
   );
@@ -6078,7 +6117,12 @@ class TransactionDetailsScreen extends StatelessWidget {
   final String title;
   final String subtitle;
   final IconData icon;
-  const TransactionDetailsScreen({super.key, required this.title, required this.subtitle, required this.icon});
+  const TransactionDetailsScreen({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+  });
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -6092,12 +6136,32 @@ class TransactionDetailsScreen extends StatelessWidget {
       children: [
         Icon(icon, color: green, size: 58),
         const SizedBox(height: 14),
-        Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: darkGreen)),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+            color: darkGreen,
+          ),
+        ),
         const SizedBox(height: 8),
-        Text(subtitle, textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54, fontSize: 16)),
+        Text(
+          subtitle,
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Colors.black54, fontSize: 16),
+        ),
         const SizedBox(height: 28),
-        const PassengerListTile(icon: Icons.check_circle_outline, title: 'Status', subtitle: 'Processada com sucesso'),
-        const PassengerListTile(icon: Icons.lock_outline, title: 'Segurança', subtitle: 'Transação protegida pelo eMove'),
+        const PassengerListTile(
+          icon: Icons.check_circle_outline,
+          title: 'Status',
+          subtitle: 'Processada com sucesso',
+        ),
+        const PassengerListTile(
+          icon: Icons.lock_outline,
+          title: 'Segurança',
+          subtitle: 'Transação protegida pelo eMove',
+        ),
       ],
     ),
   );
@@ -6114,7 +6178,12 @@ class AllTransactionsScreen extends StatelessWidget {
       SizedBox(height: 140),
       Center(child: Icon(Icons.receipt_long_outlined, size: 54, color: green)),
       SizedBox(height: 14),
-      Center(child: Text('Nenhuma transação para exibir ainda.', textAlign: TextAlign.center)),
+      Center(
+        child: Text(
+          'Nenhuma transação para exibir ainda.',
+          textAlign: TextAlign.center,
+        ),
+      ),
     ],
   );
 }
