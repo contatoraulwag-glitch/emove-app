@@ -3140,7 +3140,9 @@ class _PassengerProfileState extends State<PassengerProfile> {
       setState(() => profileImage = image);
       profileImagePath.value = image.path;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Não foi possível recortar. Foto original usada.')),
+        const SnackBar(
+          content: Text('Não foi possível recortar. Foto original usada.'),
+        ),
       );
     }
   }
