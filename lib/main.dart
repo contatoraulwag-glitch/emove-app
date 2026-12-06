@@ -1693,18 +1693,23 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
             ),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.all(18),
-          child: SizedBox(
-            width: double.infinity,
-            height: 52,
-            child: ElevatedButton(
-              onPressed: () => Navigator.pop(context, 'Local marcado no mapa'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: green,
-                foregroundColor: Colors.white,
+        SafeArea(
+          top: false,
+          minimum: const EdgeInsets.fromLTRB(18, 0, 18, 12),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: SizedBox(
+              width: double.infinity,
+              height: 52,
+              child: ElevatedButton(
+                onPressed: () =>
+                    Navigator.pop(context, 'Local marcado no mapa'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: green,
+                  foregroundColor: Colors.white,
+                ),
+                child: const Text('Usar este local'),
               ),
-              child: const Text('Usar este local'),
             ),
           ),
         ),
