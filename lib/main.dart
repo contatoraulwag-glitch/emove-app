@@ -3106,8 +3106,21 @@ class _PassengerProfileState extends State<PassengerProfile> {
       ),
     );
     if (choice == null) return;
-    final image = await picker.pickImage(source: choice, imageQuality: 85);
+    final image = await picker.pickImage(
+      source: choice,
+      imageQuality: 85,
+      maxWidth: 1600,
+      maxHeight: 1600,
+    );
     if (image == null || !mounted) return;
+    // A galeria devolve um arquivo seguro diretamente. Evitamos abrir a
+    // atividade nativa de recorte nesse caminho, que encerra o processo em
+    // alguns aparelhos Samsung antes de retornar ao Flutter.
+    if (choice == ImageSource.gallery) {
+      setState(() => profileImage = image);
+      profileImagePath.value = image.path;
+      return;
+    }
     try {
       final cropped = await ImageCropper().cropImage(
         sourcePath: image.path,
