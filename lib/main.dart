@@ -3108,31 +3108,40 @@ class _PassengerProfileState extends State<PassengerProfile> {
     if (choice == null) return;
     final image = await picker.pickImage(source: choice, imageQuality: 85);
     if (image == null || !mounted) return;
-    final cropped = await ImageCropper().cropImage(
-      sourcePath: image.path,
-      compressFormat: ImageCompressFormat.jpg,
-      compressQuality: 90,
-      uiSettings: [
-        AndroidUiSettings(
-          toolbarTitle: 'Ajustar foto',
-          toolbarColor: darkGreen,
-          toolbarWidgetColor: Colors.white,
-          activeControlsWidgetColor: green,
-          lockAspectRatio: true,
-          aspectRatioPresets: [CropAspectRatioPreset.square],
-        ),
-        IOSUiSettings(
-          title: 'Ajustar foto',
-          aspectRatioLockEnabled: true,
-          resetAspectRatioEnabled: false,
-          aspectRatioPresets: [CropAspectRatioPreset.square],
-        ),
-      ],
-    );
-    if (cropped != null && mounted) {
-      final result = XFile(cropped.path);
-      setState(() => profileImage = result);
-      profileImagePath.value = result.path;
+    try {
+      final cropped = await ImageCropper().cropImage(
+        sourcePath: image.path,
+        compressFormat: ImageCompressFormat.jpg,
+        compressQuality: 90,
+        uiSettings: [
+          AndroidUiSettings(
+            toolbarTitle: 'Ajustar foto',
+            toolbarColor: darkGreen,
+            toolbarWidgetColor: Colors.white,
+            activeControlsWidgetColor: green,
+            lockAspectRatio: true,
+            aspectRatioPresets: [CropAspectRatioPreset.square],
+          ),
+          IOSUiSettings(
+            title: 'Ajustar foto',
+            aspectRatioLockEnabled: true,
+            resetAspectRatioEnabled: false,
+            aspectRatioPresets: [CropAspectRatioPreset.square],
+          ),
+        ],
+      );
+      if (cropped != null && mounted) {
+        final result = XFile(cropped.path);
+        setState(() => profileImage = result);
+        profileImagePath.value = result.path;
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => profileImage = image);
+      profileImagePath.value = image.path;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Não foi possível recortar. Foto original usada.')),
+      );
     }
   }
 
