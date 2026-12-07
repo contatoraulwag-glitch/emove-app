@@ -2166,7 +2166,6 @@ class _PassengerInboxState extends State<PassengerInbox> {
                             ],
                           ],
                         ),
-                        ),
                       ),
                     ),
                   ),
