@@ -1911,6 +1911,21 @@ class SavedLocationEditScreen extends StatelessWidget {
           controller: TextEditingController(text: title),
           decoration: const InputDecoration(labelText: 'Nome do local'),
         ),
+        const SizedBox(height: 12),
+        Container(
+          height: 72,
+          width: double.infinity,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: const Color(0xFFF5F8F6),
+            border: Border.all(color: const Color(0xFFDDE8E2)),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: const Text(
+            'Espaço reservado para publicidade',
+            style: TextStyle(color: Colors.black45, fontSize: 12),
+          ),
+        ),
         const SizedBox(height: 16),
         TextField(
           controller: TextEditingController(text: address),
