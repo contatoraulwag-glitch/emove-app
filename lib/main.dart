@@ -998,12 +998,7 @@ class PassengerShell extends StatefulWidget {
 class _PassengerShellState extends State<PassengerShell> {
   late int index = widget.initialIndex;
 
-  static const pages = [
-    PassengerHome(),
-    PassengerTrips(),
-    PassengerWallet(),
-    PassengerInbox(),
-  ];
+  static const pages = [PassengerHome(), PassengerWallet(), PassengerInbox()];
 
   @override
   void initState() {
@@ -1055,11 +1050,6 @@ class _PassengerShellState extends State<PassengerShell> {
           icon: Icon(Icons.home_outlined),
           selectedIcon: Icon(Icons.home),
           label: 'Início',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.route_outlined),
-          selectedIcon: Icon(Icons.route),
-          label: 'Viagens',
         ),
         NavigationDestination(
           icon: Icon(Icons.account_balance_wallet_outlined),
@@ -3243,6 +3233,14 @@ class _PassengerProfileState extends State<PassengerProfile> {
           style: TextStyle(fontSize: 18, color: Colors.black54),
         ),
         const SizedBox(height: 22),
+        PassengerListTile(
+          icon: Icons.route_outlined,
+          title: 'Minhas viagens',
+          subtitle: 'Histórico de corridas e detalhes',
+          onTap: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const PassengerTrips())),
+        ),
         PassengerListTile(
           icon: Icons.person_outline,
           title: 'Dados pessoais',
