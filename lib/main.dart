@@ -2117,31 +2117,34 @@ class _PassengerInboxState extends State<PassengerInbox> {
                     height: 40,
                     child: ChoiceChip(
                       padding: const EdgeInsets.symmetric(horizontal: 5),
-                      label: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(entry.$2),
-                          if (entry.$3) ...[
-                            const SizedBox(width: 6),
-                            Container(
-                              width: 22,
-                              height: 22,
-                              alignment: Alignment.center,
-                              decoration: const BoxDecoration(
-                                color: Colors.orange,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Text(
-                                '9',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(entry.$2, maxLines: 1),
+                            if (entry.$3) ...[
+                              const SizedBox(width: 6),
+                              Container(
+                                width: 22,
+                                height: 22,
+                                alignment: Alignment.center,
+                                decoration: const BoxDecoration(
+                                  color: Colors.orange,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Text(
+                                  '9',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
-                            ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
                       selected: tab == entry.$1,
                       selectedColor: green.withValues(alpha: .18),
@@ -6122,42 +6125,40 @@ class TripDetailsScreen extends StatelessWidget {
       foregroundColor: Colors.white,
       title: const Text('Detalhes da viagem'),
     ),
-    body: ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        const Icon(Icons.directions_car_outlined, color: green, size: 56),
-        const SizedBox(height: 12),
-        Text(
-          '$from → $to',
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-            color: darkGreen,
+    body: SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF8FAF9),
+            border: Border.all(color: const Color(0xFFDDE8E2)),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.directions_car_outlined, color: green, size: 42),
+              const SizedBox(height: 8),
+              Text(
+                '$from → $to',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w700,
+                  color: darkGreen,
+                ),
+              ),
+              const Divider(height: 24),
+              _receiptLine('Data', date),
+              _receiptLine('Status', 'Concluída'),
+              _receiptLine('Pagamento', 'Cartão de crédito •••• 4567'),
+              _receiptLine('Valor', 'R\$ 18,90'),
+            ],
           ),
         ),
-        const SizedBox(height: 24),
-        PassengerListTile(
-          icon: Icons.calendar_today_outlined,
-          title: 'Data',
-          subtitle: date,
-        ),
-        const PassengerListTile(
-          icon: Icons.check_circle_outline,
-          title: 'Status',
-          subtitle: 'Concluída',
-        ),
-        const PassengerListTile(
-          icon: Icons.payments_outlined,
-          title: 'Pagamento',
-          subtitle: 'Cartão de crédito •••• 4567',
-        ),
-        const PassengerListTile(
-          icon: Icons.receipt_long_outlined,
-          title: 'Valor',
-          subtitle: 'R\$ 18,90',
-        ),
-      ],
+      ),
     ),
   );
 }
@@ -6200,70 +6201,75 @@ class TransactionDetailsScreen extends StatelessWidget {
       foregroundColor: Colors.white,
       title: const Text('Detalhes da transação'),
     ),
-    body: ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        Icon(icon, color: green, size: 58),
-        const SizedBox(height: 14),
-        Text(
-          title,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-            color: darkGreen,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          subtitle,
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: Colors.black54, fontSize: 16),
-        ),
-        const SizedBox(height: 28),
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: const Color(0xFFF8FAF9),
-            border: Border.all(color: const Color(0xFFDDE8E2)),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Column(
-            children: [
-              const Text(
-                'eMove',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: darkGreen,
-                ),
+    body: SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: green, size: 58),
+            const SizedBox(height: 14),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: darkGreen,
               ),
-              const SizedBox(height: 6),
-              const Text(
-                'COMPROVANTE DE TRANSAÇÃO',
-                style: TextStyle(
-                  fontSize: 12,
-                  letterSpacing: 1.2,
-                  color: Colors.black54,
-                ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              subtitle,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.black54, fontSize: 16),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF8FAF9),
+                border: Border.all(color: const Color(0xFFDDE8E2)),
+                borderRadius: BorderRadius.circular(8),
               ),
-              const Divider(height: 28),
-              _receiptLine('Descrição', title),
-              _receiptLine('Detalhes', subtitle),
-              _receiptLine('Status', 'Processada com sucesso'),
-              _receiptLine('Segurança', 'Transação protegida pelo eMove'),
-              const Divider(height: 28),
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Obrigado por usar o eMove.',
-                  style: TextStyle(color: Colors.black54),
-                ),
+              child: Column(
+                children: [
+                  const Text(
+                    'eMove',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      color: darkGreen,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    'COMPROVANTE DE TRANSAÇÃO',
+                    style: TextStyle(
+                      fontSize: 12,
+                      letterSpacing: 1.2,
+                      color: Colors.black54,
+                    ),
+                  ),
+                  const Divider(height: 18),
+                  _receiptLine('Descrição', title),
+                  _receiptLine('Detalhes', subtitle),
+                  _receiptLine('Status', 'Processada com sucesso'),
+                  _receiptLine('Segurança', 'Transação protegida pelo eMove'),
+                  const Divider(height: 18),
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Obrigado por usar o eMove.',
+                      style: TextStyle(color: Colors.black54),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      ],
+      ),
     ),
   );
 }
