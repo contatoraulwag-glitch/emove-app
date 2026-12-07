@@ -1119,8 +1119,8 @@ class _PassengerHomeState extends State<PassengerHome> {
             ),
             Positioned(
               top: 16,
-              left: 18,
-              right: 72,
+              left: 76,
+              right: 18,
               child: Material(
                 elevation: 3,
                 borderRadius: BorderRadius.circular(28),
@@ -1440,26 +1440,33 @@ class _ProfilePanel extends StatelessWidget {
   const _ProfilePanel();
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: Colors.white,
-    child: SafeArea(
-      child: Stack(
-        children: [
-          const PassengerProfile(),
-          Positioned(
-            top: 8,
-            right: 12,
-            child: Material(
-              color: Colors.white,
-              shape: const CircleBorder(),
-              child: IconButton(
-                tooltip: 'Fechar perfil',
-                onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.close, color: darkGreen),
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerLeft,
+    child: FractionallySizedBox(
+      widthFactor: .84,
+      heightFactor: 1,
+      child: Material(
+        color: Colors.white,
+        borderRadius: const BorderRadius.horizontal(right: Radius.circular(26)),
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
+          children: [
+            const PassengerProfile(),
+            Positioned(
+              top: 8,
+              right: 12,
+              child: Material(
+                color: Colors.white,
+                shape: const CircleBorder(),
+                child: IconButton(
+                  tooltip: 'Fechar perfil',
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.close, color: darkGreen),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
   );
