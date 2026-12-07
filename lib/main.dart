@@ -2132,34 +2132,31 @@ class _PassengerInboxState extends State<PassengerInbox> {
                       height: 40,
                       child: ChoiceChip(
                         padding: const EdgeInsets.symmetric(horizontal: 5),
-                        label: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(entry.$2, maxLines: 1),
-                              if (entry.$3) ...[
-                                const SizedBox(width: 6),
-                                Container(
-                                  width: 22,
-                                  height: 22,
-                                  alignment: Alignment.center,
-                                  decoration: const BoxDecoration(
-                                    color: Colors.orange,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const Text(
-                                    '9',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700,
-                                    ),
+                        label: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(entry.$2, maxLines: 1),
+                            if (entry.$3) ...[
+                              const SizedBox(width: 6),
+                              Container(
+                                width: 22,
+                                height: 22,
+                                alignment: Alignment.center,
+                                decoration: const BoxDecoration(
+                                  color: Colors.orange,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Text(
+                                  '9',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
                                   ),
                                 ),
-                              ],
+                              ),
                             ],
-                          ),
+                          ],
                         ),
                         selected: tab == entry.$1,
                         selectedColor: green.withValues(alpha: .18),
@@ -6206,20 +6203,20 @@ Widget _receiptLine(String label, String value) => Padding(
   child: Row(
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
-      Expanded(
+      Flexible(
+        flex: 3,
         child: Text(
           label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          softWrap: true,
           style: const TextStyle(color: Colors.black54, fontSize: 13),
         ),
       ),
       const SizedBox(width: 12),
-      Expanded(
+      Flexible(
+        flex: 5,
         child: Text(
           value,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          softWrap: true,
           textAlign: TextAlign.right,
           style: const TextStyle(
             fontWeight: FontWeight.w600,
