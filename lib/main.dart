@@ -2127,12 +2127,20 @@ class _PassengerInboxState extends State<PassengerInbox> {
               ])
                 Padding(
                   padding: const EdgeInsets.only(right: 4),
-                  child: IntrinsicWidth(
-                    child: SizedBox(
-                      height: 40,
-                      child: ChoiceChip(
-                        padding: const EdgeInsets.symmetric(horizontal: 5),
-                        label: Row(
+                  child: Material(
+                    color: tab == entry.$1
+                        ? green.withValues(alpha: .18)
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(20),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(20),
+                      onTap: () => setState(() => tab = entry.$1),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 8,
+                        ),
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(entry.$2, maxLines: 1),
@@ -2158,12 +2166,7 @@ class _PassengerInboxState extends State<PassengerInbox> {
                             ],
                           ],
                         ),
-                        selected: tab == entry.$1,
-                        selectedColor: green.withValues(alpha: .18),
-                        labelPadding: const EdgeInsets.symmetric(horizontal: 2),
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        visualDensity: VisualDensity.compact,
-                        onSelected: (_) => setState(() => tab = entry.$1),
+                        ),
                       ),
                     ),
                   ),
