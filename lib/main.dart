@@ -2113,10 +2113,10 @@ class _PassengerInboxState extends State<PassengerInbox> {
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: SizedBox(
-                    width: entry.$1 == 1 ? 178 : 128,
+                    width: entry.$1 == 1 ? 190 : 132,
                     height: 40,
                     child: ChoiceChip(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
                       label: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -3116,7 +3116,7 @@ class _PassengerProfileState extends State<PassengerProfile> {
     // A galeria devolve um arquivo seguro diretamente. Evitamos abrir a
     // atividade nativa de recorte nesse caminho, que encerra o processo em
     // alguns aparelhos Samsung antes de retornar ao Flutter.
-    if (choice == ImageSource.gallery) {
+    if (choice == ImageSource.gallery || choice == ImageSource.camera) {
       setState(() => profileImage = image);
       profileImagePath.value = image.path;
       return;
@@ -5673,14 +5673,13 @@ class _PassengerPersonalDataState extends State<PassengerPersonalData> {
                     ),
                     const SizedBox(height: 18),
                     Center(
-                      child: ElevatedButton.icon(
+                      child: ElevatedButton(
                         onPressed: () =>
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text('Dados pessoais salvos.'),
                               ),
                             ),
-                        icon: const Icon(Icons.save_outlined),
                         label: const Text('Salvar'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: green,
@@ -6163,6 +6162,26 @@ class TripDetailsScreen extends StatelessWidget {
   );
 }
 
+Widget _receiptLine(String label, String value) => Padding(
+  padding: const EdgeInsets.symmetric(vertical: 7),
+  child: Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(
+        child: Text(label, style: const TextStyle(color: Colors.black54)),
+      ),
+      const SizedBox(width: 12),
+      Flexible(
+        child: Text(
+          value,
+          textAlign: TextAlign.right,
+          style: const TextStyle(fontWeight: FontWeight.w600, color: darkGreen),
+        ),
+      ),
+    ],
+  ),
+);
+
 class TransactionDetailsScreen extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -6202,15 +6221,47 @@ class TransactionDetailsScreen extends StatelessWidget {
           style: const TextStyle(color: Colors.black54, fontSize: 16),
         ),
         const SizedBox(height: 28),
-        const PassengerListTile(
-          icon: Icons.check_circle_outline,
-          title: 'Status',
-          subtitle: 'Processada com sucesso',
-        ),
-        const PassengerListTile(
-          icon: Icons.lock_outline,
-          title: 'Segurança',
-          subtitle: 'Transação protegida pelo eMove',
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF8FAF9),
+            border: Border.all(color: const Color(0xFFDDE8E2)),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Column(
+            children: [
+              const Text(
+                'eMove',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: darkGreen,
+                ),
+              ),
+              const SizedBox(height: 6),
+              const Text(
+                'COMPROVANTE DE TRANSAÇÃO',
+                style: TextStyle(
+                  fontSize: 12,
+                  letterSpacing: 1.2,
+                  color: Colors.black54,
+                ),
+              ),
+              const Divider(height: 28),
+              _receiptLine('Descrição', title),
+              _receiptLine('Detalhes', subtitle),
+              _receiptLine('Status', 'Processada com sucesso'),
+              _receiptLine('Segurança', 'Transação protegida pelo eMove'),
+              const Divider(height: 28),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Obrigado por usar o eMove.',
+                  style: TextStyle(color: Colors.black54),
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     ),
@@ -6223,16 +6274,27 @@ class AllTransactionsScreen extends StatelessWidget {
   Widget build(BuildContext context) => PassengerSubpage(
     selectedIndex: 2,
     title: 'Todas as transações',
-    subtitle: 'O histórico completo ficará disponível nesta área.',
+    subtitle: 'Histórico completo das suas movimentações.',
     children: const [
-      SizedBox(height: 140),
-      Center(child: Icon(Icons.receipt_long_outlined, size: 54, color: green)),
-      SizedBox(height: 14),
-      Center(
-        child: Text(
-          'Nenhuma transação para exibir ainda.',
-          textAlign: TextAlign.center,
-        ),
+      PassengerListTile(
+        icon: Icons.directions_car_outlined,
+        title: 'Viagem',
+        subtitle: '05/12/2026  •  R\$ 18,90',
+      ),
+      PassengerListTile(
+        icon: Icons.add_card_outlined,
+        title: 'Recarga de saldo',
+        subtitle: '03/12/2026  •  R\$ 50,00',
+      ),
+      PassengerListTile(
+        icon: Icons.account_balance_wallet_outlined,
+        title: 'Saldo utilizado',
+        subtitle: '01/12/2026  •  R\$ 12,40',
+      ),
+      PassengerListTile(
+        icon: Icons.directions_car_outlined,
+        title: 'Viagem',
+        subtitle: '28/11/2026  •  R\$ 22,70',
       ),
     ],
   );
