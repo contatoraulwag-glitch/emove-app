@@ -2160,6 +2160,9 @@ class _PassengerInboxState extends State<PassengerInbox> {
                         ),
                         selected: tab == entry.$1,
                         selectedColor: green.withValues(alpha: .18),
+                        labelPadding: const EdgeInsets.symmetric(horizontal: 2),
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        visualDensity: VisualDensity.compact,
                         onSelected: (_) => setState(() => tab = entry.$1),
                       ),
                     ),
@@ -6145,11 +6148,13 @@ class TripDetailsScreen extends StatelessWidget {
   final String date;
   final String from;
   final String to;
+  final TripStatus status;
   const TripDetailsScreen({
     super.key,
     required this.date,
     required this.from,
     required this.to,
+    this.status = TripStatus.completed,
   });
 
   @override
@@ -6187,7 +6192,12 @@ class TripDetailsScreen extends StatelessWidget {
               const Divider(height: 24),
               _receiptLine('Data', date),
               const Divider(height: 1, color: Color(0xFFDDE8E2)),
-              _statusLine('Status', 'Concluída', Colors.green, Icons.check),
+              _statusLine(
+                'Status',
+                _tripStatusLabel(status),
+                _tripStatusColor(status),
+                _tripStatusIcon(status),
+              ),
               const Divider(height: 1, color: Color(0xFFDDE8E2)),
               _receiptLine('Pagamento', 'Cartão de crédito •••• 4567'),
               const Divider(height: 1, color: Color(0xFFDDE8E2)),
@@ -6368,6 +6378,7 @@ Widget _transactionListItem(
       icon: icon,
       title: title,
       subtitle: subtitle,
+      bordered: false,
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute(
           builder: (_) => TransactionDetailsScreen(
@@ -6459,7 +6470,8 @@ class TripCard extends StatelessWidget {
     statusColor: _tripStatusColor(status),
     onTap: () => Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => TripDetailsScreen(date: date, from: from, to: to),
+        builder: (_) =>
+            TripDetailsScreen(date: date, from: from, to: to, status: status),
       ),
     ),
   );
