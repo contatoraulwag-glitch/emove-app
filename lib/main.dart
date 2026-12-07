@@ -2816,9 +2816,16 @@ class _PassengerAddBalanceState extends State<PassengerAddBalance> {
   }
 }
 
-class PassengerPixQr extends StatelessWidget {
+class PassengerPixQr extends StatefulWidget {
   final String amount;
   const PassengerPixQr({super.key, required this.amount});
+
+  @override
+  State<PassengerPixQr> createState() => _PassengerPixQrState();
+}
+
+class _PassengerPixQrState extends State<PassengerPixQr> {
+  bool copied = false;
 
   @override
   Widget build(BuildContext context) => PassengerSubpage(
@@ -2874,12 +2881,10 @@ class PassengerPixQr extends StatelessWidget {
       const SizedBox(height: 4),
       Center(
         child: TextButton.icon(
-          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Código Pix fictício copiado.')),
-          ),
-          icon: const Icon(Icons.copy, color: darkGreen),
-          label: const Text(
-            'Copiar código Pix',
+          onPressed: () => setState(() => copied = true),
+          icon: Icon(copied ? Icons.check : Icons.copy, color: darkGreen),
+          label: Text(
+            copied ? 'Código copiado' : 'Copiar código Pix',
             style: TextStyle(color: darkGreen),
           ),
         ),
