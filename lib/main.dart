@@ -2112,43 +2112,44 @@ class _PassengerInboxState extends State<PassengerInbox> {
               ])
                 Padding(
                   padding: const EdgeInsets.only(right: 4),
-                  child: SizedBox(
-                    width: entry.$1 == 1 ? 176 : 122,
-                    height: 40,
-                    child: ChoiceChip(
-                      padding: const EdgeInsets.symmetric(horizontal: 5),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(entry.$2, maxLines: 1),
-                            if (entry.$3) ...[
-                              const SizedBox(width: 6),
-                              Container(
-                                width: 22,
-                                height: 22,
-                                alignment: Alignment.center,
-                                decoration: const BoxDecoration(
-                                  color: Colors.orange,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Text(
-                                  '9',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
+                  child: IntrinsicWidth(
+                    child: SizedBox(
+                      height: 40,
+                      child: ChoiceChip(
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                        label: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(entry.$2, maxLines: 1),
+                              if (entry.$3) ...[
+                                const SizedBox(width: 6),
+                                Container(
+                                  width: 22,
+                                  height: 22,
+                                  alignment: Alignment.center,
+                                  decoration: const BoxDecoration(
+                                    color: Colors.orange,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Text(
+                                    '9',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                    ),
                                   ),
                                 ),
-                              ),
+                              ],
                             ],
-                          ],
+                          ),
                         ),
+                        selected: tab == entry.$1,
+                        selectedColor: green.withValues(alpha: .18),
+                        onSelected: (_) => setState(() => tab = entry.$1),
                       ),
-                      selected: tab == entry.$1,
-                      selectedColor: green.withValues(alpha: .18),
-                      onSelected: (_) => setState(() => tab = entry.$1),
                     ),
                   ),
                 ),
@@ -6153,11 +6154,30 @@ class TripDetailsScreen extends StatelessWidget {
               const Divider(height: 24),
               _receiptLine('Data', date),
               const Divider(height: 1, color: Color(0xFFDDE8E2)),
-              _receiptLine('Status', 'Concluída'),
+              _statusLine('Status', 'Concluída', Colors.green, Icons.check),
               const Divider(height: 1, color: Color(0xFFDDE8E2)),
               _receiptLine('Pagamento', 'Cartão de crédito •••• 4567'),
               const Divider(height: 1, color: Color(0xFFDDE8E2)),
               _receiptLine('Valor', 'R\$ 18,90'),
+              const Divider(height: 18),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Exemplos de status',
+                  style: TextStyle(fontSize: 12, color: Colors.black54),
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 14,
+                runSpacing: 8,
+                children: [
+                  _StatusExample('Concluída', Colors.green, Icons.check),
+                  _StatusExample('Cancelada', Colors.red, Icons.close),
+                  _StatusExample('Em andamento', Colors.orange, Icons.schedule),
+                ],
+              ),
             ],
           ),
         ),
@@ -6167,24 +6187,87 @@ class TripDetailsScreen extends StatelessWidget {
 }
 
 Widget _receiptLine(String label, String value) => Padding(
-  padding: const EdgeInsets.symmetric(vertical: 7),
+  padding: const EdgeInsets.symmetric(vertical: 5),
   child: Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       Expanded(
-        child: Text(label, style: const TextStyle(color: Colors.black54)),
+        child: Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: Colors.black54, fontSize: 13),
+        ),
       ),
       const SizedBox(width: 12),
-      Flexible(
+      Expanded(
         child: Text(
           value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.right,
-          style: const TextStyle(fontWeight: FontWeight.w600, color: darkGreen),
+          style: const TextStyle(
+            fontWeight: FontWeight.w600,
+            color: darkGreen,
+            fontSize: 13,
+          ),
         ),
       ),
     ],
   ),
 );
+
+Widget _statusLine(String label, String value, Color color, IconData icon) =>
+    Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: const TextStyle(color: Colors.black54, fontSize: 13),
+            ),
+          ),
+          Container(
+            width: 18,
+            height: 18,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            child: Icon(icon, color: Colors.white, size: 12),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            value,
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              color: color,
+              fontSize: 13,
+            ),
+          ),
+        ],
+      ),
+    );
+
+class _StatusExample extends StatelessWidget {
+  final String label;
+  final Color color;
+  final IconData icon;
+  const _StatusExample(this.label, this.color, this.icon);
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 18,
+        height: 18,
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        child: Icon(icon, color: Colors.white, size: 12),
+      ),
+      const SizedBox(width: 4),
+      Text(label, style: TextStyle(color: color, fontSize: 11)),
+    ],
+  );
+}
 
 class TransactionDetailsScreen extends StatelessWidget {
   final String title;
@@ -6257,8 +6340,11 @@ class TransactionDetailsScreen extends StatelessWidget {
                     ),
                     const Divider(height: 18),
                     _receiptLine('Descrição', title),
+                    const Divider(height: 1, color: Color(0xFFDDE8E2)),
                     _receiptLine('Detalhes', subtitle),
+                    const Divider(height: 1, color: Color(0xFFDDE8E2)),
                     _receiptLine('Status', 'Processada com sucesso'),
+                    const Divider(height: 1, color: Color(0xFFDDE8E2)),
                     _receiptLine('Segurança', 'Transação protegida pelo eMove'),
                     const Divider(height: 18),
                     const Align(
