@@ -2856,7 +2856,7 @@ class _PassengerPixQrState extends State<PassengerPixQr> {
             ),
             const SizedBox(height: 6),
             Text(
-              'R\$ ${amount.isEmpty ? '0,00' : amount}',
+              'R\$ ${widget.amount.isEmpty ? '0,00' : widget.amount}',
               style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w700,
