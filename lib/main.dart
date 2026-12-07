@@ -5680,7 +5680,7 @@ class _PassengerPersonalDataState extends State<PassengerPersonalData> {
                                 content: Text('Dados pessoais salvos.'),
                               ),
                             ),
-                        label: const Text('Salvar'),
+                        child: const Text('Salvar'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: green,
                           foregroundColor: Colors.white,
