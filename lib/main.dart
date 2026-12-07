@@ -2333,7 +2333,7 @@ class PassengerMessageDetail extends StatelessWidget {
 class PassengerTrips extends StatelessWidget {
   const PassengerTrips({super.key});
   @override
-  Widget build(BuildContext context) => const PassengerPageFrame(
+  Widget build(BuildContext context) => PassengerPageFrame(
     title: 'Minhas viagens',
     showBackButton: false,
     child: Column(
@@ -2348,16 +2348,19 @@ class PassengerTrips extends StatelessWidget {
           date: 'Ter, 21 de jan de 2025',
           from: 'Casa',
           to: 'Shopping Ibirapuera',
+          status: TripStatus.completed,
         ),
         TripCard(
           date: 'Seg, 20 de jan de 2025',
           from: 'Trabalho',
           to: 'Aeroporto de Congonhas',
+          status: TripStatus.cancelled,
         ),
         TripCard(
           date: 'Sex, 17 de jan de 2025',
           from: 'Av. Faria Lima, 2231',
           to: 'Casa',
+          status: TripStatus.inProgress,
         ),
         TripCard(
           date: 'Qui, 16 de jan de 2025',
@@ -5851,6 +5854,8 @@ class PassengerListTile extends StatelessWidget {
   final VoidCallback? onTap;
   final Color? iconColor;
   final bool bordered;
+  final IconData? statusIcon;
+  final Color? statusColor;
   const PassengerListTile({
     super.key,
     required this.icon,
@@ -5859,6 +5864,8 @@ class PassengerListTile extends StatelessWidget {
     this.onTap,
     this.iconColor,
     this.bordered = true,
+    this.statusIcon,
+    this.statusColor,
   });
   @override
   Widget build(BuildContext context) {
@@ -5916,11 +5923,25 @@ class PassengerListTile extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     subtitle,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: 13, color: Colors.black54),
                   ),
                 ],
               ),
             ),
+            if (statusIcon != null)
+              Container(
+                width: 20,
+                height: 20,
+                margin: const EdgeInsets.only(right: 6),
+                decoration: BoxDecoration(
+                  color: statusColor ?? green,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(statusIcon, color: Colors.white, size: 13),
+              ),
             Builder(
               builder: (context) {
                 const savedTitles = {
@@ -6171,25 +6192,6 @@ class TripDetailsScreen extends StatelessWidget {
               _receiptLine('Pagamento', 'Cartão de crédito •••• 4567'),
               const Divider(height: 1, color: Color(0xFFDDE8E2)),
               _receiptLine('Valor', 'R\$ 18,90'),
-              const Divider(height: 18),
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Exemplos de status',
-                  style: TextStyle(fontSize: 12, color: Colors.black54),
-                ),
-              ),
-              const SizedBox(height: 8),
-              const Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 14,
-                runSpacing: 8,
-                children: [
-                  _StatusExample('Concluída', Colors.green, Icons.check),
-                  _StatusExample('Cancelada', Colors.red, Icons.close),
-                  _StatusExample('Em andamento', Colors.orange, Icons.schedule),
-                ],
-              ),
             ],
           ),
         ),
@@ -6258,28 +6260,6 @@ Widget _statusLine(String label, String value, Color color, IconData icon) =>
         ],
       ),
     );
-
-class _StatusExample extends StatelessWidget {
-  final String label;
-  final Color color;
-  final IconData icon;
-  const _StatusExample(this.label, this.color, this.icon);
-
-  @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Container(
-        width: 18,
-        height: 18,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        child: Icon(icon, color: Colors.white, size: 12),
-      ),
-      const SizedBox(width: 4),
-      Text(label, style: TextStyle(color: color, fontSize: 11)),
-    ],
-  );
-}
 
 class TransactionDetailsScreen extends StatelessWidget {
   final String title;
@@ -6438,21 +6418,45 @@ class AllTransactionsScreen extends StatelessWidget {
   );
 }
 
+enum TripStatus { completed, cancelled, inProgress }
+
+String _tripStatusLabel(TripStatus status) => switch (status) {
+  TripStatus.completed => 'Concluída',
+  TripStatus.cancelled => 'Cancelada',
+  TripStatus.inProgress => 'Em andamento',
+};
+
+IconData _tripStatusIcon(TripStatus status) => switch (status) {
+  TripStatus.completed => Icons.check,
+  TripStatus.cancelled => Icons.close,
+  TripStatus.inProgress => Icons.schedule,
+};
+
+Color _tripStatusColor(TripStatus status) => switch (status) {
+  TripStatus.completed => Colors.green,
+  TripStatus.cancelled => Colors.red,
+  TripStatus.inProgress => Colors.orange,
+};
+
 class TripCard extends StatelessWidget {
   final String date;
   final String from;
   final String to;
+  final TripStatus status;
   const TripCard({
     super.key,
     required this.date,
     required this.from,
     required this.to,
+    this.status = TripStatus.completed,
   });
   @override
   Widget build(BuildContext context) => PassengerListTile(
     icon: Icons.directions_car_outlined,
     title: '$from → $to',
-    subtitle: '$date   •   Concluída',
+    subtitle: '$date   •   ${_tripStatusLabel(status)}',
+    statusIcon: _tripStatusIcon(status),
+    statusColor: _tripStatusColor(status),
     onTap: () => Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => TripDetailsScreen(date: date, from: from, to: to),
