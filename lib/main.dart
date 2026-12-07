@@ -1002,7 +1002,7 @@ class _PassengerShellState extends State<PassengerShell> {
     PassengerHome(),
     PassengerTrips(),
     PassengerWallet(),
-    PassengerProfile(),
+    PassengerInbox(),
   ];
 
   @override
@@ -1067,16 +1067,9 @@ class _PassengerShellState extends State<PassengerShell> {
           label: 'Carteira',
         ),
         NavigationDestination(
-          icon: ValueListenableBuilder<String?>(
-            valueListenable: profileImagePath,
-            builder: (_, path, __) => _ProfileNavIcon(path: path),
-          ),
-          selectedIcon: ValueListenableBuilder<String?>(
-            valueListenable: profileImagePath,
-            builder: (_, path, __) =>
-                _ProfileNavIcon(path: path, selected: true),
-          ),
-          label: 'Perfil',
+          icon: const Icon(Icons.notifications_none),
+          selectedIcon: const Icon(Icons.notifications),
+          label: 'Notificações',
         ),
       ],
     ),
@@ -1152,46 +1145,23 @@ class _PassengerHomeState extends State<PassengerHome> {
             ),
             Positioned(
               top: 18,
-              right: 18,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Material(
-                    color: Colors.white,
-                    elevation: 3,
-                    shape: const CircleBorder(),
-                    child: IconButton(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const PassengerInbox(),
-                        ),
-                      ),
-                      icon: const Icon(
-                        Icons.notifications_none,
-                        color: darkGreen,
+              left: 18,
+              child: ValueListenableBuilder<String?>(
+                valueListenable: profileImagePath,
+                builder: (context, path, _) => Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Material(
+                      color: Colors.white,
+                      elevation: 3,
+                      shape: const CircleBorder(),
+                      child: IconButton(
+                        onPressed: () => _openProfilePanel(context),
+                        icon: _ProfileNavIcon(path: path, selected: true),
                       ),
                     ),
-                  ),
-                  Positioned(
-                    right: -1,
-                    top: -3,
-                    child: Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: const BoxDecoration(
-                        color: green,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Text(
-                        '3',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             const _SavedLocationsPanel(),
@@ -1439,6 +1409,24 @@ class _PassengerHomeState extends State<PassengerHome> {
       ),
     ],
   );
+
+  void _openProfilePanel(BuildContext context) {
+    showGeneralDialog<void>(
+      context: context,
+      barrierLabel: 'Perfil',
+      barrierDismissible: true,
+      barrierColor: Colors.black38,
+      transitionDuration: const Duration(milliseconds: 280),
+      pageBuilder: (_, __, ___) => const _ProfilePanel(),
+      transitionBuilder: (_, animation, __, child) => SlideTransition(
+        position: Tween<Offset>(begin: const Offset(-1, 0), end: Offset.zero)
+            .animate(
+              CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+            ),
+        child: child,
+      ),
+    );
+  }
 }
 
 class _SavedLocationsPanel extends StatefulWidget {
@@ -1446,6 +1434,35 @@ class _SavedLocationsPanel extends StatefulWidget {
 
   @override
   State<_SavedLocationsPanel> createState() => _SavedLocationsPanelState();
+}
+
+class _ProfilePanel extends StatelessWidget {
+  const _ProfilePanel();
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.white,
+    child: SafeArea(
+      child: Stack(
+        children: [
+          const PassengerProfile(),
+          Positioned(
+            top: 8,
+            right: 12,
+            child: Material(
+              color: Colors.white,
+              shape: const CircleBorder(),
+              child: IconButton(
+                tooltip: 'Fechar perfil',
+                onPressed: () => Navigator.of(context).pop(),
+                icon: const Icon(Icons.close, color: darkGreen),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
