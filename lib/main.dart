@@ -2111,9 +2111,9 @@ class _PassengerInboxState extends State<PassengerInbox> {
                 (2, 'Notificações', false),
               ])
                 Padding(
-                  padding: const EdgeInsets.only(right: 8),
+                  padding: const EdgeInsets.only(right: 4),
                   child: SizedBox(
-                    width: entry.$1 == 1 ? 190 : 132,
+                    width: entry.$1 == 1 ? 176 : 122,
                     height: 40,
                     child: ChoiceChip(
                       padding: const EdgeInsets.symmetric(horizontal: 5),
@@ -6152,8 +6152,11 @@ class TripDetailsScreen extends StatelessWidget {
               ),
               const Divider(height: 24),
               _receiptLine('Data', date),
+              const Divider(height: 1, color: Color(0xFFDDE8E2)),
               _receiptLine('Status', 'Concluída'),
+              const Divider(height: 1, color: Color(0xFFDDE8E2)),
               _receiptLine('Pagamento', 'Cartão de crédito •••• 4567'),
+              const Divider(height: 1, color: Color(0xFFDDE8E2)),
               _receiptLine('Valor', 'R\$ 18,90'),
             ],
           ),
@@ -6204,75 +6207,102 @@ class TransactionDetailsScreen extends StatelessWidget {
     body: SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: green, size: 58),
-            const SizedBox(height: 14),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: darkGreen,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: green, size: 58),
+              const SizedBox(height: 14),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: darkGreen,
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              subtitle,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.black54, fontSize: 16),
-            ),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF8FAF9),
-                border: Border.all(color: const Color(0xFFDDE8E2)),
-                borderRadius: BorderRadius.circular(8),
+              const SizedBox(height: 8),
+              Text(
+                subtitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.black54, fontSize: 16),
               ),
-              child: Column(
-                children: [
-                  const Text(
-                    'eMove',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                      color: darkGreen,
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF8FAF9),
+                  border: Border.all(color: const Color(0xFFDDE8E2)),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  children: [
+                    const Text(
+                      'eMove',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        color: darkGreen,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  const Text(
-                    'COMPROVANTE DE TRANSAÇÃO',
-                    style: TextStyle(
-                      fontSize: 12,
-                      letterSpacing: 1.2,
-                      color: Colors.black54,
+                    const SizedBox(height: 6),
+                    const Text(
+                      'COMPROVANTE DE TRANSAÇÃO',
+                      style: TextStyle(
+                        fontSize: 12,
+                        letterSpacing: 1.2,
+                        color: Colors.black54,
+                      ),
                     ),
-                  ),
-                  const Divider(height: 18),
-                  _receiptLine('Descrição', title),
-                  _receiptLine('Detalhes', subtitle),
-                  _receiptLine('Status', 'Processada com sucesso'),
-                  _receiptLine('Segurança', 'Transação protegida pelo eMove'),
-                  const Divider(height: 18),
-                  const Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      'Obrigado por usar o eMove.',
-                      style: TextStyle(color: Colors.black54),
+                    const Divider(height: 18),
+                    _receiptLine('Descrição', title),
+                    _receiptLine('Detalhes', subtitle),
+                    _receiptLine('Status', 'Processada com sucesso'),
+                    _receiptLine('Segurança', 'Transação protegida pelo eMove'),
+                    const Divider(height: 18),
+                    const Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        'Obrigado por usar o eMove.',
+                        style: TextStyle(color: Colors.black54),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     ),
   );
 }
+
+Widget _transactionListItem(
+  BuildContext context,
+  IconData icon,
+  String title,
+  String subtitle,
+) => Column(
+  children: [
+    PassengerListTile(
+      icon: icon,
+      title: title,
+      subtitle: subtitle,
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => TransactionDetailsScreen(
+            title: title,
+            subtitle: subtitle,
+            icon: icon,
+          ),
+        ),
+      ),
+    ),
+    const Divider(height: 1),
+  ],
+);
 
 class AllTransactionsScreen extends StatelessWidget {
   const AllTransactionsScreen({super.key});
@@ -6281,26 +6311,30 @@ class AllTransactionsScreen extends StatelessWidget {
     selectedIndex: 2,
     title: 'Todas as transações',
     subtitle: 'Histórico completo das suas movimentações.',
-    children: const [
-      PassengerListTile(
-        icon: Icons.directions_car_outlined,
-        title: 'Viagem',
-        subtitle: '05/12/2026  •  R\$ 18,90',
+    children: [
+      _transactionListItem(
+        context,
+        Icons.directions_car_outlined,
+        'Viagem',
+        '05/12/2026  •  R\$ 18,90',
       ),
-      PassengerListTile(
-        icon: Icons.add_card_outlined,
-        title: 'Recarga de saldo',
-        subtitle: '03/12/2026  •  R\$ 50,00',
+      _transactionListItem(
+        context,
+        Icons.add_card_outlined,
+        'Recarga de saldo',
+        '03/12/2026  •  R\$ 50,00',
       ),
-      PassengerListTile(
-        icon: Icons.account_balance_wallet_outlined,
-        title: 'Saldo utilizado',
-        subtitle: '01/12/2026  •  R\$ 12,40',
+      _transactionListItem(
+        context,
+        Icons.account_balance_wallet_outlined,
+        'Saldo utilizado',
+        '01/12/2026  •  R\$ 12,40',
       ),
-      PassengerListTile(
-        icon: Icons.directions_car_outlined,
-        title: 'Viagem',
-        subtitle: '28/11/2026  •  R\$ 22,70',
+      _transactionListItem(
+        context,
+        Icons.directions_car_outlined,
+        'Viagem',
+        '28/11/2026  •  R\$ 22,70',
       ),
     ],
   );
