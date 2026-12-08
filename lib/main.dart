@@ -38,6 +38,7 @@ class EmoveApp extends StatelessWidget {
     themeMode: ThemeMode.light,
     theme: ThemeData(
       brightness: Brightness.light,
+      fontFamily: 'Roboto',
       colorScheme: ColorScheme.fromSeed(seedColor: green),
       scaffoldBackgroundColor: Colors.white,
       canvasColor: Colors.white,
@@ -2373,7 +2374,7 @@ class PassengerTrips extends StatelessWidget {
           'Viagens recentes',
           style: TextStyle(
             color: darkGreen,
-            fontSize: 19,
+            fontSize: 17,
             fontWeight: FontWeight.w700,
             decoration: TextDecoration.none,
           ),
@@ -5796,7 +5797,7 @@ class PassengerPageFrame extends StatelessWidget {
                           child: Text(
                             title,
                             style: const TextStyle(
-                              fontSize: 28,
+                              fontSize: 23,
                               fontWeight: FontWeight.w700,
                               color: darkGreen,
                               decoration: TextDecoration.none,
@@ -5809,7 +5810,7 @@ class PassengerPageFrame extends StatelessWidget {
                     Text(
                       title,
                       style: const TextStyle(
-                        fontSize: 28,
+                        fontSize: 23,
                         fontWeight: FontWeight.w700,
                         color: darkGreen,
                         decoration: TextDecoration.none,
@@ -6517,7 +6518,7 @@ class TripCard extends StatelessWidget {
                           '$from → $to',
                           style: const TextStyle(
                             color: darkGreen,
-                            fontSize: 17,
+                            fontSize: 15,
                             fontWeight: FontWeight.w700,
                             decoration: TextDecoration.none,
                           ),
@@ -6527,7 +6528,7 @@ class TripCard extends StatelessWidget {
                           date,
                           style: const TextStyle(
                             color: Colors.black54,
-                            fontSize: 13,
+                            fontSize: 12,
                             decoration: TextDecoration.none,
                           ),
                         ),
