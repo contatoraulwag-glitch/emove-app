@@ -3241,6 +3241,7 @@ class _PassengerProfileState extends State<PassengerProfile> {
           icon: Icons.route_outlined,
           title: 'Minhas viagens',
           subtitle: 'Histórico de corridas e detalhes',
+          bordered: false,
           onTap: () => Navigator.of(
             context,
           ).push(MaterialPageRoute(builder: (_) => const PassengerTrips())),
@@ -3249,6 +3250,7 @@ class _PassengerProfileState extends State<PassengerProfile> {
           icon: Icons.person_outline,
           title: 'Dados pessoais',
           subtitle: 'Nome, telefone e e-mail',
+          bordered: false,
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const PassengerPersonalData()),
           ),
@@ -3257,6 +3259,7 @@ class _PassengerProfileState extends State<PassengerProfile> {
           icon: Icons.shield_outlined,
           title: 'Segurança',
           subtitle: 'Senha e privacidade',
+          bordered: false,
           onTap: () => Navigator.of(
             context,
           ).push(MaterialPageRoute(builder: (_) => const PassengerSecurity())),
@@ -3265,6 +3268,7 @@ class _PassengerProfileState extends State<PassengerProfile> {
           icon: Icons.help_outline,
           title: 'Ajuda',
           subtitle: 'Fale com o suporte',
+          bordered: false,
           onTap: () => Navigator.of(
             context,
           ).push(MaterialPageRoute(builder: (_) => const PassengerHelp())),
@@ -3273,6 +3277,7 @@ class _PassengerProfileState extends State<PassengerProfile> {
           icon: Icons.settings_outlined,
           title: 'Configurações',
           subtitle: 'Preferências do app',
+          bordered: false,
           onTap: () => Navigator.of(
             context,
           ).push(MaterialPageRoute(builder: (_) => const PassengerSettings())),
@@ -5790,54 +5795,57 @@ class PassengerPageFrame extends StatelessWidget {
     this.showBackButton = true,
   });
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      const PassengerHeader(),
-      Expanded(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (showBackButton)
-                Row(
-                  children: [
-                    IconButton(
-                      tooltip: 'Voltar',
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.arrow_back, color: darkGreen),
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: const TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.w700,
-                          color: darkGreen,
+  Widget build(BuildContext context) => SafeArea(
+    bottom: true,
+    child: Column(
+      children: [
+        const PassengerHeader(),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (showBackButton)
+                  Row(
+                    children: [
+                      IconButton(
+                        tooltip: 'Voltar',
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: const Icon(Icons.arrow_back, color: darkGreen),
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.w700,
+                            color: darkGreen,
+                          ),
                         ),
                       ),
+                    ],
+                  )
+                else
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w700,
+                      color: darkGreen,
                     ),
-                  ],
-                )
-              else
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                    color: darkGreen,
                   ),
-                ),
-              const SizedBox(height: 18),
-              child,
-            ],
+                const SizedBox(height: 18),
+                child,
+              ],
+            ),
           ),
         ),
-      ),
-    ],
+      ],
+    ),
   );
 }
 
