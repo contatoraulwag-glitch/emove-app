@@ -5751,56 +5751,64 @@ class PassengerPageFrame extends StatelessWidget {
     this.showBackButton = true,
   });
   @override
-  Widget build(BuildContext context) => SafeArea(
-    bottom: true,
-    child: Column(
-      children: [
-        const PassengerHeader(),
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (showBackButton)
-                  Row(
-                    children: [
-                      IconButton(
-                        tooltip: 'Voltar',
-                        onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(Icons.arrow_back, color: darkGreen),
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          title,
-                          style: const TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w700,
-                            color: darkGreen,
+  Widget build(BuildContext context) => ColoredBox(
+    color: Colors.white,
+    child: SafeArea(
+      bottom: true,
+      child: Column(
+        children: [
+          const PassengerHeader(),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                22,
+                18,
+                22,
+                54 + MediaQuery.viewPaddingOf(context).bottom,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (showBackButton)
+                    Row(
+                      children: [
+                        IconButton(
+                          tooltip: 'Voltar',
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: const Icon(Icons.arrow_back, color: darkGreen),
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            title,
+                            style: const TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.w700,
+                              color: darkGreen,
+                            ),
                           ),
                         ),
+                      ],
+                    )
+                  else
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.w700,
+                        color: darkGreen,
                       ),
-                    ],
-                  )
-                else
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w700,
-                      color: darkGreen,
                     ),
-                  ),
-                const SizedBox(height: 18),
-                child,
-              ],
+                  const SizedBox(height: 18),
+                  child,
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   );
 }
