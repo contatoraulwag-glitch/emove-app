@@ -975,16 +975,20 @@ class _ProfileNavIcon extends StatelessWidget {
   const _ProfileNavIcon({this.path, this.selected = false});
   @override
   Widget build(BuildContext context) => CircleAvatar(
-    radius: 12,
-    backgroundColor: const Color(0xFFD9F5E3),
-    backgroundImage: path == null ? null : FileImage(File(path!)),
-    child: path == null
-        ? Icon(
-            selected ? Icons.person : Icons.person_outline,
-            size: 19,
-            color: darkGreen,
-          )
-        : null,
+    radius: 16,
+    backgroundColor: Colors.white,
+    child: CircleAvatar(
+      radius: 14,
+      backgroundColor: const Color(0xFFD9F5E3),
+      backgroundImage: path == null ? null : FileImage(File(path!)),
+      child: path == null
+          ? Icon(
+              selected ? Icons.person : Icons.person_outline,
+              size: 18,
+              color: darkGreen,
+            )
+          : null,
+    ),
   );
 }
 
@@ -3273,23 +3277,6 @@ class _PassengerProfileState extends State<PassengerProfile> {
             context,
           ).push(MaterialPageRoute(builder: (_) => const PassengerSettings())),
         ),
-        const SizedBox(height: 18),
-        TextButton.icon(
-          onPressed: () => Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(
-              builder: (_) {
-                profileImagePath.value = null;
-                return const SplashScreen();
-              },
-            ),
-            (_) => false,
-          ),
-          icon: const Icon(Icons.logout, color: Colors.redAccent),
-          label: const Text(
-            'Sair',
-            style: TextStyle(color: Colors.redAccent, fontSize: 16),
-          ),
-        ),
       ],
     ),
   );
@@ -4149,6 +4136,23 @@ class PassengerSettings extends StatelessWidget {
         label: const Text(
           'Restaurar preferências',
           style: TextStyle(color: green, fontSize: 16),
+        ),
+      ),
+      const SizedBox(height: 12),
+      TextButton.icon(
+        onPressed: () => Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(
+            builder: (_) {
+              profileImagePath.value = null;
+              return const SplashScreen();
+            },
+          ),
+          (_) => false,
+        ),
+        icon: const Icon(Icons.logout, color: Colors.redAccent),
+        label: const Text(
+          'Sair',
+          style: TextStyle(color: Colors.redAccent, fontSize: 16),
         ),
       ),
     ],
