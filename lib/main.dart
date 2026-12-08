@@ -15,6 +15,12 @@ final ValueNotifier<String?> profileImagePath = ValueNotifier<String?>(null);
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  assert(() {
+    debugPaintBaselinesEnabled = false;
+    debugPaintSizeEnabled = false;
+    debugPaintPointersEnabled = false;
+    return true;
+  }());
   await SystemChrome.setPreferredOrientations(const [
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
@@ -2364,7 +2370,12 @@ class PassengerTrips extends StatelessWidget {
       children: [
         Text(
           'Viagens recentes',
-          style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+          style: TextStyle(
+            color: darkGreen,
+            fontSize: 19,
+            fontWeight: FontWeight.w700,
+            decoration: TextDecoration.none,
+          ),
         ),
         SizedBox(height: 14),
         TripCard(
@@ -5787,6 +5798,7 @@ class PassengerPageFrame extends StatelessWidget {
                               fontSize: 28,
                               fontWeight: FontWeight.w700,
                               color: darkGreen,
+                              decoration: TextDecoration.none,
                             ),
                           ),
                         ),
@@ -5799,6 +5811,7 @@ class PassengerPageFrame extends StatelessWidget {
                         fontSize: 28,
                         fontWeight: FontWeight.w700,
                         color: darkGreen,
+                        decoration: TextDecoration.none,
                       ),
                     ),
                   const SizedBox(height: 18),
@@ -6492,7 +6505,7 @@ class TripCard extends StatelessWidget {
                   const Icon(
                     Icons.directions_car_outlined,
                     color: green,
-                    size: 28,
+                    size: 24,
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -6505,6 +6518,7 @@ class TripCard extends StatelessWidget {
                             color: darkGreen,
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
+                            decoration: TextDecoration.none,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -6513,14 +6527,15 @@ class TripCard extends StatelessWidget {
                           style: const TextStyle(
                             color: Colors.black54,
                             fontSize: 13,
+                            decoration: TextDecoration.none,
                           ),
                         ),
                       ],
                     ),
                   ),
                   Container(
-                    width: 30,
-                    height: 30,
+                    width: 24,
+                    height: 24,
                     decoration: BoxDecoration(
                       color: statusColor,
                       shape: BoxShape.circle,
@@ -6528,7 +6543,7 @@ class TripCard extends StatelessWidget {
                     child: Icon(
                       _tripStatusIcon(status),
                       color: Colors.white,
-                      size: 18,
+                      size: 14,
                     ),
                   ),
                 ],
