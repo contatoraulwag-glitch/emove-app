@@ -5457,28 +5457,6 @@ class PassengerSubpage extends StatelessWidget {
         ],
       ),
     ),
-    bottomNavigationBar: NavigationBar(
-      selectedIndex: selectedIndex,
-      onDestinationSelected: (value) =>
-          Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(
-              builder: (_) => PassengerShell(initialIndex: value),
-            ),
-            (_) => false,
-          ),
-      destinations: const [
-        NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Início'),
-        NavigationDestination(
-          icon: Icon(Icons.route_outlined),
-          label: 'Viagens',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.account_balance_wallet_outlined),
-          label: 'Carteira',
-        ),
-        NavigationDestination(icon: Icon(Icons.person), label: 'Perfil'),
-      ],
-    ),
   );
 }
 
@@ -5758,28 +5736,6 @@ class _PassengerPersonalDataState extends State<PassengerPersonalData> {
           ],
         ),
       ),
-    ),
-    bottomNavigationBar: NavigationBar(
-      selectedIndex: 3,
-      onDestinationSelected: (value) =>
-          Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(
-              builder: (_) => PassengerShell(initialIndex: value),
-            ),
-            (_) => false,
-          ),
-      destinations: const [
-        NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Início'),
-        NavigationDestination(
-          icon: Icon(Icons.route_outlined),
-          label: 'Viagens',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.account_balance_wallet_outlined),
-          label: 'Carteira',
-        ),
-        NavigationDestination(icon: Icon(Icons.person), label: 'Perfil'),
-      ],
     ),
   );
 }
