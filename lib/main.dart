@@ -6467,19 +6467,80 @@ class TripCard extends StatelessWidget {
     this.status = TripStatus.completed,
   });
   @override
-  Widget build(BuildContext context) => PassengerListTile(
-    icon: Icons.directions_car_outlined,
-    title: '$from → $to',
-    subtitle: '$date   •   ${_tripStatusLabel(status)}',
-    statusIcon: _tripStatusIcon(status),
-    statusColor: _tripStatusColor(status),
-    onTap: () => Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) =>
-            TripDetailsScreen(date: date, from: from, to: to, status: status),
+  Widget build(BuildContext context) {
+    final statusColor = _tripStatusColor(status);
+    return Material(
+      color: Colors.white,
+      child: InkWell(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => TripDetailsScreen(
+              date: date,
+              from: from,
+              to: to,
+              status: status,
+            ),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          child: Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.directions_car_outlined,
+                    color: green,
+                    size: 28,
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '$from → $to',
+                          style: const TextStyle(
+                            color: darkGreen,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          date,
+                          style: const TextStyle(
+                            color: Colors.black54,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(
+                      color: statusColor,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      _tripStatusIcon(status),
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              const Divider(height: 1, color: Color(0xFFE2E7E4)),
+            ],
+          ),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class BalanceCard extends StatelessWidget {
