@@ -32,6 +32,14 @@ Future<void> main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+  final prefs = await SharedPreferences.getInstance();
+  final savedTheme = prefs.getString('emove_theme');
+  if (savedTheme != null) {
+    emoveThemeVariant.value = EmoveThemeVariant.values.firstWhere(
+      (value) => value.name == savedTheme,
+      orElse: () => EmoveThemeVariant.light,
+    );
+  }
   runApp(const EmoveApp());
 }
 
@@ -52,8 +60,15 @@ class EmoveApp extends StatelessWidget {
           seedColor: seed,
           brightness: dark ? Brightness.dark : Brightness.light,
         ),
-        scaffoldBackgroundColor: dark ? const Color(0xFF101614) : Colors.white,
-        canvasColor: dark ? const Color(0xFF101614) : Colors.white,
+        scaffoldBackgroundColor: dark ? const Color(0xFF0B1512) : Colors.white,
+        canvasColor: dark ? const Color(0xFF0B1512) : Colors.white,
+        cardColor: dark ? const Color(0xFF14251F) : Colors.white,
+        appBarTheme: AppBarTheme(
+          backgroundColor: dark ? const Color(0xFF0B1512) : Colors.white,
+          foregroundColor: dark ? Colors.white : darkGreen,
+          elevation: 0,
+        ),
+        dividerColor: dark ? Colors.white24 : Colors.black12,
         useMaterial3: true,
       );
       return MaterialApp(
@@ -1480,7 +1495,7 @@ class _ProfilePanel extends StatelessWidget {
       widthFactor: .84,
       heightFactor: 1,
       child: Material(
-        color: Colors.white,
+        color: Theme.of(context).scaffoldBackgroundColor,
         borderRadius: const BorderRadius.horizontal(right: Radius.circular(26)),
         clipBehavior: Clip.antiAlias,
         child: Stack(
@@ -4727,7 +4742,12 @@ class _PassengerDataPersonalizationState
       title: Text(title),
       subtitle: Text(subtitle),
       onChanged: (value) {
-        if (value != null) emoveThemeVariant.value = value;
+        if (value != null) {
+          emoveThemeVariant.value = value;
+          SharedPreferences.getInstance().then(
+            (prefs) => prefs.setString('emove_theme', value.name),
+          );
+        }
       },
     ),
   );
@@ -5664,7 +5684,7 @@ class _PassengerPersonalDataState extends State<PassengerPersonalData> {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Colors.white,
     body: Container(
-      color: Colors.white,
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: Material(
         color: Colors.white,
         child: Column(
@@ -6506,7 +6526,7 @@ class TripCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final statusColor = _tripStatusColor(status);
     return Material(
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.surface,
       child: InkWell(
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(
@@ -6538,7 +6558,7 @@ class TripCard extends StatelessWidget {
                         Text(
                           '$from → $to',
                           style: const TextStyle(
-                            color: darkGreen,
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
                             decoration: TextDecoration.none,
@@ -6548,7 +6568,9 @@ class TripCard extends StatelessWidget {
                         Text(
                           date,
                           style: const TextStyle(
-                            color: Colors.black54,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                             fontSize: 12,
                             decoration: TextDecoration.none,
                           ),
