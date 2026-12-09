@@ -2386,7 +2386,7 @@ class PassengerTrips extends StatelessWidget {
           'Viagens recentes',
           style: TextStyle(
             color: darkGreen,
-            fontSize: 17,
+            fontSize: 18,
             fontWeight: FontWeight.w700,
             decoration: TextDecoration.none,
           ),
@@ -5809,7 +5809,7 @@ class PassengerPageFrame extends StatelessWidget {
                           child: Text(
                             title,
                             style: const TextStyle(
-                              fontSize: 23,
+                              fontSize: 24,
                               fontWeight: FontWeight.w700,
                               color: darkGreen,
                               decoration: TextDecoration.none,
@@ -5822,7 +5822,7 @@ class PassengerPageFrame extends StatelessWidget {
                     Text(
                       title,
                       style: const TextStyle(
-                        fontSize: 23,
+                        fontSize: 24,
                         fontWeight: FontWeight.w700,
                         color: darkGreen,
                         decoration: TextDecoration.none,
@@ -6547,17 +6547,20 @@ class TripCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Container(
-                    width: 24,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      color: statusColor,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      _tripStatusIcon(status),
-                      color: Colors.white,
-                      size: 14,
+                  Padding(
+                    padding: const EdgeInsets.only(right: 12),
+                    child: Container(
+                      width: 18,
+                      height: 18,
+                      decoration: BoxDecoration(
+                        color: statusColor,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        _tripStatusIcon(status),
+                        color: Colors.white,
+                        size: 12,
+                      ),
                     ),
                   ),
                 ],
