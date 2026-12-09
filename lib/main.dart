@@ -5886,7 +5886,9 @@ class PassengerPageFrame extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) => ColoredBox(
-    color: Colors.white,
+    // A lista de viagens usa o fundo principal do tema, sem o antigo
+    // preenchimento verde-claro aplicado aos cards.
+    color: Theme.of(context).scaffoldBackgroundColor,
     child: SafeArea(
       bottom: true,
       child: Column(
@@ -6606,7 +6608,8 @@ class TripCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final statusColor = _tripStatusColor(status);
     return Material(
-      color: Theme.of(context).colorScheme.surface,
+      // Os itens de viagens ficam limpos, sem fundo verde-claro.
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: InkWell(
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(
