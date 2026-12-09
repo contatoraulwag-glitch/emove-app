@@ -36,6 +36,10 @@ class EmoveApp extends StatelessWidget {
     debugShowCheckedModeBanner: false,
     title: 'eMove',
     themeMode: ThemeMode.light,
+    builder: (context, child) => MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
+      child: child!,
+    ),
     theme: ThemeData(
       brightness: Brightness.light,
       fontFamily: 'Roboto',
@@ -982,21 +986,24 @@ class _ProfileNavIcon extends StatelessWidget {
   final bool selected;
   const _ProfileNavIcon({this.path, this.selected = false});
   @override
-  Widget build(BuildContext context) => CircleAvatar(
-    radius: 16,
-    backgroundColor: Colors.white,
-    child: CircleAvatar(
-      radius: 14,
-      backgroundColor: const Color(0xFFD9F5E3),
-      backgroundImage: path == null ? null : FileImage(File(path!)),
-      child: path == null
-          ? Icon(
-              selected ? Icons.person : Icons.person_outline,
-              size: 18,
-              color: darkGreen,
-            )
-          : null,
+  Widget build(BuildContext context) => Container(
+    width: 44,
+    height: 44,
+    decoration: BoxDecoration(
+      color: const Color(0xFFD9F5E3),
+      shape: BoxShape.circle,
+      border: Border.all(color: Colors.white, width: 1),
+      image: path == null
+          ? null
+          : DecorationImage(image: FileImage(File(path!)), fit: BoxFit.cover),
     ),
+    child: path == null
+        ? Icon(
+            selected ? Icons.person : Icons.person_outline,
+            size: 22,
+            color: darkGreen,
+          )
+        : null,
   );
 }
 
@@ -1154,10 +1161,15 @@ class _PassengerHomeState extends State<PassengerHome> {
                   clipBehavior: Clip.none,
                   children: [
                     Material(
-                      color: Colors.white,
-                      elevation: 3,
+                      color: Colors.transparent,
+                      elevation: 0,
                       shape: const CircleBorder(),
                       child: IconButton(
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints.tightFor(
+                          width: 44,
+                          height: 44,
+                        ),
                         onPressed: () => _openProfilePanel(context),
                         icon: _ProfileNavIcon(path: path, selected: true),
                       ),
