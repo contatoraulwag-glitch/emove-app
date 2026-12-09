@@ -14,6 +14,12 @@ const green = Color(0xFF0BBF72);
 const darkGreen = Color(0xFF003E2F);
 final ValueNotifier<String?> profileImagePath = ValueNotifier<String?>(null);
 
+enum EmoveThemeVariant { light, dark, deepGreen }
+
+final ValueNotifier<EmoveThemeVariant> emoveThemeVariant = ValueNotifier(
+  EmoveThemeVariant.light,
+);
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   assert(() {
@@ -32,23 +38,37 @@ Future<void> main() async {
 class EmoveApp extends StatelessWidget {
   const EmoveApp({super.key});
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    title: 'eMove',
-    themeMode: ThemeMode.light,
-    builder: (context, child) => MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
-      child: child!,
-    ),
-    theme: ThemeData(
-      brightness: Brightness.light,
-      fontFamily: 'Roboto',
-      colorScheme: ColorScheme.fromSeed(seedColor: green),
-      scaffoldBackgroundColor: Colors.white,
-      canvasColor: Colors.white,
-      useMaterial3: true,
-    ),
-    home: const SplashScreen(),
+  Widget build(
+    BuildContext context,
+  ) => ValueListenableBuilder<EmoveThemeVariant>(
+    valueListenable: emoveThemeVariant,
+    builder: (context, variant, _) {
+      final dark = variant != EmoveThemeVariant.light;
+      final seed = variant == EmoveThemeVariant.deepGreen ? darkGreen : green;
+      final theme = ThemeData(
+        brightness: dark ? Brightness.dark : Brightness.light,
+        fontFamily: 'Roboto',
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: seed,
+          brightness: dark ? Brightness.dark : Brightness.light,
+        ),
+        scaffoldBackgroundColor: dark ? const Color(0xFF101614) : Colors.white,
+        canvasColor: dark ? const Color(0xFF101614) : Colors.white,
+        useMaterial3: true,
+      );
+      return MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'eMove',
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.noScaling),
+          child: child!,
+        ),
+        theme: theme,
+        home: const SplashScreen(),
+      );
+    },
   );
 }
 
@@ -4634,29 +4654,9 @@ class PassengerPrivacy extends StatelessWidget {
         ).push(MaterialPageRoute(builder: (_) => const PassengerPermissions())),
       ),
       SecurityTile(
-        icon: Icons.location_on_outlined,
-        title: 'Localização',
-        subtitle: 'Usada para melhorar suas corridas',
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => const PassengerPermissionDetail.location(),
-          ),
-        ),
-      ),
-      SecurityTile(
-        icon: Icons.notifications_none,
-        title: 'Notificações',
-        subtitle: 'Alertas de viagens e segurança',
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => const PassengerPermissionDetail.notifications(),
-          ),
-        ),
-      ),
-      SecurityTile(
-        icon: Icons.storage_outlined,
-        title: 'Dados e personalização',
-        subtitle: 'Escolha como usamos seus dados',
+        icon: Icons.palette_outlined,
+        title: 'Personalização da interface',
+        subtitle: 'Escolha o tema visual do eMove',
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(
             builder: (_) => const PassengerDataPersonalization(),
@@ -4683,43 +4683,53 @@ class _PassengerDataPersonalizationState
 
   @override
   Widget build(BuildContext context) => PassengerSubpage(
-    title: 'Dados e personalização',
-    subtitle: 'Escolha como seus dados são usados no eMove',
+    title: 'Personalização da interface',
+    subtitle: 'Escolha como o eMove será exibido',
     children: [
       const Text(
-        'Gerencie tudo nesta tela. Você pode ativar ou desativar cada opção quando quiser.',
+        'Altere o tema visual do aplicativo. A mudança será aplicada em todas as telas.',
         style: TextStyle(color: Colors.black54, height: 1.4),
       ),
       const SizedBox(height: 12),
-      _dataSwitch(
-        icon: Icons.route_outlined,
-        title: 'Histórico de viagens',
-        subtitle: 'Salvar e consultar suas viagens anteriores',
-        value: history,
-        onChanged: (value) => setState(() => history = value),
+      _themeOption(
+        EmoveThemeVariant.light,
+        'Claro',
+        'Branco predominante',
+        Icons.light_mode_outlined,
       ),
-      _dataSwitch(
-        icon: Icons.auto_awesome_outlined,
-        title: 'Sugestões personalizadas',
-        subtitle: 'Receber recomendações de destinos e horários',
-        value: suggestions,
-        onChanged: (value) => setState(() => suggestions = value),
+      _themeOption(
+        EmoveThemeVariant.dark,
+        'Escuro',
+        'Fundo escuro e contraste suave',
+        Icons.dark_mode_outlined,
       ),
-      _dataSwitch(
-        icon: Icons.bug_report_outlined,
-        title: 'Dados de diagnóstico',
-        subtitle: 'Ajudar a melhorar a estabilidade do aplicativo',
-        value: diagnostics,
-        onChanged: (value) => setState(() => diagnostics = value),
-      ),
-      _dataSwitch(
-        icon: Icons.insights_outlined,
-        title: 'Compartilhamento para melhorias',
-        subtitle: 'Usar dados agregados para aperfeiçoar o eMove',
-        value: improvements,
-        onChanged: (value) => setState(() => improvements = value),
+      _themeOption(
+        EmoveThemeVariant.deepGreen,
+        'Verde profundo',
+        'Tema escuro com identidade eMove',
+        Icons.eco_outlined,
       ),
     ],
+  );
+
+  Widget _themeOption(
+    EmoveThemeVariant variant,
+    String title,
+    String subtitle,
+    IconData icon,
+  ) => ValueListenableBuilder<EmoveThemeVariant>(
+    valueListenable: emoveThemeVariant,
+    builder: (_, selected, __) => RadioListTile<EmoveThemeVariant>(
+      value: variant,
+      groupValue: selected,
+      activeColor: green,
+      secondary: Icon(icon, color: green),
+      title: Text(title),
+      subtitle: Text(subtitle),
+      onChanged: (value) {
+        if (value != null) emoveThemeVariant.value = value;
+      },
+    ),
   );
 
   Widget _dataSwitch({
