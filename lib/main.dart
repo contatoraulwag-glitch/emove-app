@@ -5489,7 +5489,7 @@ class PassengerSubpage extends StatelessWidget {
                       Expanded(
                         child: Text(
                           title,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 27,
                             fontWeight: FontWeight.w700,
                             color: darkGreen,
@@ -6557,7 +6557,7 @@ class TripCard extends StatelessWidget {
                       children: [
                         Text(
                           '$from → $to',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Theme.of(context).colorScheme.onSurface,
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
@@ -6567,7 +6567,7 @@ class TripCard extends StatelessWidget {
                         const SizedBox(height: 6),
                         Text(
                           date,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Theme.of(
                               context,
                             ).colorScheme.onSurfaceVariant,
