@@ -4166,16 +4166,12 @@ class PassengerSettings extends StatelessWidget {
         ),
       ),
       SecurityTile(
-        icon: Icons.light_mode_outlined,
-        title: 'Aparência',
-        subtitle: 'Tema claro',
+        icon: Icons.palette_outlined,
+        title: 'Personalização da interface',
+        subtitle: 'Escolha o tema visual do eMove',
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (_) => const PassengerChoicePage(
-              title: 'Aparência',
-              subtitle: 'Escolha como o eMove será exibido',
-              options: ['Claro', 'Escuro', 'Usar configuração do aparelho'],
-            ),
+            builder: (_) => const PassengerDataPersonalization(),
           ),
         ),
       ),
@@ -4710,16 +4706,6 @@ class PassengerPrivacy extends StatelessWidget {
         onTap: () => Navigator.of(
           context,
         ).push(MaterialPageRoute(builder: (_) => const PassengerPermissions())),
-      ),
-      SecurityTile(
-        icon: Icons.palette_outlined,
-        title: 'Personalização da interface',
-        subtitle: 'Escolha o tema visual do eMove',
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => const PassengerDataPersonalization(),
-          ),
-        ),
       ),
     ],
   );
