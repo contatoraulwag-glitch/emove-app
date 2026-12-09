@@ -5232,12 +5232,63 @@ class _PassengerTwoStepState extends State<PassengerTwoStep> {
 class PassengerDevices extends StatelessWidget {
   const PassengerDevices({super.key});
   @override
-  Widget build(BuildContext context) => PassengerSettingPage(
+  Widget build(BuildContext context) => PassengerSubpage(
     title: 'Dispositivos conectados',
-    items: const [
-      'Sua conta está segura',
-      'Samsung Galaxy — Este dispositivo',
-      'Nenhum outro dispositivo conectado',
+    subtitle: 'Revise onde sua conta está conectada',
+    children: [
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: const Color(0xFFE7F8EC),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: const Row(
+          children: [
+            CircleAvatar(
+              radius: 18,
+              backgroundColor: green,
+              child: Icon(Icons.check, color: Colors.white),
+            ),
+            SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                'Sua conta está segura',
+                style: TextStyle(
+                  color: darkGreen,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 16,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 18),
+      const Text(
+        'Dispositivos conectados',
+        style: TextStyle(
+          color: darkGreen,
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      const SizedBox(height: 8),
+      PassengerListTile(
+        icon: Icons.phone_android_outlined,
+        title: 'Samsung Galaxy',
+        subtitle: 'Este dispositivo',
+        bordered: false,
+        iconColor: green,
+      ),
+      const SizedBox(height: 18),
+      const Center(
+        child: Text(
+          'Nenhum outro dispositivo conectado',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Colors.black54, fontSize: 14),
+        ),
+      ),
     ],
   );
 }
