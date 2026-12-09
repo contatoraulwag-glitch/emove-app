@@ -2913,49 +2913,92 @@ class _PassengerPixQrState extends State<PassengerPixQr> {
     children: [
       Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
         decoration: BoxDecoration(
-          color: const Color(0xFFE7F8EC),
+          color: darkGreen,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 158,
-              height: 158,
-              color: Colors.white,
-              alignment: Alignment.center,
-              child: const Icon(
-                Icons.qr_code_2,
-                size: 145,
-                color: Colors.black,
-              ),
+            const Row(
+              children: [
+                Icon(Icons.pix, color: green, size: 24),
+                SizedBox(width: 8),
+                Text(
+                  'Pix eMove',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 12),
+            const Text(
+              'Valor da recarga',
+              style: TextStyle(color: Colors.white70, fontSize: 13),
+            ),
             Text(
               'R\$ ${widget.amount.isEmpty ? '0,00' : widget.amount}',
               style: const TextStyle(
-                fontSize: 24,
+                color: Colors.white,
+                fontSize: 28,
                 fontWeight: FontWeight.w700,
-                color: darkGreen,
               ),
             ),
-            const SizedBox(height: 6),
-            const Chip(
-              avatar: Icon(Icons.hourglass_empty, color: darkGreen),
-              label: Text('Aguardando pagamento'),
-              backgroundColor: Color(0xFFBDF2C5),
+            const SizedBox(height: 14),
+            Center(
+              child: Container(
+                width: 168,
+                height: 168,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black26,
+                      blurRadius: 10,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.qr_code_2,
+                  size: 145,
+                  color: Colors.black,
+                ),
+              ),
             ),
-            const SizedBox(height: 5),
-            const Text(
-              'QR Code demonstrativo — não realiza pagamentos reais',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.black54),
+            const SizedBox(height: 12),
+            const Center(
+              child: Text(
+                'Aguardando pagamento',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ],
         ),
       ),
+      const SizedBox(height: 10),
+      const Text(
+        'Como pagar',
+        style: TextStyle(
+          color: darkGreen,
+          fontSize: 17,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
       const SizedBox(height: 4),
+      const Text(
+        'Abra o app do seu banco, escaneie o QR Code e confirme o pagamento.',
+        style: TextStyle(color: Colors.black54, fontSize: 13),
+      ),
       Center(
         child: TextButton.icon(
           onPressed: () => setState(() => copied = true),
