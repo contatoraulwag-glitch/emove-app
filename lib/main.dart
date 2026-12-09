@@ -2378,7 +2378,7 @@ class PassengerTrips extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PassengerPageFrame(
     title: 'Minhas viagens',
-    showBackButton: false,
+    showBackButton: true,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
