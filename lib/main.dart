@@ -2384,9 +2384,8 @@ class PassengerTrips extends StatelessWidget {
       children: [
         Text(
           'Viagens recentes',
-          style: TextStyle(
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
             color: darkGreen,
-            fontSize: 18,
             fontWeight: FontWeight.w700,
             decoration: TextDecoration.none,
           ),
@@ -5808,12 +5807,12 @@ class PassengerPageFrame extends StatelessWidget {
                         Expanded(
                           child: Text(
                             title,
-                            style: const TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w700,
-                              color: darkGreen,
-                              decoration: TextDecoration.none,
-                            ),
+                            style: Theme.of(context).textTheme.headlineSmall
+                                ?.copyWith(
+                                  color: darkGreen,
+                                  fontWeight: FontWeight.w700,
+                                  decoration: TextDecoration.none,
+                                ),
                           ),
                         ),
                       ],
@@ -5821,12 +5820,12 @@ class PassengerPageFrame extends StatelessWidget {
                   else
                     Text(
                       title,
-                      style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w700,
-                        color: darkGreen,
-                        decoration: TextDecoration.none,
-                      ),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(
+                            color: darkGreen,
+                            fontWeight: FontWeight.w700,
+                            decoration: TextDecoration.none,
+                          ),
                     ),
                   const SizedBox(height: 18),
                   child,
