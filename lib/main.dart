@@ -1171,7 +1171,11 @@ class _PassengerHomeState extends State<PassengerHome> {
                 borderRadius: BorderRadius.circular(28),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(28),
-                  onTap: () {},
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const PassengerDestinationSearchScreen(),
+                    ),
+                  ),
                   child: const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 18, vertical: 15),
                     child: Row(
@@ -2034,6 +2038,85 @@ class SavedLocationEditScreen extends StatelessWidget {
           ),
         ),
       ],
+    ),
+  );
+}
+
+class PassengerDestinationSearchScreen extends StatefulWidget {
+  const PassengerDestinationSearchScreen({super.key});
+
+  @override
+  State<PassengerDestinationSearchScreen> createState() =>
+      _PassengerDestinationSearchScreenState();
+}
+
+class _PassengerDestinationSearchScreenState
+    extends State<PassengerDestinationSearchScreen> {
+  final controller = TextEditingController();
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      backgroundColor: Colors.white,
+      foregroundColor: darkGreen,
+      title: const Text('Para onde você vai?'),
+    ),
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          TextField(
+            controller: controller,
+            autofocus: true,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              hintText: 'Digite o destino',
+              prefixIcon: const Icon(Icons.search, color: darkGreen),
+              suffixIcon: controller.text.isEmpty
+                  ? null
+                  : IconButton(
+                      onPressed: () {
+                        controller.clear();
+                        setState(() {});
+                      },
+                      icon: const Icon(Icons.close),
+                    ),
+              filled: true,
+              fillColor: const Color(0xFFF1F3F2),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(18),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
+          if (controller.text.trim().isNotEmpty)
+            ListTile(
+              leading: const Icon(Icons.location_on_outlined, color: green),
+              title: Text(controller.text.trim()),
+              subtitle: const Text('Destino selecionado para demonstração'),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => RideConfirmationScreen(
+                    title: controller.text.trim(),
+                    address: 'Endereço demonstrativo',
+                  ),
+                ),
+              ),
+            )
+          else
+            const Text(
+              'Digite qualquer destino para visualizar a confirmação da corrida.',
+              style: TextStyle(color: Colors.black54),
+            ),
+        ],
+      ),
     ),
   );
 }
