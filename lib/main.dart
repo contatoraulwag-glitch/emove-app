@@ -2550,6 +2550,7 @@ class PassengerWallet extends StatelessWidget {
           iconColor: Color(0xFF0BBF72),
           title: 'Viagem',
           subtitle: '20 de jan de 2025   - R\$ 18,90',
+          bordered: false,
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(
               builder: (_) => const TransactionDetailsScreen(
@@ -2565,6 +2566,7 @@ class PassengerWallet extends StatelessWidget {
           iconColor: Color(0xFF1789D5),
           title: 'Recarga de saldo',
           subtitle: '20 de jan de 2025   + R\$ 100,00',
+          bordered: false,
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(
               builder: (_) => const TransactionDetailsScreen(
@@ -2580,6 +2582,7 @@ class PassengerWallet extends StatelessWidget {
           iconColor: Color(0xFFF08A24),
           title: 'Viagem',
           subtitle: '19 de jan de 2025   - R\$ 24,50',
+          bordered: false,
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(
               builder: (_) => const TransactionDetailsScreen(
