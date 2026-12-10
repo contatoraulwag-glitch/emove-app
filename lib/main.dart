@@ -2136,6 +2136,7 @@ class RideConfirmationScreen extends StatefulWidget {
 
 class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
   String selectedPayment = 'Cartão de crédito';
+  bool roundTrip = false;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -2166,6 +2167,15 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
           leading: Icon(Icons.schedule, color: darkGreen),
           title: Text('Tempo estimado'),
           trailing: Text('12 min'),
+        ),
+        SwitchListTile(
+          value: roundTrip,
+          activeColor: green,
+          title: const Text('Bate-volta'),
+          subtitle: const Text(
+            'Retorno ao ponto de partida • espera incluída: 15 min',
+          ),
+          onChanged: (value) => setState(() => roundTrip = value),
         ),
         const Text(
           'Forma de pagamento',
@@ -2202,12 +2212,18 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
         SizedBox(
           height: 54,
           child: ElevatedButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => WaitingDriverScreen(roundTrip: roundTrip),
+              ),
+            ),
             style: ElevatedButton.styleFrom(
               backgroundColor: green,
               foregroundColor: Colors.white,
             ),
-            child: const Text('Confirmar corrida'),
+            child: Text(
+              roundTrip ? 'Confirmar bate-volta' : 'Confirmar corrida',
+            ),
           ),
         ),
         TextButton(
@@ -2215,6 +2231,171 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
           child: const Text('Cancelar'),
         ),
       ],
+    ),
+  );
+}
+
+class WaitingDriverScreen extends StatelessWidget {
+  final bool roundTrip;
+  const WaitingDriverScreen({super.key, this.roundTrip = false});
+  @override
+  Widget build(BuildContext context) => _RideFlowPage(
+    title: 'Aguardando motorista',
+    icon: Icons.directions_car,
+    heading: 'Procurando um motorista',
+    message: roundTrip
+        ? 'Bate-volta solicitado. Estamos buscando um motorista disponível.'
+        : 'Estamos buscando o melhor motorista para sua viagem.',
+    primaryLabel: 'Simular motorista encontrado',
+    onPrimary: () => Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const DriverFoundScreen())),
+    secondaryLabel: 'Cancelar corrida',
+    onSecondary: () => Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const CancelledRideScreen()),
+    ),
+  );
+}
+
+class DriverFoundScreen extends StatelessWidget {
+  const DriverFoundScreen({super.key});
+  @override
+  Widget build(BuildContext context) => _RideFlowPage(
+    title: 'Motorista encontrado',
+    icon: Icons.verified,
+    heading: 'Rafael Oliveira • 4,9 ★',
+    message: 'Toyota Corolla • ABC1D23\nChega em 4 min',
+    primaryLabel: 'Acompanhar motorista',
+    onPrimary: () => Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const ActiveRideScreen())),
+    secondaryLabel: 'Cancelar corrida',
+    onSecondary: () => Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const CancelledRideScreen()),
+    ),
+  );
+}
+
+class ActiveRideScreen extends StatelessWidget {
+  const ActiveRideScreen({super.key});
+  @override
+  Widget build(BuildContext context) => _RideFlowPage(
+    title: 'Corrida em andamento',
+    icon: Icons.route,
+    heading: 'Em viagem',
+    message:
+        'Chegada prevista 18:42\n4,1 km restantes\nMotorista: Rafael Oliveira',
+    primaryLabel: 'Simular chegada ao destino',
+    onPrimary: () => Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const CompletedRideScreen())),
+    secondaryLabel: 'Adicionar parada',
+    onSecondary: () {},
+  );
+}
+
+class CompletedRideScreen extends StatelessWidget {
+  const CompletedRideScreen({super.key});
+  @override
+  Widget build(BuildContext context) => _RideFlowPage(
+    title: 'Corrida concluída',
+    icon: Icons.check_circle,
+    heading: 'Viagem finalizada',
+    message:
+        'Rafael Oliveira • 4,9 ★\nR\$ 18,90 • Pix\nComo foi sua viagem? ★★★★★',
+    primaryLabel: 'Concluir',
+    onPrimary: () => Navigator.of(context).popUntil((route) => route.isFirst),
+  );
+}
+
+class CancelledRideScreen extends StatelessWidget {
+  const CancelledRideScreen({super.key});
+  @override
+  Widget build(BuildContext context) => _RideFlowPage(
+    title: 'Corrida cancelada',
+    icon: Icons.cancel_outlined,
+    heading: 'Corrida cancelada',
+    message: 'Esta viagem não foi concluída.\nNenhuma cobrança foi realizada.',
+    primaryLabel: 'Voltar ao início',
+    onPrimary: () => Navigator.of(context).popUntil((route) => route.isFirst),
+    secondaryLabel: 'Falar com suporte',
+    onSecondary: () {},
+  );
+}
+
+class _RideFlowPage extends StatelessWidget {
+  final String title;
+  final IconData icon;
+  final String heading;
+  final String message;
+  final String primaryLabel;
+  final VoidCallback onPrimary;
+  final String? secondaryLabel;
+  final VoidCallback? onSecondary;
+  const _RideFlowPage({
+    required this.title,
+    required this.icon,
+    required this.heading,
+    required this.message,
+    required this.primaryLabel,
+    required this.onPrimary,
+    this.secondaryLabel,
+    this.onSecondary,
+  });
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      backgroundColor: darkGreen,
+      foregroundColor: Colors.white,
+      title: Text(title),
+    ),
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Container(
+            height: 210,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: const Color(0xFFE7F8EC),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Icon(icon, color: green, size: 72),
+          ),
+          const SizedBox(height: 24),
+          Text(
+            heading,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: darkGreen,
+              fontSize: 24,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Colors.black54,
+              fontSize: 16,
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 28),
+          ElevatedButton(
+            onPressed: onPrimary,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: green,
+              foregroundColor: Colors.white,
+              minimumSize: const Size.fromHeight(52),
+            ),
+            child: Text(primaryLabel),
+          ),
+          if (secondaryLabel != null)
+            TextButton(onPressed: onSecondary, child: Text(secondaryLabel!)),
+        ],
+      ),
     ),
   );
 }
