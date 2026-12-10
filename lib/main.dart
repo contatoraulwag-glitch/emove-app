@@ -40,6 +40,7 @@ Future<void> main() async {
       orElse: () => EmoveThemeVariant.light,
     );
   }
+  profileImagePath.value = prefs.getString('profile_image_path');
   runApp(const EmoveApp());
 }
 
@@ -3242,6 +3243,21 @@ class _PassengerProfileState extends State<PassengerProfile> {
   XFile? profileImage;
   final picker = ImagePicker();
 
+  @override
+  void initState() {
+    super.initState();
+    final savedPath = profileImagePath.value;
+    if (savedPath != null && savedPath.isNotEmpty) {
+      profileImage = XFile(savedPath);
+    }
+  }
+
+  Future<void> _persistProfileImage(String path) async {
+    profileImagePath.value = path;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('profile_image_path', path);
+  }
+
   Future<void> _chooseImage() async {
     final choice = await showModalBottomSheet<ImageSource>(
       context: context,
@@ -3275,7 +3291,7 @@ class _PassengerProfileState extends State<PassengerProfile> {
     // alguns aparelhos Samsung antes de retornar ao Flutter.
     if (choice == ImageSource.gallery || choice == ImageSource.camera) {
       setState(() => profileImage = image);
-      profileImagePath.value = image.path;
+      _persistProfileImage(image.path);
       return;
     }
     try {
@@ -3303,12 +3319,12 @@ class _PassengerProfileState extends State<PassengerProfile> {
       if (cropped != null && mounted) {
         final result = XFile(cropped.path);
         setState(() => profileImage = result);
-        profileImagePath.value = result.path;
+        _persistProfileImage(result.path);
       }
     } catch (_) {
       if (!mounted) return;
       setState(() => profileImage = image);
-      profileImagePath.value = image.path;
+      _persistProfileImage(image.path);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Não foi possível recortar. Foto original usada.'),
@@ -4255,6 +4271,9 @@ class PassengerSettings extends StatelessWidget {
           MaterialPageRoute(
             builder: (_) {
               profileImagePath.value = null;
+              SharedPreferences.getInstance().then(
+                (prefs) => prefs.remove('profile_image_path'),
+              );
               return const SplashScreen();
             },
           ),
