@@ -1499,23 +1499,27 @@ class _ProfilePanel extends StatelessWidget {
         color: Theme.of(context).scaffoldBackgroundColor,
         borderRadius: BorderRadius.zero,
         clipBehavior: Clip.antiAlias,
-        child: Stack(
-          children: [
-            const PassengerProfile(),
-            Positioned(
-              top: 8,
-              right: 12,
-              child: Material(
-                color: Colors.white,
-                shape: const CircleBorder(),
-                child: IconButton(
-                  tooltip: 'Fechar perfil',
-                  onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.close, color: darkGreen),
+        child: SafeArea(
+          top: true,
+          bottom: true,
+          child: Stack(
+            children: [
+              const PassengerProfile(),
+              Positioned(
+                top: 8,
+                right: 12,
+                child: Material(
+                  color: Colors.white,
+                  shape: const CircleBorder(),
+                  child: IconButton(
+                    tooltip: 'Fechar perfil',
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close, color: darkGreen),
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     ),
