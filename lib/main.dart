@@ -1465,7 +1465,7 @@ class _PassengerHomeState extends State<PassengerHome> {
       barrierLabel: 'Perfil',
       barrierDismissible: true,
       barrierColor: Colors.black38,
-      transitionDuration: const Duration(milliseconds: 280),
+      transitionDuration: const Duration(milliseconds: 320),
       pageBuilder: (_, __, ___) => const _ProfilePanel(),
       transitionBuilder: (_, animation, __, child) => SlideTransition(
         position: Tween<Offset>(begin: const Offset(-1, 0), end: Offset.zero)
@@ -1492,11 +1492,12 @@ class _ProfilePanel extends StatelessWidget {
   Widget build(BuildContext context) => Align(
     alignment: Alignment.centerLeft,
     child: FractionallySizedBox(
-      widthFactor: .84,
+      // O painel ocupa toda a largura ao abrir, mantendo a animação lateral.
+      widthFactor: 1,
       heightFactor: 1,
       child: Material(
         color: Theme.of(context).scaffoldBackgroundColor,
-        borderRadius: const BorderRadius.horizontal(right: Radius.circular(26)),
+        borderRadius: BorderRadius.zero,
         clipBehavior: Clip.antiAlias,
         child: Stack(
           children: [
