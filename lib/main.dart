@@ -2343,61 +2343,160 @@ class _RideFlowPage extends StatelessWidget {
     this.onSecondary,
   });
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      backgroundColor: darkGreen,
-      foregroundColor: Colors.white,
-      title: Text(title),
-    ),
-    body: SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          Container(
-            height: 210,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: const Color(0xFFE7F8EC),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Icon(icon, color: green, size: 72),
-          ),
-          const SizedBox(height: 24),
-          Text(
-            heading,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: darkGreen,
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            message,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.black54,
-              fontSize: 16,
-              height: 1.5,
-            ),
-          ),
-          const SizedBox(height: 28),
-          ElevatedButton(
-            onPressed: onPrimary,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: green,
-              foregroundColor: Colors.white,
-              minimumSize: const Size.fromHeight(52),
-            ),
-            child: Text(primaryLabel),
-          ),
-          if (secondaryLabel != null)
-            TextButton(onPressed: onSecondary, child: Text(secondaryLabel!)),
-        ],
+  Widget build(BuildContext context) {
+    final completed = title == 'Corrida concluída';
+    final cancelled = title == 'Corrida cancelada';
+    final active = title == 'Corrida em andamento';
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        foregroundColor: darkGreen,
+        title: Text(title),
+        elevation: 0,
       ),
-    ),
-  );
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
+          children: [
+            if (!completed && !cancelled)
+              Container(
+                height: 238,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE2E5E4),
+                  borderRadius: BorderRadius.circular(22),
+                ),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    const Icon(Icons.route, color: green, size: 76),
+                    Positioned(
+                      top: 18,
+                      left: 18,
+                      child: Chip(
+                        avatar: Icon(icon, color: green, size: 18),
+                        label: Text(active ? 'Chegando ao destino' : heading),
+                        backgroundColor: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            else
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: 26),
+                decoration: BoxDecoration(
+                  color: cancelled
+                      ? const Color(0xFFFFF3F2)
+                      : const Color(0xFFE7F8EC),
+                  borderRadius: BorderRadius.circular(22),
+                ),
+                child: Icon(
+                  icon,
+                  color: cancelled ? const Color(0xFFE45757) : green,
+                  size: 76,
+                ),
+              ),
+            const SizedBox(height: 18),
+            if (!completed && !cancelled)
+              Card(
+                elevation: 0,
+                color: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(22),
+                  side: const BorderSide(color: Color(0xFFDDE8E2)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 30,
+                            backgroundColor: const Color(0xFFD9F5E3),
+                            child: Icon(
+                              active ? Icons.person : Icons.directions_car,
+                              color: darkGreen,
+                              size: 30,
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Text(
+                              active
+                                  ? 'Rafael Oliveira\nToyota Corolla • ABC1D23'
+                                  : heading,
+                              style: const TextStyle(
+                                color: darkGreen,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                height: 1.35,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Divider(height: 28),
+                      Text(
+                        message,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.black54,
+                          fontSize: 16,
+                          height: 1.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            else
+              Text(
+                heading,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: darkGreen,
+                  fontSize: 25,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            if (completed || cancelled) ...[
+              const SizedBox(height: 10),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.black54,
+                  fontSize: 16,
+                  height: 1.5,
+                ),
+              ),
+            ],
+            const SizedBox(height: 24),
+            ElevatedButton(
+              onPressed: onPrimary,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: green,
+                foregroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(52),
+              ),
+              child: Text(primaryLabel),
+            ),
+            if (secondaryLabel != null)
+              OutlinedButton(
+                onPressed: onSecondary,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: darkGreen,
+                  side: const BorderSide(color: green),
+                  minimumSize: const Size.fromHeight(48),
+                ),
+                child: Text(secondaryLabel!),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class PassengerInbox extends StatefulWidget {
