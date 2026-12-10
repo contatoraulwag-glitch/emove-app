@@ -2246,7 +2246,7 @@ class WaitingDriverScreen extends StatelessWidget {
     message: roundTrip
         ? 'Bate-volta solicitado. Estamos buscando um motorista disponível.'
         : 'Estamos buscando o melhor motorista para sua viagem.',
-    primaryLabel: 'Simular motorista encontrado',
+    primaryLabel: 'Acompanhar motorista',
     onPrimary: () => Navigator.of(
       context,
     ).push(MaterialPageRoute(builder: (_) => const DriverFoundScreen())),
@@ -2285,7 +2285,7 @@ class ActiveRideScreen extends StatelessWidget {
     heading: 'Em viagem',
     message:
         'Chegada prevista 18:42\n4,1 km restantes\nMotorista: Rafael Oliveira',
-    primaryLabel: 'Simular chegada ao destino',
+    primaryLabel: 'Acompanhar viagem',
     onPrimary: () => Navigator.of(
       context,
     ).push(MaterialPageRoute(builder: (_) => const CompletedRideScreen())),
