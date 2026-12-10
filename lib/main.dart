@@ -6466,13 +6466,10 @@ class TransactionDetailsScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    const Text(
-                      'eMove',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                        color: darkGreen,
-                      ),
+                    Image.asset(
+                      'assets/logo_oficial_transparente.png',
+                      height: 30,
+                      fit: BoxFit.contain,
                     ),
                     const SizedBox(height: 6),
                     const Text(
