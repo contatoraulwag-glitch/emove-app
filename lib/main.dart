@@ -6529,7 +6529,6 @@ Widget _transactionListItem(
         ),
       ),
     ),
-    const Divider(height: 1),
   ],
 );
 
