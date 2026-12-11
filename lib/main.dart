@@ -2255,76 +2255,79 @@ class WaitingDriverScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox(
-              width: 104,
-              height: 104,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  const SizedBox(
-                    width: 96,
-                    height: 96,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 6,
-                      valueColor: AlwaysStoppedAnimation<Color>(green),
-                      backgroundColor: Color(0xFFD9F5E3),
+                width: 104,
+                height: 104,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    const SizedBox(
+                      width: 96,
+                      height: 96,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 6,
+                        valueColor: AlwaysStoppedAnimation<Color>(green),
+                        backgroundColor: Color(0xFFD9F5E3),
+                      ),
                     ),
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (var i = 0; i < 3; i++)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: Container(
-                            width: 8,
-                            height: 8,
-                            decoration: const BoxDecoration(
-                              color: green,
-                              shape: BoxShape.circle,
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var i = 0; i < 3; i++)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Container(
+                              width: 8,
+                              height: 8,
+                              decoration: const BoxDecoration(
+                                color: green,
+                                shape: BoxShape.circle,
+                              ),
                             ),
                           ),
-                        ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 26),
-            const Text(
-              'Procurando um motorista',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: darkGreen,
-                fontSize: 26,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              roundTrip
-                  ? 'Aguarde, estamos procurando o melhor motorista para o seu bate-volta.'
-                  : 'Aguarde, estamos procurando o melhor motorista para você.',
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.black54,
-                fontSize: 16,
-                height: 1.4,
-              ),
-            ),
-            const SizedBox(height: 20),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              decoration: BoxDecoration(
-                color: const Color(0xFFE7F8EC),
-                borderRadius: BorderRadius.circular(28),
-              ),
-              child: const Text(
-                'Selecionando o melhor motorista para você',
+              const SizedBox(height: 26),
+              const Text(
+                'Procurando um motorista',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: darkGreen, fontSize: 14),
+                style: TextStyle(
+                  color: darkGreen,
+                  fontSize: 26,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
-            ),
+              const SizedBox(height: 12),
+              Text(
+                roundTrip
+                    ? 'Aguarde, estamos procurando o melhor motorista para o seu bate-volta.'
+                    : 'Aguarde, estamos procurando o melhor motorista para você.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.black54,
+                  fontSize: 16,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 20),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE7F8EC),
+                  borderRadius: BorderRadius.circular(28),
+                ),
+                child: const Text(
+                  'Selecionando o melhor motorista para você',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: darkGreen, fontSize: 14),
+                ),
+              ),
             ],
           ),
         ),
