@@ -2250,9 +2250,10 @@ class WaitingDriverScreen extends StatelessWidget {
     body: SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-        child: Column(
-          children: [
-            const Spacer(),
+         child: Center(
+           child: Column(
+             mainAxisSize: MainAxisSize.min,
+             children: [
             SizedBox(
               width: 104,
               height: 104,
@@ -2283,7 +2284,8 @@ class WaitingDriverScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                    ],
+             ],
+           ),
                   ),
                 ],
               ),
