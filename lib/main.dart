@@ -2254,16 +2254,16 @@ class WaitingDriverScreen extends StatelessWidget {
           children: [
             const Spacer(),
             SizedBox(
-              width: 150,
-              height: 150,
+              width: 104,
+              height: 104,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
                   const SizedBox(
-                    width: 142,
-                    height: 142,
+                    width: 96,
+                    height: 96,
                     child: CircularProgressIndicator(
-                      strokeWidth: 8,
+                      strokeWidth: 6,
                       valueColor: AlwaysStoppedAnimation<Color>(green),
                       backgroundColor: Color(0xFFD9F5E3),
                     ),
@@ -2275,8 +2275,8 @@ class WaitingDriverScreen extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4),
                           child: Container(
-                            width: 12,
-                            height: 12,
+                            width: 8,
+                            height: 8,
                             decoration: const BoxDecoration(
                               color: green,
                               shape: BoxShape.circle,
@@ -2325,56 +2325,61 @@ class WaitingDriverScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 22),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFFDDE8E2)),
-              ),
-              child: Row(
-                children: [
-                  const Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Sua localização atual',
-                          style: TextStyle(color: darkGreen, fontSize: 14),
-                        ),
-                        SizedBox(height: 8),
-                        Text(
-                          'Shopping Ibirapuera',
-                          style: TextStyle(color: darkGreen, fontSize: 14),
-                        ),
-                      ],
-                    ),
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 380),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: const Color(0xFFDDE8E2)),
                   ),
-                  const Text(
-                    'R\$ 18,90\nPix',
-                    textAlign: TextAlign.right,
-                    style: TextStyle(
-                      color: darkGreen,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton(
-                    tooltip: 'Avançar',
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const DriverFoundScreen(),
+                  child: Row(
+                    children: [
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Sua localização atual',
+                              style: TextStyle(color: darkGreen, fontSize: 14),
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              'Shopping Ibirapuera',
+                              style: TextStyle(color: darkGreen, fontSize: 14),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    icon: const Icon(
-                      Icons.arrow_forward,
-                      color: green,
-                      size: 30,
-                    ),
+                      const Text(
+                        'R\$ 18,90\nPix',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(
+                          color: darkGreen,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      IconButton(
+                        tooltip: 'Avançar',
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const DriverFoundScreen(),
+                          ),
+                        ),
+                        icon: const Icon(
+                          Icons.arrow_forward,
+                          color: green,
+                          size: 30,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ],
