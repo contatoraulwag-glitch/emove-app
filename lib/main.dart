@@ -2247,6 +2247,15 @@ class WaitingDriverScreen extends StatelessWidget {
       elevation: 0,
       title: const Text('Aguardando motorista'),
     ),
+    floatingActionButton: FloatingActionButton.small(
+      backgroundColor: green,
+      foregroundColor: Colors.white,
+      tooltip: 'Ver motorista encontrado',
+      onPressed: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const DriverFoundScreen())),
+      child: const Icon(Icons.arrow_forward),
+    ),
     body: SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
