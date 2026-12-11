@@ -2239,20 +2239,147 @@ class WaitingDriverScreen extends StatelessWidget {
   final bool roundTrip;
   const WaitingDriverScreen({super.key, this.roundTrip = false});
   @override
-  Widget build(BuildContext context) => _RideFlowPage(
-    title: 'Aguardando motorista',
-    icon: Icons.directions_car,
-    heading: 'Procurando um motorista',
-    message: roundTrip
-        ? 'Bate-volta solicitado. Estamos buscando um motorista disponível.'
-        : 'Estamos buscando o melhor motorista para sua viagem.',
-    primaryLabel: 'Acompanhar motorista',
-    onPrimary: () => Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => const DriverFoundScreen())),
-    secondaryLabel: 'Cancelar corrida',
-    onSecondary: () => Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const CancelledRideScreen()),
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    appBar: AppBar(
+      backgroundColor: Colors.white,
+      foregroundColor: darkGreen,
+      elevation: 0,
+      title: const Text('Aguardando motorista'),
+    ),
+    body: SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        child: Column(
+          children: [
+            const Spacer(),
+            SizedBox(
+              width: 150,
+              height: 150,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  const SizedBox(
+                    width: 142,
+                    height: 142,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 8,
+                      valueColor: AlwaysStoppedAnimation<Color>(green),
+                      backgroundColor: Color(0xFFD9F5E3),
+                    ),
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var i = 0; i < 3; i++)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: Container(
+                            width: 12,
+                            height: 12,
+                            decoration: const BoxDecoration(
+                              color: green,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 26),
+            const Text(
+              'Procurando um motorista',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: darkGreen,
+                fontSize: 26,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              roundTrip
+                  ? 'Aguarde, estamos procurando o melhor motorista para o seu bate-volta.'
+                  : 'Aguarde, estamos procurando o melhor motorista para você.',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: Colors.black54,
+                fontSize: 16,
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE7F8EC),
+                borderRadius: BorderRadius.circular(28),
+              ),
+              child: const Text(
+                'Selecionando o melhor motorista para você',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: darkGreen, fontSize: 14),
+              ),
+            ),
+            const SizedBox(height: 22),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: const Color(0xFFDDE8E2)),
+              ),
+              child: Row(
+                children: [
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Sua localização atual',
+                          style: TextStyle(color: darkGreen, fontSize: 14),
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          'Shopping Ibirapuera',
+                          style: TextStyle(color: darkGreen, fontSize: 14),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Text(
+                    'R\$ 18,90\nPix',
+                    textAlign: TextAlign.right,
+                    style: TextStyle(
+                      color: darkGreen,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton(
+                    tooltip: 'Avançar',
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const DriverFoundScreen(),
+                      ),
+                    ),
+                    icon: const Icon(
+                      Icons.arrow_forward,
+                      color: green,
+                      size: 30,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     ),
   );
 }
