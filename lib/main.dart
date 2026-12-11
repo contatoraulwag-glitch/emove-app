@@ -2324,64 +2324,6 @@ class WaitingDriverScreen extends StatelessWidget {
                 style: TextStyle(color: darkGreen, fontSize: 14),
               ),
             ),
-            const SizedBox(height: 22),
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 380),
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFDDE8E2)),
-                  ),
-                  child: Row(
-                    children: [
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Sua localização atual',
-                              style: TextStyle(color: darkGreen, fontSize: 14),
-                            ),
-                            SizedBox(height: 8),
-                            Text(
-                              'Shopping Ibirapuera',
-                              style: TextStyle(color: darkGreen, fontSize: 14),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Text(
-                        'R\$ 18,90\nPix',
-                        textAlign: TextAlign.right,
-                        style: TextStyle(
-                          color: darkGreen,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      IconButton(
-                        tooltip: 'Avançar',
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const DriverFoundScreen(),
-                          ),
-                        ),
-                        icon: const Icon(
-                          Icons.arrow_forward,
-                          color: green,
-                          size: 30,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
           ],
         ),
       ),
@@ -2392,18 +2334,269 @@ class WaitingDriverScreen extends StatelessWidget {
 class DriverFoundScreen extends StatelessWidget {
   const DriverFoundScreen({super.key});
   @override
-  Widget build(BuildContext context) => _RideFlowPage(
-    title: 'Motorista encontrado',
-    icon: Icons.verified,
-    heading: 'Rafael Oliveira • 4,9 ★',
-    message: 'Toyota Corolla • ABC1D23\nChega em 4 min',
-    primaryLabel: 'Acompanhar motorista',
-    onPrimary: () => Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => const ActiveRideScreen())),
-    secondaryLabel: 'Cancelar corrida',
-    onSecondary: () => Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const CancelledRideScreen()),
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    appBar: AppBar(
+      backgroundColor: Colors.white,
+      foregroundColor: darkGreen,
+      elevation: 0,
+      title: const Text('Aguardando motorista'),
+    ),
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
+        children: [
+          Center(
+            child: Container(
+              width: 70,
+              height: 70,
+              decoration: BoxDecoration(
+                color: const Color(0xFFD9F5E3),
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFF24D995), width: 3),
+              ),
+              child: const Center(
+                child: CircleAvatar(
+                  radius: 23,
+                  backgroundColor: green,
+                  child: Icon(Icons.check, color: Colors.white, size: 28),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            'Motorista encontrado!',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: darkGreen,
+              fontSize: 24,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: const Color(0xFFDDE8E2)),
+            ),
+            child: Row(
+              children: [
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                      width: 78,
+                      height: 78,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: green, width: 2),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Image.asset(
+                        'assets/onboarding_person.png',
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    const Positioned(
+                      right: -2,
+                      bottom: 0,
+                      child: CircleAvatar(
+                        radius: 12,
+                        backgroundColor: green,
+                        child: Icon(Icons.check, color: Colors.white, size: 14),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(width: 14),
+                Container(width: 1, height: 82, color: const Color(0xFFDDE8E2)),
+                const SizedBox(width: 14),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Carlos M.',
+                        style: TextStyle(
+                          color: darkGreen,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      SizedBox(height: 7),
+                      Row(
+                        children: [
+                          Text(
+                            '★★★★',
+                            style: TextStyle(
+                              color: Color(0xFFFFC107),
+                              fontSize: 17,
+                            ),
+                          ),
+                          Text(
+                            '★',
+                            style: TextStyle(
+                              color: Color(0xFFDDE2DF),
+                              fontSize: 17,
+                            ),
+                          ),
+                          SizedBox(width: 7),
+                          Text(
+                            '4,5',
+                            style: TextStyle(
+                              color: darkGreen,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 6),
+                      Text(
+                        '1.245 corridas',
+                        style: TextStyle(color: Colors.black54, fontSize: 13),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: _driverAction(Icons.chat_bubble_outline, 'Mensagem'),
+              ),
+              const SizedBox(width: 8),
+              Expanded(child: _driverAction(Icons.phone_outlined, 'Ligar')),
+              const SizedBox(width: 10),
+              const Column(
+                children: [
+                  Icon(Icons.directions_car_outlined, color: green, size: 24),
+                  Text(
+                    'Chega em',
+                    style: TextStyle(color: Colors.black54, fontSize: 11),
+                  ),
+                  Text(
+                    '4 min',
+                    style: TextStyle(
+                      color: green,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const Divider(height: 28),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              border: Border.all(color: const Color(0xFFDDE8E2)),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 110,
+                  height: 65,
+                  child: Image.asset(
+                    'assets/onboarding_car.png',
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                Container(width: 1, height: 60, color: const Color(0xFFDDE8E2)),
+                const SizedBox(width: 14),
+                const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Fiat Argo',
+                      style: TextStyle(
+                        color: darkGreen,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text('Branco', style: TextStyle(color: Colors.black54)),
+                    SizedBox(height: 5),
+                    Text(
+                      'ABC1D23',
+                      style: TextStyle(
+                        color: darkGreen,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.2,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 14, 6, 14),
+            decoration: BoxDecoration(
+              border: Border.all(color: const Color(0xFFDDE8E2)),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Row(
+              children: [
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Sua localização atual',
+                        style: TextStyle(color: darkGreen, fontSize: 13),
+                      ),
+                      SizedBox(height: 8),
+                      Text(
+                        'Shopping Ibirapuera',
+                        style: TextStyle(color: darkGreen, fontSize: 13),
+                      ),
+                    ],
+                  ),
+                ),
+                const Text(
+                  'R\$ 18,90\nPix',
+                  textAlign: TextAlign.right,
+                  style: TextStyle(
+                    color: darkGreen,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const ActiveRideScreen()),
+                  ),
+                  icon: const Icon(Icons.arrow_forward, color: green),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  static Widget _driverAction(IconData icon, String label) => Container(
+    height: 54,
+    decoration: BoxDecoration(
+      border: Border.all(color: const Color(0xFFDDE8E2)),
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(icon, color: darkGreen, size: 20),
+        const SizedBox(width: 6),
+        Text(label, style: const TextStyle(color: darkGreen, fontSize: 12)),
+      ],
     ),
   );
 }
