@@ -2398,7 +2398,10 @@ class _DriverFoundTransitionScreenState
             animation: _controller,
             builder: (context, child) {
               final move = Curves.easeInOutCubic.transform(_controller.value);
-              final check = Curves.easeOutBack.transform(_controller.value);
+              final check = Curves.easeOutBack
+                  .transform(_controller.value)
+                  .clamp(0.0, 1.0)
+                  .toDouble();
               return Transform.translate(
                 offset: Offset(0, -72 * move),
                 child: SizedBox(
