@@ -2393,67 +2393,62 @@ class _DriverFoundTransitionScreenState
         title: const Text('Aguardando motorista'),
       ),
       body: SafeArea(
-        child: Center(
-          child: AnimatedBuilder(
-            animation: _controller,
-            builder: (context, child) {
-              final move = Curves.easeInOutCubic.transform(_controller.value);
-              final check = Curves.easeOutBack
-                  .transform(_controller.value)
-                  .clamp(0.0, 1.0)
-                  .toDouble();
-              return Transform.translate(
-                offset: Offset(0, -72 * move),
-                child: SizedBox(
-                  width: 104,
-                  height: 104,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Opacity(
-                        opacity: 1 - check,
-                        child: const SizedBox(
-                          width: 96,
-                          height: 96,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 6,
-                            valueColor: AlwaysStoppedAnimation<Color>(green),
-                            backgroundColor: Color(0xFFD9F5E3),
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            final move = Curves.easeInOutCubic.transform(_controller.value);
+            final check = Curves.easeOutBack
+                .transform(_controller.value)
+                .clamp(0.0, 1.0)
+                .toDouble();
+            return Align(
+              alignment: Alignment(0, -0.82 * move),
+              child: SizedBox(
+                width: 104,
+                height: 104,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Opacity(
+                      opacity: 1 - check,
+                      child: const SizedBox(
+                        width: 96,
+                        height: 96,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 6,
+                          valueColor: AlwaysStoppedAnimation<Color>(green),
+                          backgroundColor: Color(0xFFD9F5E3),
+                        ),
+                      ),
+                    ),
+                    Opacity(
+                      opacity: 1 - check,
+                      child: const Icon(Icons.directions_car, color: darkGreen),
+                    ),
+                    Transform.scale(
+                      scale: check,
+                      child: Opacity(
+                        opacity: check,
+                        child: Container(
+                          width: 78,
+                          height: 78,
+                          decoration: const BoxDecoration(
+                            color: green,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.check,
+                            color: Colors.white,
+                            size: 48,
                           ),
                         ),
                       ),
-                      Opacity(
-                        opacity: 1 - check,
-                        child: const Icon(
-                          Icons.directions_car,
-                          color: darkGreen,
-                        ),
-                      ),
-                      Transform.scale(
-                        scale: check,
-                        child: Opacity(
-                          opacity: check,
-                          child: Container(
-                            width: 78,
-                            height: 78,
-                            decoration: const BoxDecoration(
-                              color: green,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.check,
-                              color: Colors.white,
-                              size: 48,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         ),
       ),
     );
