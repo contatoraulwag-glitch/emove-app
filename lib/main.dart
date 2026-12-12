@@ -2709,17 +2709,25 @@ class DriverFoundScreen extends StatelessWidget {
   );
 
   static Widget _driverAction(IconData icon, String label) => Container(
-    height: 54,
+    height: 58,
     decoration: BoxDecoration(
-      border: Border.all(color: const Color(0xFFDDE8E2)),
-      borderRadius: BorderRadius.circular(12),
+      color: const Color(0xFFE7F8EC),
+      border: Border.all(color: green, width: 1.5),
+      borderRadius: BorderRadius.circular(14),
     ),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(icon, color: darkGreen, size: 20),
+        Icon(icon, color: darkGreen, size: 22),
         const SizedBox(width: 6),
-        Text(label, style: const TextStyle(color: darkGreen, fontSize: 12)),
+        Text(
+          label,
+          style: const TextStyle(
+            color: darkGreen,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
       ],
     ),
   );
