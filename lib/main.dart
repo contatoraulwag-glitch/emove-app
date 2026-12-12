@@ -2736,19 +2736,257 @@ class DriverFoundScreen extends StatelessWidget {
 class ActiveRideScreen extends StatelessWidget {
   const ActiveRideScreen({super.key});
   @override
-  Widget build(BuildContext context) => _RideFlowPage(
-    title: 'Corrida em andamento',
-    icon: Icons.route,
-    heading: 'Em viagem',
-    message:
-        'Chegada prevista 18:42\n4,1 km restantes\nMotorista: Rafael Oliveira',
-    primaryLabel: 'Acompanhar viagem',
-    onPrimary: () => Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => const CompletedRideScreen())),
-    secondaryLabel: 'Adicionar parada',
-    onSecondary: () {},
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    appBar: AppBar(
+      backgroundColor: Colors.white,
+      foregroundColor: darkGreen,
+      elevation: 0,
+      title: const Text('Corrida em andamento'),
+    ),
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
+        children: [
+          Container(
+            height: 245,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: const Color(0xFFF3F5F4),
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: CustomPaint(painter: _RideRoutePainter()),
+          ),
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border.all(color: const Color(0xFFDDE8E2)),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    const CircleAvatar(
+                      radius: 34,
+                      backgroundImage: AssetImage(
+                        'assets/onboarding_person.png',
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Carlos M.',
+                            style: TextStyle(
+                              color: darkGreen,
+                              fontSize: 21,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          SizedBox(height: 4),
+                          Text(
+                            'Fiat Argo • Branco',
+                            style: TextStyle(
+                              color: Colors.black54,
+                              fontSize: 15,
+                            ),
+                          ),
+                          SizedBox(height: 6),
+                          Text(
+                            'ABC1D23',
+                            style: TextStyle(
+                              color: darkGreen,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Column(
+                      children: [
+                        const Icon(
+                          Icons.star,
+                          color: Color(0xFFFFB31A),
+                          size: 24,
+                        ),
+                        const Text(
+                          '4,5',
+                          style: TextStyle(
+                            color: darkGreen,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 16,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Image.asset(
+                          'assets/onboarding_car.png',
+                          width: 82,
+                          height: 42,
+                          fit: BoxFit.contain,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () {},
+                        icon: const Icon(Icons.chat_bubble_outline),
+                        label: const Text('Mensagem'),
+                        style: _rideActionStyle(darkGreen),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () {},
+                        icon: const Icon(Icons.phone_outlined),
+                        label: const Text('Ligar'),
+                        style: _rideActionStyle(green),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+            decoration: BoxDecoration(
+              color: const Color(0xFFE7F8EC),
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: Column(
+              children: [
+                const Row(
+                  children: [
+                    Icon(Icons.location_on, color: darkGreen, size: 28),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'A caminho de Shopping Ibirapuera',
+                        style: TextStyle(
+                          color: darkGreen,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                const Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '◷  12 min restantes',
+                        style: TextStyle(
+                          color: Color(0xFF9A6500),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      'R\$ 18,90  •  Pix',
+                      style: TextStyle(
+                        color: darkGreen,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () {},
+                        icon: const Icon(Icons.add),
+                        label: const Text('Adicionar parada'),
+                        style: _rideOutlineStyle(),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () {},
+                        icon: const Icon(Icons.compare_arrows),
+                        label: const Text('Alterar destino'),
+                        style: _rideOutlineStyle(),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () {},
+                    icon: const Icon(Icons.sync),
+                    label: const Text('Bate-volta'),
+                    style: _rideOutlineStyle(),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
   );
+
+  static ButtonStyle _rideActionStyle(Color color) => ElevatedButton.styleFrom(
+    backgroundColor: color,
+    foregroundColor: Colors.white,
+    minimumSize: const Size.fromHeight(52),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+  );
+
+  static ButtonStyle _rideOutlineStyle() => OutlinedButton.styleFrom(
+    foregroundColor: darkGreen,
+    side: const BorderSide(color: darkGreen, width: 1.4),
+    minimumSize: const Size.fromHeight(48),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+  );
+}
+
+class _RideRoutePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final route = Paint()
+      ..color = green
+      ..strokeWidth = 8
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+    final path = Path()
+      ..moveTo(size.width * .16, size.height * .28)
+      ..lineTo(size.width * .24, size.height * .52)
+      ..lineTo(size.width * .52, size.height * .68)
+      ..lineTo(size.width * .72, size.height * .62)
+      ..lineTo(size.width * .84, size.height * .78);
+    canvas.drawPath(path, route);
+    final marker = Paint()..color = darkGreen;
+    canvas.drawCircle(Offset(size.width * .16, size.height * .28), 16, marker);
+    canvas.drawCircle(Offset(size.width * .84, size.height * .78), 16, marker);
+    final center = Offset(size.width * .52, size.height * .68);
+    canvas.drawCircle(center, 20, Paint()..color = Colors.white);
+    canvas.drawCircle(center, 14, Paint()..color = darkGreen);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class CompletedRideScreen extends StatelessWidget {
