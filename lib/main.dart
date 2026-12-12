@@ -2251,9 +2251,9 @@ class WaitingDriverScreen extends StatelessWidget {
       backgroundColor: green,
       foregroundColor: Colors.white,
       tooltip: 'Ver motorista encontrado',
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const DriverFoundTransitionScreen()),
-      ),
+      onPressed: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const DriverFoundScreen())),
       child: const Icon(Icons.arrow_forward),
     ),
     body: SafeArea(
