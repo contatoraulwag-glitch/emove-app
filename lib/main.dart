@@ -2053,6 +2053,8 @@ class PassengerDestinationSearchScreen extends StatefulWidget {
 class _PassengerDestinationSearchScreenState
     extends State<PassengerDestinationSearchScreen> {
   final controller = TextEditingController();
+  String? selectedDestination;
+  bool roundTrip = false;
 
   @override
   void dispose() {
@@ -2074,7 +2076,7 @@ class _PassengerDestinationSearchScreenState
           TextField(
             controller: controller,
             autofocus: true,
-            onChanged: (_) => setState(() {}),
+            onChanged: (_) => setState(() => selectedDestination = null),
             decoration: InputDecoration(
               hintText: 'Digite o destino',
               prefixIcon: const Icon(Icons.search, color: darkGreen),
@@ -2101,20 +2103,64 @@ class _PassengerDestinationSearchScreenState
               leading: const Icon(Icons.location_on_outlined, color: green),
               title: Text(controller.text.trim()),
               subtitle: const Text('Destino selecionado para demonstração'),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => RideConfirmationScreen(
-                    title: controller.text.trim(),
-                    address: 'Endereço demonstrativo',
-                  ),
-                ),
-              ),
+              onTap: () =>
+                  setState(() => selectedDestination = controller.text.trim()),
             )
           else
             const Text(
               'Digite qualquer destino para visualizar a confirmação da corrida.',
               style: TextStyle(color: Colors.black54),
             ),
+          if (selectedDestination != null) ...[
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE7F8EC),
+                border: Border.all(color: green, width: 1.4),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                value: roundTrip,
+                activeColor: green,
+                title: const Text(
+                  'Bate-volta',
+                  style: TextStyle(
+                    color: darkGreen,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                subtitle: const Text('Retornar para o ponto de partida'),
+                onChanged: (value) => setState(() => roundTrip = value),
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'O retorno será calculado a partir do destino escolhido.',
+              style: TextStyle(color: Colors.black54),
+            ),
+            const SizedBox(height: 18),
+            SizedBox(
+              height: 54,
+              child: ElevatedButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => RideConfirmationScreen(
+                      title: selectedDestination!,
+                      address: 'Endereço demonstrativo',
+                      roundTrip: roundTrip,
+                    ),
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: green,
+                  foregroundColor: Colors.white,
+                ),
+                child: const Text('Continuar'),
+              ),
+            ),
+          ],
         ],
       ),
     ),
@@ -2124,10 +2170,12 @@ class _PassengerDestinationSearchScreenState
 class RideConfirmationScreen extends StatefulWidget {
   final String title;
   final String address;
+  final bool roundTrip;
   const RideConfirmationScreen({
     super.key,
     required this.title,
     required this.address,
+    this.roundTrip = false,
   });
 
   @override
@@ -2137,6 +2185,12 @@ class RideConfirmationScreen extends StatefulWidget {
 class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
   String selectedPayment = 'Cartão de crédito';
   bool roundTrip = false;
+
+  @override
+  void initState() {
+    super.initState();
+    roundTrip = widget.roundTrip;
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -2167,15 +2221,6 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
           leading: Icon(Icons.schedule, color: darkGreen),
           title: Text('Tempo estimado'),
           trailing: Text('12 min'),
-        ),
-        SwitchListTile(
-          value: roundTrip,
-          activeColor: green,
-          title: const Text('Bate-volta'),
-          subtitle: const Text(
-            'Retorno ao ponto de partida • espera incluída: 15 min',
-          ),
-          onChanged: (value) => setState(() => roundTrip = value),
         ),
         const Text(
           'Forma de pagamento',
