@@ -10,7 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const green = Color(0xFF0BBF72);
+const green = Color(0xFF24D995);
 const darkGreen = Color(0xFF003E2F);
 final ValueNotifier<String?> profileImagePath = ValueNotifier<String?>(null);
 
@@ -3611,7 +3611,7 @@ class PassengerWallet extends StatelessWidget {
         const SizedBox(height: 10),
         PassengerListTile(
           icon: Icons.directions_car_outlined,
-          iconColor: Color(0xFF0BBF72),
+          iconColor: Color(0xFF24D995),
           title: 'Viagem',
           subtitle: '20 de jan de 2025   - R\$ 18,90',
           bordered: false,
