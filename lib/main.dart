@@ -2120,19 +2120,38 @@ class _PassengerDestinationSearchScreenState
                 border: Border.all(color: green, width: 1.4),
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                value: roundTrip,
-                activeColor: green,
-                title: const Text(
-                  'Bate-volta',
-                  style: TextStyle(
-                    color: darkGreen,
-                    fontWeight: FontWeight.w700,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => setState(() => roundTrip = !roundTrip),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: roundTrip ? green : Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: green, width: 1.2),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.sync_alt_rounded, color: roundTrip ? Colors.white : green),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          roundTrip ? 'Bate-volta ativado' : 'Ativar bate-volta',
+                          style: TextStyle(
+                            color: roundTrip ? Colors.white : darkGreen,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      Icon(
+                        roundTrip ? Icons.check_circle : Icons.arrow_forward_ios_rounded,
+                        size: 20,
+                        color: roundTrip ? Colors.white : green,
+                      ),
+                    ],
                   ),
                 ),
-                subtitle: const Text('Retornar para o ponto de partida'),
-                onChanged: (value) => setState(() => roundTrip = value),
               ),
             ),
             const SizedBox(height: 8),
