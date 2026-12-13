@@ -1593,7 +1593,7 @@ class _SavedLocationsPanelState extends State<_SavedLocationsPanel> {
                     Row(
                       children: [
                         Image.asset(
-                          'assets/logo_header_transparente.png',
+                          'assets/logo_header_white_transparent.png',
                           width: 94,
                           height: 30,
                           fit: BoxFit.contain,
