@@ -2839,7 +2839,11 @@ class ActiveRideScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: ElevatedButton.icon(
-                        onPressed: () {},
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const EditRouteScreen(),
+                          ),
+                        ),
                         icon: const Icon(Icons.chat_bubble_outline),
                         label: const Text('Mensagem'),
                         style: _rideActionStyle(darkGreen),
@@ -2848,7 +2852,11 @@ class ActiveRideScreen extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: ElevatedButton.icon(
-                        onPressed: () {},
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const EditRouteScreen(),
+                          ),
+                        ),
                         icon: const Icon(Icons.phone_outlined),
                         label: const Text('Ligar'),
                         style: _rideActionStyle(green),
@@ -2912,7 +2920,11 @@ class ActiveRideScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: OutlinedButton.icon(
-                        onPressed: () {},
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const EditRouteScreen(),
+                          ),
+                        ),
                         icon: const Icon(Icons.add),
                         label: const Text('Adicionar parada'),
                         style: _rideOutlineStyle(),
@@ -2921,7 +2933,11 @@ class ActiveRideScreen extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: OutlinedButton.icon(
-                        onPressed: () {},
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const EditRouteScreen(),
+                          ),
+                        ),
                         icon: const Icon(Icons.compare_arrows),
                         label: const Text('Alterar destino'),
                         style: _rideOutlineStyle(),
@@ -2987,6 +3003,207 @@ class _RideRoutePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class EditRouteScreen extends StatefulWidget {
+  const EditRouteScreen({super.key});
+
+  @override
+  State<EditRouteScreen> createState() => _EditRouteScreenState();
+}
+
+class _EditRouteScreenState extends State<EditRouteScreen> {
+  String destination = 'Shopping Ibirapuera';
+  final stops = <String>['Farmácia Ibirapuera', 'Mercado Pão de Açúcar'];
+
+  Future<void> editDestination() async {
+    final controller = TextEditingController(text: destination);
+    final value = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Alterar destino'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(hintText: 'Novo destino'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, controller.text.trim()),
+            child: const Text('Confirmar'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (value != null && value.isNotEmpty) setState(() => destination = value);
+  }
+
+  Future<void> addStop() async {
+    final controller = TextEditingController();
+    final value = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Adicionar parada'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(hintText: 'Nome do local'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, controller.text.trim()),
+            child: const Text('Adicionar'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (value != null && value.isNotEmpty) setState(() => stops.add(value));
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    appBar: AppBar(
+      backgroundColor: Colors.white,
+      foregroundColor: darkGreen,
+      elevation: 0,
+      title: const Text('Editar trajeto'),
+    ),
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
+        children: [
+          routeItem(
+            'Partida',
+            'Sua localização atual',
+            Icons.radio_button_checked,
+            true,
+          ),
+          const SizedBox(height: 10),
+          routeItem(
+            'Destino',
+            destination,
+            Icons.location_on,
+            false,
+            editDestination,
+            const Icon(Icons.edit),
+          ),
+          const SizedBox(height: 10),
+          ReorderableListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: stops.length,
+            onReorder: (oldIndex, newIndex) => setState(() {
+              if (newIndex > oldIndex) newIndex -= 1;
+              final item = stops.removeAt(oldIndex);
+              stops.insert(newIndex, item);
+            }),
+            itemBuilder: (context, index) => Padding(
+              key: ValueKey(stops[index]),
+              padding: const EdgeInsets.only(bottom: 10),
+              child: routeItem(
+                'Parada ${index + 1}',
+                stops[index],
+                Icons.add_circle,
+                false,
+                null,
+                const Icon(Icons.drag_handle, color: Colors.grey),
+              ),
+            ),
+          ),
+          OutlinedButton.icon(
+            onPressed: addStop,
+            icon: const Icon(Icons.add),
+            label: const Text('Adicionar parada'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: darkGreen,
+              side: const BorderSide(color: darkGreen),
+              minimumSize: const Size.fromHeight(52),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: const Color(0xFFE7F8EC),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: const Text(
+              'O destino pode ser editado. Arraste somente as paradas para reorganizar.\n\nA corrida continuará normalmente. O valor e o tempo serão recalculados.',
+              style: TextStyle(color: darkGreen, height: 1.35),
+            ),
+          ),
+          const SizedBox(height: 20),
+          SizedBox(
+            height: 54,
+            child: FilledButton(
+              onPressed: () => Navigator.pop(context),
+              style: FilledButton.styleFrom(backgroundColor: green),
+              child: const Text('Confirmar alterações'),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget routeItem(
+    String label,
+    String value,
+    IconData icon,
+    bool muted, [
+    VoidCallback? onTap,
+    Widget? trailing,
+  ]) => InkWell(
+    onTap: onTap,
+    borderRadius: BorderRadius.circular(16),
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(
+        color: muted ? const Color(0xFFF1F3F2) : Colors.white,
+        border: Border.all(color: const Color(0xFFDDE8E2)),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, color: muted ? Colors.grey : green),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: const TextStyle(color: Colors.black54)),
+                const SizedBox(height: 4),
+                Text(
+                  value,
+                  style: const TextStyle(
+                    color: darkGreen,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (trailing != null) trailing,
+        ],
+      ),
+    ),
+  );
 }
 
 class CompletedRideScreen extends StatelessWidget {
