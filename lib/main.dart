@@ -2841,7 +2841,7 @@ class ActiveRideScreen extends StatelessWidget {
                       child: ElevatedButton.icon(
                         onPressed: () => Navigator.of(context).push(
                           MaterialPageRoute(
-                            builder: (_) => const EditRouteScreen(),
+                            builder: (_) => const DriverChatScreen(),
                           ),
                         ),
                         icon: const Icon(Icons.chat_bubble_outline),
@@ -2852,11 +2852,7 @@ class ActiveRideScreen extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: ElevatedButton.icon(
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const EditRouteScreen(),
-                          ),
-                        ),
+                        onPressed: () {},
                         icon: const Icon(Icons.phone_outlined),
                         label: const Text('Ligar'),
                         style: _rideActionStyle(green),
@@ -2916,34 +2912,18 @@ class ActiveRideScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 14),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const EditRouteScreen(),
-                          ),
-                        ),
-                        icon: const Icon(Icons.add),
-                        label: const Text('Adicionar parada'),
-                        style: _rideOutlineStyle(),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const EditRouteScreen(),
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const EditRouteScreen(),
-                          ),
-                        ),
-                        icon: const Icon(Icons.compare_arrows),
-                        label: const Text('Alterar destino'),
-                        style: _rideOutlineStyle(),
-                      ),
-                    ),
-                  ],
+                    icon: const Icon(Icons.alt_route),
+                    label: const Text('Editar trajeto'),
+                    style: _rideOutlineStyle(),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 SizedBox(
@@ -3003,6 +2983,141 @@ class _RideRoutePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class DriverChatScreen extends StatelessWidget {
+  const DriverChatScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    appBar: AppBar(
+      backgroundColor: Colors.white,
+      foregroundColor: darkGreen,
+      elevation: 0,
+      title: const Text('Carlos M.'),
+      actions: [
+        IconButton(onPressed: () {}, icon: const Icon(Icons.phone_outlined)),
+      ],
+    ),
+    body: SafeArea(
+      child: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            color: const Color(0xFFE7F8EC),
+            child: const Text(
+              'Corrida em andamento\nA caminho de Shopping Ibirapuera • Fiat Argo • ABC1D23',
+              style: TextStyle(color: darkGreen, height: 1.35),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.all(16),
+            child: Text(
+              'Conversa protegida pela eMove',
+              style: TextStyle(color: Colors.black54),
+            ),
+          ),
+          const Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: _ChatBubble(
+                      text: 'Olá! Já estou a caminho.',
+                      incoming: true,
+                    ),
+                  ),
+                  SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: _ChatBubble(
+                      text: 'Perfeito, estou aguardando.',
+                      incoming: false,
+                    ),
+                  ),
+                  SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: _ChatBubble(
+                      text: 'Chego em 4 minutos.',
+                      incoming: true,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              children: ['Estou aqui', 'Pode parar aqui', 'Obrigado']
+                  .map(
+                    (text) => Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ActionChip(
+                        label: Text(text),
+                        onPressed: () {},
+                        side: const BorderSide(color: green),
+                        labelStyle: const TextStyle(color: darkGreen),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+            child: Row(
+              children: [
+                IconButton(
+                  onPressed: () {},
+                  icon: const Icon(Icons.attach_file),
+                ),
+                const Expanded(
+                  child: TextField(
+                    decoration: InputDecoration(
+                      hintText: 'Digite uma mensagem...',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  onPressed: () {},
+                  color: green,
+                  icon: const Icon(Icons.send),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _ChatBubble extends StatelessWidget {
+  final String text;
+  final bool incoming;
+  const _ChatBubble({required this.text, required this.incoming});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    decoration: BoxDecoration(
+      color: incoming ? const Color(0xFFF0F2F2) : darkGreen,
+      borderRadius: BorderRadius.circular(18),
+    ),
+    child: Text(
+      text,
+      style: TextStyle(color: incoming ? darkGreen : Colors.white),
+    ),
+  );
 }
 
 class EditRouteScreen extends StatefulWidget {
