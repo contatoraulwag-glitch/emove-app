@@ -2955,7 +2955,25 @@ class ActiveRideScreen extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton.icon(
-                    onPressed: () {},
+                    onPressed: () => showDialog<void>(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: const Text('Ativar bate-volta'),
+                        content: const Text(
+                          'O destino de retorno será sua localização de partida. O valor e o tempo serão recalculados.',
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: const Text('Cancelar'),
+                          ),
+                          FilledButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: const Text('Confirmar'),
+                          ),
+                        ],
+                      ),
+                    ),
                     icon: const Icon(Icons.sync),
                     label: const Text('Bate-volta'),
                     style: _rideOutlineStyle(),
