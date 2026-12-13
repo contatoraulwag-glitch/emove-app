@@ -2464,7 +2464,7 @@ class DriverFoundScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       foregroundColor: darkGreen,
       elevation: 0,
-      title: const Text('Aguardando motorista'),
+      title: const SizedBox.shrink(),
     ),
     body: SafeArea(
       child: ListView(
@@ -2592,10 +2592,28 @@ class DriverFoundScreen extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _driverAction(Icons.chat_bubble_outline, 'Mensagem'),
+                child: _driverAction(
+                  Icons.chat_bubble_outline,
+                  'Mensagem',
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const DriverChatScreen()),
+                  ),
+                ),
               ),
               const SizedBox(width: 8),
-              Expanded(child: _driverAction(Icons.phone_outlined, 'Ligar')),
+              Expanded(
+                child: _driverAction(
+                  Icons.phone_outlined,
+                  'Ligar',
+                  onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'Ligação protegida disponível no app do motorista.',
+                      ),
+                    ),
+                  ),
+                ),
+              ),
               const SizedBox(width: 10),
               const Column(
                 children: [
@@ -2708,27 +2726,35 @@ class DriverFoundScreen extends StatelessWidget {
     ),
   );
 
-  static Widget _driverAction(IconData icon, String label) => Container(
-    height: 58,
-    decoration: BoxDecoration(
-      color: const Color(0xFFE7F8EC),
-      border: Border.all(color: green, width: 1.5),
-      borderRadius: BorderRadius.circular(14),
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(icon, color: darkGreen, size: 22),
-        const SizedBox(width: 6),
-        Text(
-          label,
-          style: const TextStyle(
-            color: darkGreen,
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
+  static Widget _driverAction(
+    IconData icon,
+    String label, {
+    required VoidCallback onTap,
+  }) => InkWell(
+    onTap: onTap,
+    borderRadius: BorderRadius.circular(14),
+    child: Container(
+      height: 58,
+      decoration: BoxDecoration(
+        color: const Color(0xFFE7F8EC),
+        border: Border.all(color: green, width: 1.5),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: darkGreen, size: 22),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: const TextStyle(
+              color: darkGreen,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   );
 }
