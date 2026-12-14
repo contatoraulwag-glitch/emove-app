@@ -2125,7 +2125,10 @@ class _PassengerDestinationSearchScreenState
                 onTap: () => setState(() => roundTrip = !roundTrip),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
                     color: roundTrip ? green : Colors.white,
                     borderRadius: BorderRadius.circular(12),
@@ -2133,11 +2136,16 @@ class _PassengerDestinationSearchScreenState
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.sync_alt_rounded, color: roundTrip ? Colors.white : green),
+                      Icon(
+                        Icons.sync_alt_rounded,
+                        color: roundTrip ? Colors.white : green,
+                      ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          roundTrip ? 'Bate-volta ativado' : 'Ativar bate-volta',
+                          roundTrip
+                              ? 'Bate-volta ativado'
+                              : 'Ativar bate-volta',
                           style: TextStyle(
                             color: roundTrip ? Colors.white : darkGreen,
                             fontWeight: FontWeight.w700,
@@ -2145,7 +2153,9 @@ class _PassengerDestinationSearchScreenState
                         ),
                       ),
                       Icon(
-                        roundTrip ? Icons.check_circle : Icons.arrow_forward_ios_rounded,
+                        roundTrip
+                            ? Icons.check_circle
+                            : Icons.arrow_forward_ios_rounded,
                         size: 20,
                         color: roundTrip ? Colors.white : green,
                       ),
