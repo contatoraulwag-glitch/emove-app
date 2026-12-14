@@ -1166,28 +1166,10 @@ class _PassengerHomeState extends State<PassengerHome> {
               top: 16,
               left: 76,
               right: 18,
-              child: Material(
-                elevation: 3,
-                borderRadius: BorderRadius.circular(28),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(28),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => const PassengerDestinationSearchScreen(),
-                    ),
-                  ),
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 18, vertical: 15),
-                    child: Row(
-                      children: [
-                        Icon(Icons.search, color: darkGreen, size: 28),
-                        SizedBox(width: 12),
-                        Text(
-                          'Para onde você vai?',
-                          style: TextStyle(fontSize: 17, color: Colors.black54),
-                        ),
-                      ],
-                    ),
+              child: _SlantedSearchBar(
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const PassengerDestinationSearchScreen(),
                   ),
                 ),
               ),
@@ -1481,6 +1463,91 @@ class _PassengerHomeState extends State<PassengerHome> {
       ),
     );
   }
+}
+
+class _SlantedSearchBar extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _SlantedSearchBar({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.transparent,
+    elevation: 3,
+    shadowColor: const Color(0x40003E2F),
+    child: InkWell(
+      onTap: onTap,
+      child: ClipPath(
+        clipper: _SlantedSearchClipper(),
+        child: Container(
+          height: 56,
+          color: green,
+          padding: const EdgeInsets.all(1.5),
+          child: ClipPath(
+            clipper: _SlantedSearchClipper(),
+            child: Stack(
+              children: [
+                Container(
+                  color: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.search, color: darkGreen, size: 27),
+                      SizedBox(width: 12),
+                      Text(
+                        'Para onde vamos?',
+                        style: TextStyle(
+                          color: darkGreen,
+                          fontSize: 17,
+                          fontStyle: FontStyle.italic,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.bottomRight,
+                  child: ClipPath(
+                    clipper: _SearchAccentClipper(),
+                    child: Container(width: 50, color: green),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _SlantedSearchClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) => Path()
+    ..moveTo(18, 0)
+    ..lineTo(size.width - 12, 0)
+    ..lineTo(size.width, 12)
+    ..lineTo(size.width - 14, size.height)
+    ..lineTo(0, size.height)
+    ..lineTo(14, 12)
+    ..close();
+
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
+}
+
+class _SearchAccentClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) => Path()
+    ..moveTo(14, 0)
+    ..lineTo(size.width, 0)
+    ..lineTo(size.width, size.height)
+    ..lineTo(0, size.height)
+    ..close();
+
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }
 
 class _SavedLocationsPanel extends StatefulWidget {
