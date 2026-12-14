@@ -2643,8 +2643,25 @@ class _DriverFoundTransitionScreenState
   }
 }
 
-class DriverFoundScreen extends StatelessWidget {
+class DriverFoundScreen extends StatefulWidget {
   const DriverFoundScreen({super.key});
+
+  @override
+  State<DriverFoundScreen> createState() => _DriverFoundScreenState();
+}
+
+class _DriverFoundScreenState extends State<DriverFoundScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Future<void>.delayed(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const DriverOnWayScreen()),
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Colors.white,
@@ -2776,52 +2793,6 @@ class DriverFoundScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: _driverAction(
-                  Icons.chat_bubble_outline,
-                  'Mensagem',
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const DriverChatScreen()),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _driverAction(
-                  Icons.phone_outlined,
-                  'Ligar',
-                  onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Ligação protegida disponível no app do motorista.',
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              const Column(
-                children: [
-                  Icon(Icons.directions_car_outlined, color: green, size: 24),
-                  Text(
-                    'Chega em',
-                    style: TextStyle(color: Colors.black54, fontSize: 11),
-                  ),
-                  Text(
-                    '4 min',
-                    style: TextStyle(
-                      color: green,
-                      fontSize: 17,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
           const Divider(height: 28),
           Container(
             padding: const EdgeInsets.all(14),
@@ -2900,13 +2871,135 @@ class DriverFoundScreen extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                IconButton(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const ActiveRideScreen()),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class DriverOnWayScreen extends StatelessWidget {
+  const DriverOnWayScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    appBar: AppBar(
+      backgroundColor: Colors.white,
+      foregroundColor: darkGreen,
+      title: const Text('Motorista a caminho'),
+    ),
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+        children: [
+          const Icon(Icons.directions_car_outlined, color: green, size: 52),
+          const SizedBox(height: 12),
+          const Text(
+            'Carlos está indo até você',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: darkGreen,
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Chegada estimada em 4 min',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.black54, fontSize: 16),
+          ),
+          const SizedBox(height: 24),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              border: Border.all(color: const Color(0xFFDDE8E2)),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 30,
+                  backgroundImage: const AssetImage(
+                    'assets/onboarding_person.png',
                   ),
-                  icon: const Icon(Icons.arrow_forward, color: green),
+                ),
+                const SizedBox(width: 14),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Carlos M.',
+                        style: TextStyle(
+                          color: darkGreen,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      SizedBox(height: 5),
+                      Text(
+                        'Fiat Argo branco  •  ABC1D23',
+                        style: TextStyle(color: Colors.black54),
+                      ),
+                      SizedBox(height: 5),
+                      Text('★ 4,5', style: TextStyle(color: darkGreen)),
+                    ],
+                  ),
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Row(
+            children: [
+              Expanded(
+                child: _driverAction(
+                  Icons.chat_bubble_outline,
+                  'Mensagem',
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const DriverChatScreen()),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _driverAction(
+                  Icons.phone_outlined,
+                  'Ligar',
+                  onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'Ligação disponível após a integração de chamadas.',
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          const ListTile(
+            leading: Icon(Icons.my_location, color: green),
+            title: Text('Ponto de embarque'),
+            subtitle: Text('Sua localização atual'),
+          ),
+          const ListTile(
+            leading: Icon(Icons.location_on_outlined, color: green),
+            title: Text('Destino'),
+            subtitle: Text('Shopping Ibirapuera'),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: IconButton(
+              tooltip: 'Próxima etapa',
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const ActiveRideScreen()),
+              ),
+              icon: const Icon(Icons.arrow_forward, color: green),
             ),
           ),
         ],
@@ -3053,36 +3146,6 @@ class _ActiveRideScreenState extends State<ActiveRideScreen> {
                           fit: BoxFit.contain,
                         ),
                       ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _driverAction(
-                        Icons.chat_bubble_outline,
-                        'Mensagem',
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const DriverChatScreen(),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _driverAction(
-                        Icons.phone_outlined,
-                        'Ligar',
-                        onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'Ligação protegida disponível no app do motorista.',
-                            ),
-                          ),
-                        ),
-                      ),
                     ),
                   ],
                 ),
