@@ -3225,6 +3225,16 @@ class _ActiveRideScreenState extends State<ActiveRideScreen> {
               ],
             ),
           ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: IconButton(
+              tooltip: 'Próxima etapa',
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const CompletedRideScreen()),
+              ),
+              icon: const Icon(Icons.arrow_forward, color: green),
+            ),
+          ),
         ],
       ),
     ),
@@ -3620,17 +3630,207 @@ class _EditRouteScreenState extends State<EditRouteScreen> {
   );
 }
 
-class CompletedRideScreen extends StatelessWidget {
+class CompletedRideScreen extends StatefulWidget {
   const CompletedRideScreen({super.key});
+
   @override
-  Widget build(BuildContext context) => _RideFlowPage(
-    title: 'Corrida concluída',
-    icon: Icons.check_circle,
-    heading: 'Viagem finalizada',
-    message:
-        'Rafael Oliveira • 4,9 ★\nR\$ 18,90 • Pix\nComo foi sua viagem? ★★★★★',
-    primaryLabel: 'Concluir',
-    onPrimary: () => Navigator.of(context).popUntil((route) => route.isFirst),
+  State<CompletedRideScreen> createState() => _CompletedRideScreenState();
+}
+
+class _CompletedRideScreenState extends State<CompletedRideScreen> {
+  int rating = 0;
+  bool showComment = false;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    appBar: AppBar(
+      backgroundColor: Colors.white,
+      foregroundColor: darkGreen,
+      title: const Text('Corrida concluída'),
+    ),
+    body: SafeArea(
+      bottom: false,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 10, 18, 16),
+        children: [
+          const SizedBox(height: 12),
+          const Center(
+            child: CircleAvatar(
+              radius: 34,
+              backgroundColor: green,
+              child: Icon(Icons.check, color: Colors.white, size: 42),
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'Você chegou ao destino',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: darkGreen,
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 5),
+          const Text(
+            'Obrigado por viajar com a eMove',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.black54, fontSize: 15),
+          ),
+          const SizedBox(height: 24),
+          const Divider(height: 1),
+          const SizedBox(height: 16),
+          const Text(
+            'Casa → Shopping Ibirapuera',
+            style: TextStyle(
+              color: darkGreen,
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 12),
+          const _CompletedRideLine(
+            Icons.calendar_today_outlined,
+            '14 dez 2026 • 15:42',
+          ),
+          const Divider(height: 20),
+          const _CompletedRideLine(
+            Icons.directions_car_outlined,
+            'Motorista Carlos M. • Fiat Argo • ABC1D23',
+          ),
+          const Divider(height: 20),
+          const _CompletedRideLine(
+            Icons.credit_card_outlined,
+            'Pagamento: Cartão de crédito •••• 1234',
+          ),
+          const Divider(height: 20),
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Total pago',
+                style: TextStyle(
+                  color: darkGreen,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                'R\$ 18,90',
+                style: TextStyle(
+                  color: green,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          const Divider(height: 1),
+          const SizedBox(height: 24),
+          const Text(
+            'Como foi sua viagem?',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: darkGreen,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var index = 1; index <= 5; index++)
+                IconButton(
+                  tooltip: '$index ${index == 1 ? 'estrela' : 'estrelas'}',
+                  onPressed: () => setState(() => rating = index),
+                  icon: Icon(
+                    index <= rating ? Icons.star : Icons.star_border,
+                    color: green,
+                    size: 32,
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.chat_bubble_outline, color: darkGreen),
+            title: const Text('Deixar comentário (opcional)'),
+            trailing: Icon(
+              showComment ? Icons.expand_less : Icons.chevron_right,
+              color: darkGreen,
+            ),
+            onTap: () => setState(() => showComment = !showComment),
+          ),
+          if (showComment)
+            const TextField(
+              maxLines: 3,
+              decoration: InputDecoration(
+                hintText: 'Conte como foi sua viagem',
+                border: OutlineInputBorder(),
+              ),
+            ),
+          const Divider(height: 1),
+        ],
+      ),
+    ),
+    bottomNavigationBar: SafeArea(
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(18, 8, 18, 10),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: double.infinity,
+            height: 52,
+            child: ElevatedButton(
+              onPressed: () =>
+                  Navigator.of(context).popUntil((route) => route.isFirst),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: green,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text('Concluir'),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const TransactionDetailsScreen(
+                  title: 'Viagem',
+                  subtitle: 'Casa → Shopping Ibirapuera',
+                  icon: Icons.directions_car_outlined,
+                ),
+              ),
+            ),
+            child: const Text('Ver recibo', style: TextStyle(color: darkGreen)),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _CompletedRideLine extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  const _CompletedRideLine(this.icon, this.text);
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Icon(icon, color: darkGreen, size: 19),
+      const SizedBox(width: 12),
+      Expanded(
+        child: Text(
+          text,
+          style: const TextStyle(color: Colors.black87, fontSize: 13),
+        ),
+      ),
+    ],
   );
 }
 
