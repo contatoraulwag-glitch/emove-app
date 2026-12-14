@@ -1471,74 +1471,44 @@ class _SlantedSearchBar extends StatelessWidget {
   const _SlantedSearchBar({required this.onTap});
 
   @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    child: CustomPaint(
-      foregroundPainter: _SearchBarPainter(),
-      child: ClipPath(
-        clipper: _SlantedSearchClipper(),
-        child: Container(
-          height: 56,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          color: Colors.white,
-          child: const Row(
-            children: [
-              Icon(Icons.search, color: darkGreen, size: 28),
-              SizedBox(width: 12),
-              Text(
-                'Para onde vamos?',
-                style: TextStyle(fontSize: 17, color: Colors.black54),
+  Widget build(BuildContext context) => Material(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(18),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(18),
+      onTap: onTap,
+      child: Container(
+        height: 56,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: const Color(0xFFE1E9E5)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: const BoxDecoration(
+                color: Color(0xFFE6F9F0),
+                shape: BoxShape.circle,
               ),
-            ],
-          ),
+              child: const Icon(Icons.search, color: darkGreen, size: 22),
+            ),
+            const SizedBox(width: 12),
+            const Expanded(
+              child: Text(
+                'Para onde vamos?',
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 16, color: Colors.black54),
+              ),
+            ),
+            const Icon(Icons.arrow_forward_rounded, color: darkGreen, size: 20),
+          ],
         ),
       ),
     ),
   );
-}
-
-class _SearchBarPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.save();
-    canvas.clipPath(_SlantedSearchClipper().getClip(size));
-    final accent = Path()
-      ..moveTo(size.width - 48, size.height)
-      ..quadraticBezierTo(
-        size.width - 25,
-        size.height - 3,
-        size.width - 18,
-        size.height - 18,
-      )
-      ..quadraticBezierTo(
-        size.width - 12,
-        size.height - 29,
-        size.width,
-        size.height - 30,
-      )
-      ..lineTo(size.width, size.height)
-      ..close();
-    canvas.drawPath(accent, Paint()..color = green);
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _SlantedSearchClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) => Path()
-    ..moveTo(18, 0)
-    ..lineTo(size.width - 12, 0)
-    ..lineTo(size.width, 12)
-    ..lineTo(size.width - 14, size.height)
-    ..lineTo(0, size.height)
-    ..lineTo(14, 12)
-    ..close();
-
-  @override
-  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }
 
 class _SavedLocationsPanel extends StatefulWidget {
