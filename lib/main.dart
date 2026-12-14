@@ -3332,6 +3332,7 @@ class EditRouteScreen extends StatefulWidget {
 class _EditRouteScreenState extends State<EditRouteScreen> {
   String destination = 'Shopping Ibirapuera';
   final stops = <String>['Farmácia Ibirapuera', 'Mercado Pão de Açúcar'];
+  int? selectedStopIndex;
 
   Future<void> editDestination() async {
     final value = await Navigator.of(context).push<String>(
@@ -3353,7 +3354,10 @@ class _EditRouteScreenState extends State<EditRouteScreen> {
       ),
     );
     if (value != null && value.isNotEmpty && mounted) {
-      setState(() => stops.add(value));
+      setState(() {
+        stops.add(value);
+        selectedStopIndex = null;
+      });
     }
   }
 
@@ -3389,22 +3393,50 @@ class _EditRouteScreenState extends State<EditRouteScreen> {
           ReorderableListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
+            buildDefaultDragHandles: false,
             itemCount: stops.length,
             onReorder: (oldIndex, newIndex) => setState(() {
               if (newIndex > oldIndex) newIndex -= 1;
               final item = stops.removeAt(oldIndex);
               stops.insert(newIndex, item);
+              selectedStopIndex = null;
             }),
-            itemBuilder: (context, index) => Padding(
-              key: ValueKey(stops[index]),
-              padding: const EdgeInsets.only(bottom: 10),
-              child: routeItem(
-                'Parada ${index + 1}',
-                stops[index],
-                Icons.add_circle,
-                false,
-                null,
-                const Icon(Icons.drag_handle, color: Colors.grey),
+            itemBuilder: (context, index) => GestureDetector(
+              key: ValueKey(index),
+              onLongPress: () => setState(() => selectedStopIndex = index),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: routeItem(
+                  'Parada ${index + 1}',
+                  stops[index],
+                  Icons.add_circle,
+                  false,
+                  null,
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (selectedStopIndex == index)
+                        TextButton.icon(
+                          onPressed: () => setState(() {
+                            stops.removeAt(index);
+                            selectedStopIndex = null;
+                          }),
+                          icon: const Icon(Icons.delete_outline, size: 18),
+                          label: const Text('Excluir'),
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.red.shade700,
+                          ),
+                        ),
+                      ReorderableDragStartListener(
+                        index: index,
+                        child: const Padding(
+                          padding: EdgeInsets.all(8),
+                          child: Icon(Icons.drag_handle, color: Colors.grey),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
