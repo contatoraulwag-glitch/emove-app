@@ -2265,6 +2265,22 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
   late String destination;
   late String destinationAddress;
   bool roundTrip = false;
+  bool confirmingRide = false;
+
+  Future<void> _confirmRide() async {
+    if (confirmingRide) return;
+    setState(() => confirmingRide = true);
+    // No protótipo, esta pausa demonstra o estado de processamento.
+    // A integração real substituirá esta etapa pela autorização do pagamento.
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+    if (!mounted) return;
+    setState(() => confirmingRide = false);
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => WaitingDriverScreen(roundTrip: roundTrip),
+      ),
+    );
+  }
 
   Future<void> _changePickupLocation() async {
     final selected = await Navigator.of(context).push<String>(
@@ -2368,7 +2384,9 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
                   color: selectedPayment == option ? Colors.white : darkGreen,
                   fontWeight: FontWeight.w600,
                 ),
-                onSelected: (_) => setState(() => selectedPayment = option),
+                onSelected: confirmingRide
+                    ? null
+                    : (_) => setState(() => selectedPayment = option),
               ),
           ],
         ),
@@ -2376,18 +2394,24 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
         SizedBox(
           height: 54,
           child: ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => WaitingDriverScreen(roundTrip: roundTrip),
-              ),
-            ),
+            onPressed: confirmingRide ? null : _confirmRide,
             style: ElevatedButton.styleFrom(
               backgroundColor: green,
+              disabledBackgroundColor: green,
               foregroundColor: Colors.white,
             ),
-            child: Text(
-              roundTrip ? 'Confirmar bate-volta' : 'Confirmar corrida',
-            ),
+            child: confirmingRide
+                ? const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2.5,
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                    ),
+                  )
+                : Text(
+                    roundTrip ? 'Confirmar bate-volta' : 'Confirmar corrida',
+                  ),
           ),
         ),
         TextButton(
