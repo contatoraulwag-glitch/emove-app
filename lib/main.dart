@@ -1486,15 +1486,7 @@ class _SlantedSearchBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: const BoxDecoration(
-                color: Color(0xFFE6F9F0),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.search, color: darkGreen, size: 22),
-            ),
+            const Icon(Icons.search, color: darkGreen, size: 24),
             const SizedBox(width: 12),
             const Expanded(
               child: Text(
