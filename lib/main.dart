@@ -3390,58 +3390,61 @@ class _EditRouteScreenState extends State<EditRouteScreen> {
             const Icon(Icons.edit),
           ),
           const SizedBox(height: 10),
-          ReorderableListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            buildDefaultDragHandles: false,
-            proxyDecorator: (child, index, animation) => Material(
-              color: Colors.transparent,
-              borderRadius: BorderRadius.circular(16),
-              clipBehavior: Clip.antiAlias,
-              elevation: 4,
-              child: child,
-            ),
-            itemCount: stops.length,
-            onReorder: (oldIndex, newIndex) => setState(() {
-              if (newIndex > oldIndex) newIndex -= 1;
-              final item = stops.removeAt(oldIndex);
-              stops.insert(newIndex, item);
-              selectedStopIndex = null;
-            }),
-            itemBuilder: (context, index) => GestureDetector(
-              key: ValueKey(index),
-              onLongPress: () => setState(() => selectedStopIndex = index),
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: routeItem(
-                  'Parada ${index + 1}',
-                  stops[index],
-                  Icons.add_circle,
-                  false,
-                  null,
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (selectedStopIndex == index)
-                        TextButton.icon(
-                          onPressed: () => setState(() {
-                            stops.removeAt(index);
-                            selectedStopIndex = null;
-                          }),
-                          icon: const Icon(Icons.delete_outline, size: 18),
-                          label: const Text('Excluir'),
-                          style: TextButton.styleFrom(
-                            foregroundColor: Colors.red.shade700,
+          DragBoundary(
+            child: ReorderableListView.builder(
+              dragBoundaryProvider: DragBoundary.forRectOf,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              buildDefaultDragHandles: false,
+              proxyDecorator: (child, index, animation) => Material(
+                color: Colors.transparent,
+                borderRadius: BorderRadius.circular(16),
+                clipBehavior: Clip.antiAlias,
+                elevation: 4,
+                child: child,
+              ),
+              itemCount: stops.length,
+              onReorder: (oldIndex, newIndex) => setState(() {
+                if (newIndex > oldIndex) newIndex -= 1;
+                final item = stops.removeAt(oldIndex);
+                stops.insert(newIndex, item);
+                selectedStopIndex = null;
+              }),
+              itemBuilder: (context, index) => GestureDetector(
+                key: ValueKey(index),
+                onLongPress: () => setState(() => selectedStopIndex = index),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: routeItem(
+                    'Parada ${index + 1}',
+                    stops[index],
+                    Icons.add_circle,
+                    false,
+                    null,
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (selectedStopIndex == index)
+                          TextButton.icon(
+                            onPressed: () => setState(() {
+                              stops.removeAt(index);
+                              selectedStopIndex = null;
+                            }),
+                            icon: const Icon(Icons.delete_outline, size: 18),
+                            label: const Text('Excluir'),
+                            style: TextButton.styleFrom(
+                              foregroundColor: Colors.red.shade700,
+                            ),
+                          ),
+                        ReorderableDragStartListener(
+                          index: index,
+                          child: const Padding(
+                            padding: EdgeInsets.all(8),
+                            child: Icon(Icons.drag_handle, color: Colors.grey),
                           ),
                         ),
-                      ReorderableDragStartListener(
-                        index: index,
-                        child: const Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Icon(Icons.drag_handle, color: Colors.grey),
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
