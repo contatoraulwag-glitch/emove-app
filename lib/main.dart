@@ -2121,43 +2121,53 @@ class _PassengerDestinationSearchScreenState
                 borderRadius: BorderRadius.circular(16),
               ),
               child: InkWell(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(32),
                 onTap: () => setState(() => roundTrip = !roundTrip),
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
+                  duration: const Duration(milliseconds: 220),
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
+                    horizontal: 18,
+                    vertical: 13,
                   ),
                   decoration: BoxDecoration(
-                    color: roundTrip ? green : Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: green, width: 1.2),
+                    gradient: LinearGradient(
+                      colors: roundTrip
+                          ? const [green, darkGreen]
+                          : const [Color(0xFF24D995), Color(0xFF0D6B55)],
+                    ),
+                    borderRadius: BorderRadius.circular(32),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x26003E2F),
+                        blurRadius: 8,
+                        offset: Offset(0, 3),
+                      ),
+                    ],
                   ),
                   child: Row(
                     children: [
                       Icon(
                         Icons.sync_alt_rounded,
-                        color: roundTrip ? Colors.white : green,
+                        color: Colors.white,
+                        size: 24,
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 14),
+                      Container(width: 1, height: 28, color: Colors.white54),
+                      const SizedBox(width: 14),
                       Expanded(
                         child: Text(
-                          roundTrip
-                              ? 'Bate-volta ativado'
-                              : 'Ativar bate-volta',
-                          style: TextStyle(
-                            color: roundTrip ? Colors.white : darkGreen,
-                            fontWeight: FontWeight.w700,
+                          roundTrip ? 'Bate Volta ativado' : 'Bate Volta',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
                           ),
                         ),
                       ),
                       Icon(
-                        roundTrip
-                            ? Icons.check_circle
-                            : Icons.arrow_forward_ios_rounded,
-                        size: 20,
-                        color: roundTrip ? Colors.white : green,
+                        roundTrip ? Icons.check_circle : Icons.arrow_forward,
+                        size: 21,
+                        color: Colors.white,
                       ),
                     ],
                   ),
