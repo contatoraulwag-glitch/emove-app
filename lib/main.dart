@@ -1471,35 +1471,25 @@ class _SlantedSearchBar extends StatelessWidget {
   const _SlantedSearchBar({required this.onTap});
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: Colors.transparent,
-    elevation: 2,
-    shadowColor: const Color(0x40003E2F),
-    child: InkWell(
-      onTap: onTap,
-      child: CustomPaint(
-        foregroundPainter: _SearchBarPainter(),
-        child: ClipPath(
-          clipper: _SlantedSearchClipper(),
-          child: Container(
-            height: 56,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            color: Colors.white,
-            child: const Row(
-              children: [
-                Icon(Icons.search, color: darkGreen, size: 27),
-                SizedBox(width: 12),
-                Text(
-                  'Para onde vamos?',
-                  style: TextStyle(
-                    color: darkGreen,
-                    fontSize: 17,
-                    fontStyle: FontStyle.italic,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: CustomPaint(
+      foregroundPainter: _SearchBarPainter(),
+      child: ClipPath(
+        clipper: _SlantedSearchClipper(),
+        child: Container(
+          height: 56,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          color: Colors.white,
+          child: const Row(
+            children: [
+              Icon(Icons.search, color: darkGreen, size: 28),
+              SizedBox(width: 12),
+              Text(
+                'Para onde vamos?',
+                style: TextStyle(fontSize: 17, color: Colors.black54),
+              ),
+            ],
           ),
         ),
       ),
@@ -1510,19 +1500,26 @@ class _SlantedSearchBar extends StatelessWidget {
 class _SearchBarPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final shape = _SlantedSearchClipper().getClip(size);
-    final outline = Paint()
-      ..color = darkGreen
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2;
-    canvas.drawPath(shape, outline);
-
+    canvas.save();
+    canvas.clipPath(_SlantedSearchClipper().getClip(size));
     final accent = Path()
-      ..moveTo(size.width - 52, size.height)
+      ..moveTo(size.width - 48, size.height)
+      ..quadraticBezierTo(
+        size.width - 25,
+        size.height - 3,
+        size.width - 18,
+        size.height - 18,
+      )
+      ..quadraticBezierTo(
+        size.width - 12,
+        size.height - 29,
+        size.width,
+        size.height - 30,
+      )
       ..lineTo(size.width, size.height)
-      ..lineTo(size.width, 9)
       ..close();
     canvas.drawPath(accent, Paint()..color = green);
+    canvas.restore();
   }
 
   @override
