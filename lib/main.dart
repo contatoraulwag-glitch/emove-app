@@ -2153,64 +2153,52 @@ class _PassengerDestinationSearchScreenState
             ),
           if (!widget.selectOnly && selectedDestination != null) ...[
             const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: BoxDecoration(
-                color: const Color(0xFFE7F8EC),
-                border: Border.all(color: green, width: 1.4),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(32),
-                onTap: () => setState(() => roundTrip = !roundTrip),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 13,
+            InkWell(
+              borderRadius: BorderRadius.circular(32),
+              onTap: () => setState(() => roundTrip = !roundTrip),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 13,
+                ),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: roundTrip
+                        ? const [green, darkGreen]
+                        : const [Color(0xFF24D995), Color(0xFF0D6B55)],
                   ),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: roundTrip
-                          ? const [green, darkGreen]
-                          : const [Color(0xFF24D995), Color(0xFF0D6B55)],
+                  borderRadius: BorderRadius.circular(32),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x26003E2F),
+                      blurRadius: 8,
+                      offset: Offset(0, 3),
                     ),
-                    borderRadius: BorderRadius.circular(32),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Color(0x26003E2F),
-                        blurRadius: 8,
-                        offset: Offset(0, 3),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.sync_alt_rounded,
-                        color: Colors.white,
-                        size: 24,
-                      ),
-                      const SizedBox(width: 14),
-                      Container(width: 1, height: 28, color: Colors.white54),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Text(
-                          roundTrip ? 'Bate Volta ativado' : 'Bate Volta',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                          ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.sync_alt_rounded, color: Colors.white, size: 24),
+                    const SizedBox(width: 14),
+                    Container(width: 1, height: 28, color: Colors.white54),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Text(
+                        roundTrip ? 'Bate Volta ativado' : 'Bate Volta',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
                         ),
                       ),
-                      Icon(
-                        roundTrip ? Icons.check_circle : Icons.arrow_forward,
-                        size: 21,
-                        color: Colors.white,
-                      ),
-                    ],
-                  ),
+                    ),
+                    Icon(
+                      roundTrip ? Icons.check_circle : Icons.arrow_forward,
+                      size: 21,
+                      color: Colors.white,
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -2891,39 +2879,39 @@ class DriverFoundScreen extends StatelessWidget {
       ),
     ),
   );
-
-  static Widget _driverAction(
-    IconData icon,
-    String label, {
-    required VoidCallback onTap,
-  }) => InkWell(
-    onTap: onTap,
-    borderRadius: BorderRadius.circular(14),
-    child: Container(
-      height: 58,
-      decoration: BoxDecoration(
-        color: const Color(0xFFE7F8EC),
-        border: Border.all(color: green, width: 1.5),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: darkGreen, size: 22),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: const TextStyle(
-              color: darkGreen,
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
 }
+
+Widget _driverAction(
+  IconData icon,
+  String label, {
+  required VoidCallback onTap,
+}) => InkWell(
+  onTap: onTap,
+  borderRadius: BorderRadius.circular(14),
+  child: Container(
+    height: 58,
+    decoration: BoxDecoration(
+      color: const Color(0xFFE7F8EC),
+      border: Border.all(color: green, width: 1.5),
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(icon, color: darkGreen, size: 22),
+        const SizedBox(width: 6),
+        Text(
+          label,
+          style: const TextStyle(
+            color: darkGreen,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    ),
+  ),
+);
 
 class ActiveRideScreen extends StatelessWidget {
   const ActiveRideScreen({super.key});
@@ -3030,24 +3018,28 @@ class ActiveRideScreen extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: ElevatedButton.icon(
-                        onPressed: () => Navigator.of(context).push(
+                      child: _driverAction(
+                        Icons.chat_bubble_outline,
+                        'Mensagem',
+                        onTap: () => Navigator.of(context).push(
                           MaterialPageRoute(
                             builder: (_) => const DriverChatScreen(),
                           ),
                         ),
-                        icon: const Icon(Icons.chat_bubble_outline),
-                        label: const Text('Mensagem'),
-                        style: _rideActionStyle(darkGreen),
                       ),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: ElevatedButton.icon(
-                        onPressed: () {},
-                        icon: const Icon(Icons.phone_outlined),
-                        label: const Text('Ligar'),
-                        style: _rideActionStyle(green),
+                      child: _driverAction(
+                        Icons.phone_outlined,
+                        'Ligar',
+                        onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'Ligação protegida disponível no app do motorista.',
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -3342,57 +3334,27 @@ class _EditRouteScreenState extends State<EditRouteScreen> {
   final stops = <String>['Farmácia Ibirapuera', 'Mercado Pão de Açúcar'];
 
   Future<void> editDestination() async {
-    final controller = TextEditingController(text: destination);
-    final value = await showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Alterar destino'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: const InputDecoration(hintText: 'Novo destino'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Confirmar'),
-          ),
-        ],
+    final value = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) =>
+            const PassengerDestinationSearchScreen(selectOnly: true),
       ),
     );
-    controller.dispose();
-    if (value != null && value.isNotEmpty) setState(() => destination = value);
+    if (value != null && value.isNotEmpty && mounted) {
+      setState(() => destination = value);
+    }
   }
 
   Future<void> addStop() async {
-    final controller = TextEditingController();
-    final value = await showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Adicionar parada'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: const InputDecoration(hintText: 'Nome do local'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Adicionar'),
-          ),
-        ],
+    final value = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) =>
+            const PassengerDestinationSearchScreen(selectOnly: true),
       ),
     );
-    controller.dispose();
-    if (value != null && value.isNotEmpty) setState(() => stops.add(value));
+    if (value != null && value.isNotEmpty && mounted) {
+      setState(() => stops.add(value));
+    }
   }
 
   @override
