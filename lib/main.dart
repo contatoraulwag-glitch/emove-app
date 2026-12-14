@@ -2243,7 +2243,43 @@ class RideConfirmationScreen extends StatefulWidget {
 
 class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
   String selectedPayment = 'Cartão de crédito';
+  String pickupLocation = 'Sua localização atual';
   bool roundTrip = false;
+
+  Future<void> _changePickupLocation() async {
+    final controller = TextEditingController();
+    final selected = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Ponto de embarque'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(
+            hintText: 'Digite o local de partida',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () =>
+                Navigator.pop(dialogContext, 'Sua localização atual'),
+            child: const Text('Usar localização atual'),
+          ),
+          TextButton(
+            onPressed: () {
+              final location = controller.text.trim();
+              if (location.isNotEmpty) Navigator.pop(dialogContext, location);
+            },
+            child: const Text('Salvar'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (selected != null && mounted) {
+      setState(() => pickupLocation = selected);
+    }
+  }
 
   @override
   void initState() {
@@ -2271,10 +2307,14 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
           subtitle: Text(widget.address),
         ),
         const SizedBox(height: 18),
-        const ListTile(
-          leading: Icon(Icons.my_location, color: darkGreen),
-          title: Text('Ponto de embarque'),
-          subtitle: Text('Sua localização atual'),
+        ListTile(
+          leading: const Icon(Icons.my_location, color: darkGreen),
+          title: const Text('Ponto de embarque'),
+          subtitle: Text(pickupLocation),
+          trailing: TextButton(
+            onPressed: _changePickupLocation,
+            child: const Text('Alterar'),
+          ),
         ),
         const ListTile(
           leading: Icon(Icons.schedule, color: darkGreen),
