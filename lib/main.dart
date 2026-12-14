@@ -2153,54 +2153,9 @@ class _PassengerDestinationSearchScreenState
             ),
           if (!widget.selectOnly && selectedDestination != null) ...[
             const SizedBox(height: 12),
-            InkWell(
-              borderRadius: BorderRadius.circular(32),
+            _RoundTripButton(
+              active: roundTrip,
               onTap: () => setState(() => roundTrip = !roundTrip),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 13,
-                ),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: roundTrip
-                        ? const [green, darkGreen]
-                        : const [Color(0xFF24D995), Color(0xFF0D6B55)],
-                  ),
-                  borderRadius: BorderRadius.circular(32),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x26003E2F),
-                      blurRadius: 8,
-                      offset: Offset(0, 3),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    Icon(Icons.sync_alt_rounded, color: Colors.white, size: 24),
-                    const SizedBox(width: 14),
-                    Container(width: 1, height: 28, color: Colors.white54),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Text(
-                        roundTrip ? 'Bate Volta ativado' : 'Bate Volta',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
-                      ),
-                    ),
-                    Icon(
-                      roundTrip ? Icons.check_circle : Icons.arrow_forward,
-                      size: 21,
-                      color: Colors.white,
-                    ),
-                  ],
-                ),
-              ),
             ),
             const SizedBox(height: 8),
             const Text(
@@ -2228,6 +2183,61 @@ class _PassengerDestinationSearchScreenState
               ),
             ),
           ],
+        ],
+      ),
+    ),
+  );
+}
+
+class _RoundTripButton extends StatelessWidget {
+  final bool active;
+  final VoidCallback onTap;
+
+  const _RoundTripButton({required this.active, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    borderRadius: BorderRadius.circular(32),
+    onTap: onTap,
+    child: AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: active
+              ? const [green, darkGreen]
+              : const [Color(0xFF24D995), Color(0xFF0D6B55)],
+        ),
+        borderRadius: BorderRadius.circular(32),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x26003E2F),
+            blurRadius: 8,
+            offset: Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.sync_alt_rounded, color: Colors.white, size: 24),
+          const SizedBox(width: 14),
+          Container(width: 1, height: 28, color: Colors.white54),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(
+              active ? 'Bate Volta ativado' : 'Bate Volta',
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+              ),
+            ),
+          ),
+          Icon(
+            active ? Icons.check_circle : Icons.arrow_forward,
+            size: 21,
+            color: Colors.white,
+          ),
         ],
       ),
     ),
@@ -2913,8 +2923,16 @@ Widget _driverAction(
   ),
 );
 
-class ActiveRideScreen extends StatelessWidget {
+class ActiveRideScreen extends StatefulWidget {
   const ActiveRideScreen({super.key});
+
+  @override
+  State<ActiveRideScreen> createState() => _ActiveRideScreenState();
+}
+
+class _ActiveRideScreenState extends State<ActiveRideScreen> {
+  bool roundTrip = false;
+
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Colors.white,
@@ -3112,29 +3130,9 @@ class ActiveRideScreen extends StatelessWidget {
                 const SizedBox(height: 10),
                 SizedBox(
                   width: double.infinity,
-                  child: OutlinedButton.icon(
-                    onPressed: () => showDialog<void>(
-                      context: context,
-                      builder: (context) => AlertDialog(
-                        title: const Text('Ativar bate-volta'),
-                        content: const Text(
-                          'O destino de retorno será sua localização de partida. O valor e o tempo serão recalculados.',
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(context),
-                            child: const Text('Cancelar'),
-                          ),
-                          FilledButton(
-                            onPressed: () => Navigator.pop(context),
-                            child: const Text('Confirmar'),
-                          ),
-                        ],
-                      ),
-                    ),
-                    icon: const Icon(Icons.sync),
-                    label: const Text('Bate-volta'),
-                    style: _rideOutlineStyle(),
+                  child: _RoundTripButton(
+                    active: roundTrip,
+                    onTap: () => setState(() => roundTrip = !roundTrip),
                   ),
                 ),
               ],
