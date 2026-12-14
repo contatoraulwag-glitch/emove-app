@@ -1473,44 +1473,29 @@ class _SlantedSearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     color: Colors.transparent,
-    elevation: 3,
+    elevation: 2,
     shadowColor: const Color(0x40003E2F),
     child: InkWell(
       onTap: onTap,
-      child: ClipPath(
-        clipper: _SlantedSearchClipper(),
-        child: Container(
-          height: 56,
-          color: green,
-          padding: const EdgeInsets.all(1.5),
-          child: ClipPath(
-            clipper: _SlantedSearchClipper(),
-            child: Stack(
+      child: CustomPaint(
+        foregroundPainter: _SearchBarPainter(),
+        child: ClipPath(
+          clipper: _SlantedSearchClipper(),
+          child: Container(
+            height: 56,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            color: Colors.white,
+            child: const Row(
               children: [
-                Container(
-                  color: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: const Row(
-                    children: [
-                      Icon(Icons.search, color: darkGreen, size: 27),
-                      SizedBox(width: 12),
-                      Text(
-                        'Para onde vamos?',
-                        style: TextStyle(
-                          color: darkGreen,
-                          fontSize: 17,
-                          fontStyle: FontStyle.italic,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.bottomRight,
-                  child: ClipPath(
-                    clipper: _SearchAccentClipper(),
-                    child: Container(width: 50, color: green),
+                Icon(Icons.search, color: darkGreen, size: 27),
+                SizedBox(width: 12),
+                Text(
+                  'Para onde vamos?',
+                  style: TextStyle(
+                    color: darkGreen,
+                    fontSize: 17,
+                    fontStyle: FontStyle.italic,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
@@ -1522,6 +1507,28 @@ class _SlantedSearchBar extends StatelessWidget {
   );
 }
 
+class _SearchBarPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final shape = _SlantedSearchClipper().getClip(size);
+    final outline = Paint()
+      ..color = darkGreen
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+    canvas.drawPath(shape, outline);
+
+    final accent = Path()
+      ..moveTo(size.width - 52, size.height)
+      ..lineTo(size.width, size.height)
+      ..lineTo(size.width, 9)
+      ..close();
+    canvas.drawPath(accent, Paint()..color = green);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 class _SlantedSearchClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) => Path()
@@ -1531,19 +1538,6 @@ class _SlantedSearchClipper extends CustomClipper<Path> {
     ..lineTo(size.width - 14, size.height)
     ..lineTo(0, size.height)
     ..lineTo(14, 12)
-    ..close();
-
-  @override
-  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
-}
-
-class _SearchAccentClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) => Path()
-    ..moveTo(14, 0)
-    ..lineTo(size.width, 0)
-    ..lineTo(size.width, size.height)
-    ..lineTo(0, size.height)
     ..close();
 
   @override
