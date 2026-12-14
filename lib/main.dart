@@ -2063,7 +2063,13 @@ class SavedLocationEditScreen extends StatelessWidget {
 }
 
 class PassengerDestinationSearchScreen extends StatefulWidget {
-  const PassengerDestinationSearchScreen({super.key});
+  final bool selectOnly;
+  final bool pickup;
+  const PassengerDestinationSearchScreen({
+    super.key,
+    this.selectOnly = false,
+    this.pickup = false,
+  });
 
   @override
   State<PassengerDestinationSearchScreen> createState() =>
@@ -2087,7 +2093,7 @@ class _PassengerDestinationSearchScreenState
     appBar: AppBar(
       backgroundColor: Colors.white,
       foregroundColor: darkGreen,
-      title: const Text('Para onde você vai?'),
+      title: Text(widget.pickup ? 'Ponto de embarque' : 'Para onde você vai?'),
     ),
     body: SafeArea(
       child: ListView(
@@ -2098,14 +2104,16 @@ class _PassengerDestinationSearchScreenState
             autofocus: true,
             onChanged: (_) => setState(() => selectedDestination = null),
             decoration: InputDecoration(
-              hintText: 'Digite o destino',
+              hintText: widget.pickup
+                  ? 'Digite o local de partida'
+                  : 'Digite o destino',
               prefixIcon: const Icon(Icons.search, color: darkGreen),
               suffixIcon: controller.text.isEmpty
                   ? null
                   : IconButton(
                       onPressed: () {
                         controller.clear();
-                        setState(() {});
+                        setState(() => selectedDestination = null);
                       },
                       icon: const Icon(Icons.close),
                     ),
@@ -2118,20 +2126,32 @@ class _PassengerDestinationSearchScreenState
             ),
           ),
           const SizedBox(height: 18),
+          if (widget.pickup)
+            ListTile(
+              leading: const Icon(Icons.my_location, color: darkGreen),
+              title: const Text('Usar localização atual'),
+              onTap: () => Navigator.pop(context, 'Sua localização atual'),
+            ),
           if (controller.text.trim().isNotEmpty)
             ListTile(
               leading: const Icon(Icons.location_on_outlined, color: green),
               title: Text(controller.text.trim()),
-              subtitle: const Text('Destino selecionado para demonstração'),
-              onTap: () =>
-                  setState(() => selectedDestination = controller.text.trim()),
+              subtitle: const Text('Local selecionado para demonstração'),
+              onTap: () {
+                final location = controller.text.trim();
+                if (widget.selectOnly) {
+                  Navigator.pop(context, location);
+                } else {
+                  setState(() => selectedDestination = location);
+                }
+              },
             )
-          else
+          else if (!widget.pickup)
             const Text(
               'Digite qualquer destino para visualizar a confirmação da corrida.',
               style: TextStyle(color: Colors.black54),
             ),
-          if (selectedDestination != null) ...[
+          if (!widget.selectOnly && selectedDestination != null) ...[
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
@@ -2244,40 +2264,36 @@ class RideConfirmationScreen extends StatefulWidget {
 class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
   String selectedPayment = 'Cartão de crédito';
   String pickupLocation = 'Sua localização atual';
+  late String destination;
+  late String destinationAddress;
   bool roundTrip = false;
 
   Future<void> _changePickupLocation() async {
-    final controller = TextEditingController();
-    final selected = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Ponto de embarque'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: const InputDecoration(
-            hintText: 'Digite o local de partida',
-          ),
+    final selected = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) => const PassengerDestinationSearchScreen(
+          selectOnly: true,
+          pickup: true,
         ),
-        actions: [
-          TextButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, 'Sua localização atual'),
-            child: const Text('Usar localização atual'),
-          ),
-          TextButton(
-            onPressed: () {
-              final location = controller.text.trim();
-              if (location.isNotEmpty) Navigator.pop(dialogContext, location);
-            },
-            child: const Text('Salvar'),
-          ),
-        ],
       ),
     );
-    controller.dispose();
     if (selected != null && mounted) {
       setState(() => pickupLocation = selected);
+    }
+  }
+
+  Future<void> _changeDestination() async {
+    final selected = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) =>
+            const PassengerDestinationSearchScreen(selectOnly: true),
+      ),
+    );
+    if (selected != null && mounted) {
+      setState(() {
+        destination = selected;
+        destinationAddress = 'Endereço demonstrativo';
+      });
     }
   }
 
@@ -2285,6 +2301,8 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
   void initState() {
     super.initState();
     roundTrip = widget.roundTrip;
+    destination = widget.title;
+    destinationAddress = widget.address;
   }
 
   @override
@@ -2301,10 +2319,14 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
           tileColor: green.withValues(alpha: .12),
           leading: const Icon(Icons.home_outlined, color: darkGreen),
           title: Text(
-            widget.title,
+            destination,
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
-          subtitle: Text(widget.address),
+          subtitle: Text(destinationAddress),
+          trailing: TextButton(
+            onPressed: _changeDestination,
+            child: const Text('Alterar'),
+          ),
         ),
         const SizedBox(height: 18),
         ListTile(
