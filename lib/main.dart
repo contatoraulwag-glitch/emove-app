@@ -3394,6 +3394,13 @@ class _EditRouteScreenState extends State<EditRouteScreen> {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             buildDefaultDragHandles: false,
+            proxyDecorator: (child, index, animation) => Material(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(16),
+              clipBehavior: Clip.antiAlias,
+              elevation: 4,
+              child: child,
+            ),
             itemCount: stops.length,
             onReorder: (oldIndex, newIndex) => setState(() {
               if (newIndex > oldIndex) newIndex -= 1;
