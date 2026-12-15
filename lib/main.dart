@@ -237,10 +237,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen>
                 ),
               ),
               Positioned(
-                left: -115 + (person * 145),
-                bottom: 194,
-                width: 255,
-                height: 430,
+                left: 10 + (person * 28),
+                bottom: 196,
+                width: 190,
+                height: 320,
                 child: Opacity(
                   opacity: person,
                   child: Image.asset(
@@ -251,10 +251,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen>
                 ),
               ),
               Positioned(
-                right: -185 + (car * 220),
-                bottom: 210,
-                width: 430,
-                height: 270,
+                right: -42 + (car * 42),
+                bottom: 205,
+                width: 330,
+                height: 210,
                 child: Opacity(
                   opacity: car,
                   child: Image.asset(
