@@ -226,7 +226,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen>
                         child: Opacity(
                           opacity: route,
                           child: Image.asset(
-                            'assets/onboarding_route.jpeg',
+                            'assets/onboarding_route_4k.png',
                             fit: BoxFit.contain,
                             width: double.infinity,
                           ),
@@ -234,20 +234,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen>
                       ),
                     ),
                   ],
-                ),
-              ),
-              Positioned(
-                left: 10 + (person * 28),
-                bottom: 196,
-                width: 190,
-                height: 320,
-                child: Opacity(
-                  opacity: person,
-                  child: Image.asset(
-                    'assets/onboarding_person.png',
-                    fit: BoxFit.contain,
-                    alignment: Alignment.bottomLeft,
-                  ),
                 ),
               ),
               Positioned(
@@ -261,6 +247,20 @@ class _CreateAccountScreenState extends State<CreateAccountScreen>
                     'assets/onboarding_car.png',
                     fit: BoxFit.contain,
                     alignment: Alignment.bottomRight,
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 10 + (person * 28),
+                bottom: 196,
+                width: 190,
+                height: 320,
+                child: Opacity(
+                  opacity: person,
+                  child: Image.asset(
+                    'assets/onboarding_person.png',
+                    fit: BoxFit.contain,
+                    alignment: Alignment.bottomLeft,
                   ),
                 ),
               ),
