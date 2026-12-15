@@ -220,47 +220,56 @@ class _CreateAccountScreenState extends State<CreateAccountScreen>
                         color: darkGreen,
                       ),
                     ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 8, bottom: 206),
-                        child: Opacity(
-                          opacity: route,
-                          child: Image.asset(
-                            'assets/onboarding_route_4k.png',
-                            fit: BoxFit.contain,
-                            width: double.infinity,
-                          ),
-                        ),
-                      ),
-                    ),
+                    Expanded(child: const SizedBox.shrink()),
                   ],
                 ),
               ),
               Positioned(
-                right: -42 + (car * 42),
-                bottom: 205,
-                width: 330,
-                height: 210,
-                child: Opacity(
-                  opacity: car,
-                  child: Image.asset(
-                    'assets/onboarding_car.png',
-                    fit: BoxFit.contain,
-                    alignment: Alignment.bottomRight,
-                  ),
-                ),
-              ),
-              Positioned(
-                left: 10 + (person * 28),
-                bottom: 196,
-                width: 190,
-                height: 320,
-                child: Opacity(
-                  opacity: person,
-                  child: Image.asset(
-                    'assets/onboarding_person.png',
-                    fit: BoxFit.contain,
-                    alignment: Alignment.bottomLeft,
+                left: 16,
+                right: 16,
+                top: 112,
+                bottom: 174,
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.all(Radius.circular(28)),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Opacity(
+                        opacity: route,
+                        child: Image.asset(
+                          'assets/onboarding_route_4k.png',
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      Positioned(
+                        right: -72 + (car * 72),
+                        bottom: 12,
+                        width: 300,
+                        height: 190,
+                        child: Opacity(
+                          opacity: car,
+                          child: Image.asset(
+                            'assets/onboarding_car.png',
+                            fit: BoxFit.contain,
+                            alignment: Alignment.bottomRight,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        left: -54 + (person * 70),
+                        bottom: -2,
+                        width: 178,
+                        height: 300,
+                        child: Opacity(
+                          opacity: person,
+                          child: Image.asset(
+                            'assets/onboarding_person.png',
+                            fit: BoxFit.contain,
+                            alignment: Alignment.bottomLeft,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
