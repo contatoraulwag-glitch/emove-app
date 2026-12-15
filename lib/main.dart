@@ -112,7 +112,7 @@ class _SplashScreenState extends State<SplashScreen>
       parent: _controller,
       curve: Curves.easeInOutCubic,
     );
-    _logoScale = Tween<double>(begin: 1, end: .58).animate(_logoPosition);
+    _logoScale = Tween<double>(begin: 1.35, end: 1).animate(_logoPosition);
     Future.delayed(const Duration(milliseconds: 500), () async {
       if (!mounted) return;
       await _controller.forward();
@@ -140,13 +140,27 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Colors.white,
     body: SafeArea(
-      child: AnimatedBuilder(
-        animation: _logoPosition,
-        builder: (context, child) => Align(
-          alignment: Alignment(0, 0.08 - (_logoPosition.value * 0.92)),
-          child: Transform.scale(scale: _logoScale.value, child: child),
+      child: LayoutBuilder(
+        builder: (context, constraints) => AnimatedBuilder(
+          animation: _logoPosition,
+          builder: (context, child) {
+            const logoHeight = 58.0;
+            final centeredTop = (constraints.maxHeight - logoHeight) / 2;
+            final top = centeredTop + (14 - centeredTop) * _logoPosition.value;
+            return Stack(
+              children: [
+                Positioned(
+                  top: top,
+                  left: (constraints.maxWidth - 240) / 2,
+                  width: 240,
+                  height: logoHeight,
+                  child: Transform.scale(scale: _logoScale.value, child: child),
+                ),
+              ],
+            );
+          },
+          child: const EmoveLogo(width: 240, height: 58),
         ),
-        child: const EmoveLogo(width: 340, height: 76),
       ),
     ),
   );
