@@ -263,7 +263,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen>
                         child: Opacity(
                           opacity: person,
                           child: Image.asset(
-                            'assets/onboarding_person.png',
+                            'assets/onboarding_person_presenter.png',
                             fit: BoxFit.contain,
                             alignment: Alignment.bottomLeft,
                           ),
