@@ -72,6 +72,7 @@ flutter:
     - assets/onboarding_person.png
     - assets/onboarding_person_presenter.png
     - assets/onboarding_route_4k.png
+    - assets/welcome_city_tangara.jpeg
 
   # To add assets to your application, add an assets section, like this:
   # assets:

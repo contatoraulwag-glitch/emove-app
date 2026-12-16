@@ -122,7 +122,7 @@ class _SplashScreenState extends State<SplashScreen>
       Navigator.of(context).pushReplacement(
         PageRouteBuilder(
           transitionDuration: const Duration(milliseconds: 350),
-          pageBuilder: (_, animation, __) => const CreateAccountScreen(),
+          pageBuilder: (_, animation, __) => const CityWelcomeScreen(),
           transitionsBuilder: (_, animation, __, child) =>
               FadeTransition(opacity: animation, child: child),
         ),
@@ -161,6 +161,86 @@ class _SplashScreenState extends State<SplashScreen>
           },
           child: const EmoveLogo(width: 240, height: 58),
         ),
+      ),
+    ),
+  );
+}
+
+class CityWelcomeScreen extends StatelessWidget {
+  const CityWelcomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: darkGreen,
+    body: LayoutBuilder(
+      builder: (context, constraints) {
+        final h = constraints.maxHeight;
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset('assets/welcome_city_tangara.jpeg', fit: BoxFit.cover),
+            Positioned(
+              left: constraints.maxWidth * .075,
+              right: constraints.maxWidth * .075,
+              top: h * .735,
+              height: h * .068,
+              child: _WelcomeHitTarget(
+                label: 'Criar conta',
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const RegistrationScreen()),
+                ),
+              ),
+            ),
+            Positioned(
+              left: constraints.maxWidth * .075,
+              right: constraints.maxWidth * .075,
+              top: h * .817,
+              height: h * .068,
+              child: _WelcomeHitTarget(
+                label: 'Entrar',
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LoginScreen()),
+                ),
+              ),
+            ),
+            Positioned(
+              left: constraints.maxWidth * .22,
+              right: constraints.maxWidth * .22,
+              top: h * .902,
+              height: h * .045,
+              child: _WelcomeHitTarget(
+                label: 'Termos de uso e privacidade',
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const PassengerTerms()),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+}
+
+class _WelcomeHitTarget extends StatelessWidget {
+  const _WelcomeHitTarget({required this.label, required this.onTap});
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: label,
+    child: Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: const BorderRadius.all(Radius.circular(40)),
+        splashColor: green.withValues(alpha: .18),
+        highlightColor: green.withValues(alpha: .08),
       ),
     ),
   );
