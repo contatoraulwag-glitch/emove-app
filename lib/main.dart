@@ -248,10 +248,14 @@ class _CreateAccountScreenState extends State<CreateAccountScreen>
                         height: 190,
                         child: Opacity(
                           opacity: car,
-                          child: Image.asset(
-                            'assets/onboarding_car.png',
-                            fit: BoxFit.contain,
-                            alignment: Alignment.bottomRight,
+                          child: Transform(
+                            alignment: Alignment.center,
+                            transform: Matrix4.identity()..scale(-1.0, 1.0),
+                            child: Image.asset(
+                              'assets/onboarding_car.png',
+                              fit: BoxFit.contain,
+                              alignment: Alignment.bottomRight,
+                            ),
                           ),
                         ),
                       ),
