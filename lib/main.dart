@@ -246,6 +246,13 @@ class CityWelcomeScreen extends StatelessWidget {
                     fontSize: 28,
                     height: 1.08,
                     fontWeight: FontWeight.w800,
+                    shadows: [
+                      Shadow(
+                        color: darkGreen,
+                        blurRadius: 2.4,
+                        offset: Offset(0, 1),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -261,6 +268,13 @@ class CityWelcomeScreen extends StatelessWidget {
                           color: Colors.white,
                           fontSize: 16,
                           height: 1.2,
+                          shadows: [
+                            Shadow(
+                              color: darkGreen,
+                              blurRadius: 2.2,
+                              offset: Offset(0, 1),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -326,6 +340,13 @@ class CityWelcomeScreen extends StatelessWidget {
                       color: Colors.white,
                       decoration: TextDecoration.underline,
                       fontSize: 13,
+                      shadows: [
+                        Shadow(
+                          color: darkGreen,
+                          blurRadius: 2,
+                          offset: Offset(0, 1),
+                        ),
+                      ],
                     ),
                   ),
                 ),
