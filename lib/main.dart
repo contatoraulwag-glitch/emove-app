@@ -1372,6 +1372,7 @@ class _PassengerHomeState extends State<PassengerHome> {
   final DraggableScrollableController _sheetController =
       DraggableScrollableController();
   bool _savedSheetExpanded = false;
+  bool _electricVehicleOnly = false;
   double _headerPointerStartY = 0;
   bool _headerPointerMoved = false;
 
@@ -1413,6 +1414,16 @@ class _PassengerHomeState extends State<PassengerHome> {
                     builder: (_) => const PassengerDestinationSearchScreen(),
                   ),
                 ),
+              ),
+            ),
+            Positioned(
+              top: 82,
+              left: 76,
+              right: 18,
+              child: _ElectricVehicleToggle(
+                value: _electricVehicleOnly,
+                onChanged: (value) =>
+                    setState(() => _electricVehicleOnly = value),
               ),
             ),
             Positioned(
@@ -1739,6 +1750,55 @@ class _SlantedSearchBar extends StatelessWidget {
             const Icon(Icons.arrow_forward_rounded, color: darkGreen, size: 20),
           ],
         ),
+      ),
+    ),
+  );
+}
+
+class _ElectricVehicleToggle extends StatelessWidget {
+  const _ElectricVehicleToggle({required this.value, required this.onChanged});
+
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.white,
+    elevation: 2,
+    shadowColor: Colors.black12,
+    borderRadius: BorderRadius.circular(18),
+    child: Container(
+      height: 56,
+      padding: const EdgeInsets.only(left: 14, right: 6),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFE1E9E5)),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.electric_car_outlined, color: darkGreen, size: 28),
+          const SizedBox(width: 12),
+          Container(width: 1, height: 28, color: const Color(0xFFD8E2DD)),
+          const SizedBox(width: 12),
+          const Expanded(
+            child: Text(
+              'Carro elétrico',
+              style: TextStyle(
+                color: darkGreen,
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          Switch.adaptive(
+            value: value,
+            onChanged: onChanged,
+            activeColor: Colors.white,
+            activeTrackColor: green,
+            inactiveThumbColor: Colors.white,
+            inactiveTrackColor: const Color(0xFFB9C8C2),
+          ),
+        ],
       ),
     ),
   );
