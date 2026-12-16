@@ -145,22 +145,23 @@ class _SplashScreenState extends State<SplashScreen>
         builder: (context, constraints) => AnimatedBuilder(
           animation: _logoPosition,
           builder: (context, child) {
+            const logoWidth = 212.0;
             const logoHeight = 58.0;
             final centeredTop = (constraints.maxHeight - logoHeight) / 2;
-            final top = centeredTop + (14 - centeredTop) * _logoPosition.value;
+            final top = centeredTop + (18 - centeredTop) * _logoPosition.value;
             return Stack(
               children: [
                 Positioned(
                   top: top,
-                  left: (constraints.maxWidth - 240) / 2,
-                  width: 240,
+                  left: (constraints.maxWidth - logoWidth) / 2,
+                  width: logoWidth,
                   height: logoHeight,
                   child: Transform.scale(scale: _logoScale.value, child: child),
                 ),
               ],
             );
           },
-          child: const EmoveLogo(width: 240, height: 58),
+          child: const EmoveLogo(width: 212, height: 58),
         ),
       ),
     ),
