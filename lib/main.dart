@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'dart:ui' as ui;
 import 'dart:io';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:app_settings/app_settings.dart';
@@ -203,11 +204,38 @@ class CityWelcomeScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(24, 18, 24, 14),
             child: Column(
               children: [
-                Image.asset(
-                  'assets/logo_header_white_transparent.png',
+                SizedBox(
                   width: 212,
                   height: 58,
-                  fit: BoxFit.contain,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      ImageFiltered(
+                        imageFilter: ui.ImageFilter.blur(
+                          sigmaX: 2.4,
+                          sigmaY: 2.4,
+                        ),
+                        child: ColorFiltered(
+                          colorFilter: const ColorFilter.mode(
+                            darkGreen,
+                            BlendMode.srcIn,
+                          ),
+                          child: Image.asset(
+                            'assets/logo_header_white_transparent.png',
+                            width: 212,
+                            height: 58,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                      ),
+                      Image.asset(
+                        'assets/logo_header_white_transparent.png',
+                        width: 212,
+                        height: 58,
+                        fit: BoxFit.contain,
+                      ),
+                    ],
+                  ),
                 ),
                 const Spacer(),
                 const Text(
