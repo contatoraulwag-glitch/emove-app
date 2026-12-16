@@ -178,7 +178,7 @@ class CityWelcomeScreen extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Image.asset(
-              'assets/welcome_city_photo.jpeg',
+              'assets/welcome_city_photo_4k.png',
               fit: BoxFit.cover,
             ),
           ),
