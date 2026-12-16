@@ -1373,7 +1373,6 @@ class _PassengerHomeState extends State<PassengerHome> {
   final DraggableScrollableController _sheetController =
       DraggableScrollableController();
   bool _savedSheetExpanded = false;
-  bool _electricVehicleOnly = false;
   double _headerPointerStartY = 0;
   bool _headerPointerMoved = false;
 
@@ -1415,16 +1414,6 @@ class _PassengerHomeState extends State<PassengerHome> {
                     builder: (_) => const PassengerDestinationSearchScreen(),
                   ),
                 ),
-              ),
-            ),
-            Positioned(
-              top: 82,
-              left: 76,
-              right: 18,
-              child: _ElectricVehicleToggle(
-                value: _electricVehicleOnly,
-                onChanged: (value) =>
-                    setState(() => _electricVehicleOnly = value),
               ),
             ),
             Positioned(
@@ -2568,6 +2557,7 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
   late String destinationAddress;
   bool roundTrip = false;
   bool confirmingRide = false;
+  bool electricVehicleOnly = false;
 
   Future<void> _confirmRide() async {
     if (confirmingRide) return;
@@ -2691,6 +2681,13 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
                     : (_) => setState(() => selectedPayment = option),
               ),
           ],
+        ),
+        const SizedBox(height: 16),
+        _ElectricVehicleToggle(
+          value: electricVehicleOnly,
+          onChanged: confirmingRide
+              ? (_) {}
+              : (value) => setState(() => electricVehicleOnly = value),
         ),
         const SizedBox(height: 24),
         SizedBox(
