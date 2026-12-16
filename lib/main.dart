@@ -172,55 +172,140 @@ class CityWelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: darkGreen,
-    body: LayoutBuilder(
-      builder: (context, constraints) {
-        final h = constraints.maxHeight;
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.asset('assets/welcome_city_tangara.jpeg', fit: BoxFit.cover),
-            Positioned(
-              left: constraints.maxWidth * .075,
-              right: constraints.maxWidth * .075,
-              top: h * .735,
-              height: h * .068,
-              child: _WelcomeHitTarget(
-                label: 'Criar conta',
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const RegistrationScreen()),
+    body: SafeArea(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              'assets/welcome_city_photo.jpeg',
+              fit: BoxFit.cover,
+            ),
+          ),
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: const [.38, .62, .78, 1],
+                  colors: [
+                    Colors.transparent,
+                    Colors.transparent,
+                    darkGreen.withValues(alpha: .72),
+                    darkGreen,
+                  ],
                 ),
               ),
             ),
-            Positioned(
-              left: constraints.maxWidth * .075,
-              right: constraints.maxWidth * .075,
-              top: h * .817,
-              height: h * .068,
-              child: _WelcomeHitTarget(
-                label: 'Entrar',
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const LoginScreen()),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 18, 24, 14),
+            child: Column(
+              children: [
+                Image.asset(
+                  'assets/logo_header_white_transparent.png',
+                  width: 212,
+                  height: 58,
+                  fit: BoxFit.contain,
                 ),
-              ),
-            ),
-            Positioned(
-              left: constraints.maxWidth * .22,
-              right: constraints.maxWidth * .22,
-              top: h * .902,
-              height: h * .045,
-              child: _WelcomeHitTarget(
-                label: 'Termos de uso e privacidade',
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const PassengerTerms()),
+                const Spacer(),
+                const Text(
+                  'Tangará da Serra\nem movimento.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 28,
+                    height: 1.08,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-              ),
+                const SizedBox(height: 14),
+                const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.location_on, color: green, size: 25),
+                    SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        'Mobilidade inteligente na nossa cidade.',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          height: 1.2,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const RegistrationScreen(),
+                      ),
+                    ),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: green,
+                      foregroundColor: darkGreen,
+                      minimumSize: const Size.fromHeight(54),
+                      shape: const StadiumBorder(),
+                    ),
+                    child: const Text(
+                      'Criar conta',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const LoginScreen()),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size.fromHeight(54),
+                      side: const BorderSide(color: Colors.white, width: 1.2),
+                      shape: const StadiumBorder(),
+                    ),
+                    child: const Text(
+                      'Entrar',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                GestureDetector(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const PassengerTerms()),
+                  ),
+                  child: const Text(
+                    'Termos de uso e privacidade',
+                    style: TextStyle(
+                      color: Colors.white,
+                      decoration: TextDecoration.underline,
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
-        );
-      },
+          ),
+        ],
+      ),
     ),
   );
 }
