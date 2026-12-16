@@ -1155,7 +1155,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                     ),
                     const SizedBox(height: 10),
                     const Text(
-                      'Código de demonstração: use qualquer sequência de 6 dígitos.',
+                      'Digite o código de 6 dígitos enviado para seu telefone.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.black54),
                     ),
@@ -2427,7 +2427,7 @@ class _PassengerDestinationSearchScreenState
             ListTile(
               leading: const Icon(Icons.location_on_outlined, color: green),
               title: Text(controller.text.trim()),
-              subtitle: const Text('Local selecionado para demonstração'),
+              subtitle: const Text('Destino selecionado'),
               onTap: () {
                 final location = controller.text.trim();
                 if (widget.selectOnly) {
@@ -2439,7 +2439,7 @@ class _PassengerDestinationSearchScreenState
             )
           else if (!widget.pickup)
             const Text(
-              'Digite qualquer destino para visualizar a confirmação da corrida.',
+              'Digite um destino para continuar.',
               style: TextStyle(color: Colors.black54),
             ),
           if (!widget.selectOnly && selectedDestination != null) ...[
@@ -2461,7 +2461,7 @@ class _PassengerDestinationSearchScreenState
                   MaterialPageRoute(
                     builder: (_) => RideConfirmationScreen(
                       title: selectedDestination!,
-                      address: 'Endereço demonstrativo',
+                      address: 'Endereço do destino',
                       roundTrip: roundTrip,
                     ),
                   ),
@@ -2598,7 +2598,7 @@ class _RideConfirmationScreenState extends State<RideConfirmationScreen> {
     if (selected != null && mounted) {
       setState(() {
         destination = selected;
-        destinationAddress = 'Endereço demonstrativo';
+        destinationAddress = 'Endereço do destino';
       });
     }
   }
@@ -7357,7 +7357,7 @@ class _PassengerTwoStepState extends State<PassengerTwoStep> {
             ),
           ),
           const Text(
-            'Código de demonstração: use qualquer sequência de 6 dígitos.',
+            'Digite o código de 6 dígitos enviado para seu telefone.',
             style: TextStyle(color: Colors.black54),
           ),
           const SizedBox(height: 16),
