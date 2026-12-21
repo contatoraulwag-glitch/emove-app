@@ -69,8 +69,40 @@ class EmoveApp extends StatelessWidget {
           backgroundColor: dark ? const Color(0xFF0B1512) : Colors.white,
           foregroundColor: dark ? Colors.white : darkGreen,
           elevation: 0,
+           centerTitle: false,
+           toolbarHeight: 64,
+           titleTextStyle: TextStyle(
+             color: dark ? Colors.white : darkGreen,
+             fontFamily: 'Roboto',
+             fontSize: 20,
+             fontWeight: FontWeight.w600,
+           ),
+           iconTheme: IconThemeData(
+             color: dark ? Colors.white : darkGreen,
+             size: 24,
+           ),
         ),
         dividerColor: dark ? Colors.white24 : Colors.black12,
+         inputDecorationTheme: InputDecorationTheme(
+           filled: true,
+           fillColor: dark ? const Color(0xFF14251F) : const Color(0xFFF1F3F2),
+           border: OutlineInputBorder(
+             borderRadius: BorderRadius.circular(14),
+             borderSide: BorderSide.none,
+           ),
+           enabledBorder: OutlineInputBorder(
+             borderRadius: BorderRadius.circular(14),
+             borderSide: BorderSide.none,
+           ),
+           focusedBorder: OutlineInputBorder(
+             borderRadius: BorderRadius.circular(14),
+             borderSide: const BorderSide(color: green, width: 1.4),
+           ),
+           contentPadding: const EdgeInsets.symmetric(
+             horizontal: 16,
+             vertical: 14,
+           ),
+         ),
         useMaterial3: true,
       );
       return MaterialApp(
