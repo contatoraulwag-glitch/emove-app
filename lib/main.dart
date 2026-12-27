@@ -240,8 +240,8 @@ class CityWelcomeScreen extends StatelessWidget {
                 Align(
                   alignment: Alignment.topLeft,
                   child: SizedBox(
-                    width: 212,
-                    height: 58,
+                    width: 160,
+                    height: 44,
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
@@ -257,16 +257,16 @@ class CityWelcomeScreen extends StatelessWidget {
                             ),
                             child: Image.asset(
                               'assets/logo_header_white_transparent.png',
-                              width: 212,
-                              height: 58,
+                              width: 160,
+                              height: 44,
                               fit: BoxFit.contain,
                             ),
                           ),
                         ),
                         Image.asset(
                           'assets/logo_header_white_transparent.png',
-                          width: 212,
-                          height: 58,
+                          width: 160,
+                          height: 44,
                           fit: BoxFit.contain,
                         ),
                       ],
@@ -275,171 +275,190 @@ class CityWelcomeScreen extends StatelessWidget {
                 ),
                 const Spacer(),
                 Expanded(
-                  child: Align(
-                    alignment: Alignment.bottomLeft,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(30),
-                          child: BackdropFilter(
-                            filter: ui.ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: .12),
-                                border: Border.all(
-                                  color: Colors.white.withValues(alpha: .25),
-                                ),
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => Align(
+                      alignment: Alignment.bottomLeft,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.bottomLeft,
+                        child: SizedBox(
+                          width: constraints.maxWidth,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ClipRRect(
                                 borderRadius: BorderRadius.circular(30),
-                              ),
-                              child: const Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  SizedBox(
-                                    width: 6,
-                                    height: 6,
-                                    child: DecoratedBox(
-                                      decoration: BoxDecoration(
-                                        color: green,
-                                        shape: BoxShape.circle,
+                                child: BackdropFilter(
+                                  filter: ui.ImageFilter.blur(
+                                    sigmaX: 8,
+                                    sigmaY: 8,
+                                  ),
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white.withValues(
+                                        alpha: .12,
                                       ),
+                                      border: Border.all(
+                                        color: Colors.white.withValues(
+                                          alpha: .25,
+                                        ),
+                                      ),
+                                      borderRadius: BorderRadius.circular(30),
+                                    ),
+                                    child: const Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        SizedBox(
+                                          width: 6,
+                                          height: 6,
+                                          child: DecoratedBox(
+                                            decoration: BoxDecoration(
+                                              color: green,
+                                              shape: BoxShape.circle,
+                                            ),
+                                          ),
+                                        ),
+                                        SizedBox(width: 6),
+                                        Text(
+                                          'MOBILIDADE URBANA',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 10.5,
+                                            fontWeight: FontWeight.w700,
+                                            letterSpacing: 1.7,
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                  SizedBox(width: 6),
-                                  Text(
-                                    'MOBILIDADE URBANA',
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              const Text(
+                                'Tangará da Serra\nem movimento.',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 34,
+                                  height: 1.06,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: -.3,
+                                  shadows: [
+                                    Shadow(
+                                      color: darkGreen,
+                                      blurRadius: 2.4,
+                                      offset: Offset(0, 1),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              const Text(
+                                'Mobilidade inteligente na nossa cidade.',
+                                style: TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 14.5,
+                                  height: 1.45,
+                                  shadows: [
+                                    Shadow(
+                                      color: darkGreen,
+                                      blurRadius: 2,
+                                      offset: Offset(0, 1),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 26),
+                              SizedBox(
+                                width: double.infinity,
+                                child: FilledButton(
+                                  onPressed: () => Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          const RegistrationScreen(),
+                                    ),
+                                  ),
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: green,
+                                    foregroundColor: darkGreen,
+                                    minimumSize: const Size.fromHeight(50),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(18),
+                                    ),
+                                  ),
+                                  child: const Text(
+                                    'Criar conta',
                                     style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 10.5,
+                                      fontSize: 17,
                                       fontWeight: FontWeight.w700,
-                                      letterSpacing: 1.7,
                                     ),
                                   ),
-                                ],
+                                ),
                               ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        const Text(
-                          'Tangará da Serra\nem movimento.',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 34,
-                            height: 1.06,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: -.3,
-                            shadows: [
-                              Shadow(
-                                color: darkGreen,
-                                blurRadius: 2.4,
-                                offset: Offset(0, 1),
+                              const SizedBox(height: 12),
+                              SizedBox(
+                                width: double.infinity,
+                                child: OutlinedButton(
+                                  onPressed: () => Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const LoginScreen(),
+                                    ),
+                                  ),
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: Colors.white,
+                                    backgroundColor: Colors.white.withValues(
+                                      alpha: .10,
+                                    ),
+                                    minimumSize: const Size.fromHeight(50),
+                                    side: BorderSide(
+                                      color: Colors.white.withValues(
+                                        alpha: .72,
+                                      ),
+                                      width: 1.1,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(18),
+                                    ),
+                                  ),
+                                  child: const Text(
+                                    'Entrar',
+                                    style: TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 18),
+                              Center(
+                                child: GestureDetector(
+                                  onTap: () => Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const PassengerTerms(),
+                                    ),
+                                  ),
+                                  child: const Text(
+                                    'Termos de uso e privacidade',
+                                    style: TextStyle(
+                                      color: Colors.white70,
+                                      decoration: TextDecoration.underline,
+                                      decorationColor: Colors.white24,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ),
                               ),
                             ],
                           ),
                         ),
-                        const SizedBox(height: 12),
-                        const Text(
-                          'Mobilidade inteligente na nossa cidade.',
-                          style: TextStyle(
-                            color: Colors.white70,
-                            fontSize: 14.5,
-                            height: 1.45,
-                            shadows: [
-                              Shadow(
-                                color: darkGreen,
-                                blurRadius: 2,
-                                offset: Offset(0, 1),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 26),
-                        SizedBox(
-                          width: double.infinity,
-                          child: FilledButton(
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const RegistrationScreen(),
-                              ),
-                            ),
-                            style: FilledButton.styleFrom(
-                              backgroundColor: green,
-                              foregroundColor: darkGreen,
-                              minimumSize: const Size.fromHeight(50),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(18),
-                              ),
-                            ),
-                            child: const Text(
-                              'Criar conta',
-                              style: TextStyle(
-                                fontSize: 17,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        SizedBox(
-                          width: double.infinity,
-                          child: OutlinedButton(
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const LoginScreen(),
-                              ),
-                            ),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: Colors.white,
-                              backgroundColor: Colors.white.withValues(
-                                alpha: .10,
-                              ),
-                              minimumSize: const Size.fromHeight(50),
-                              side: BorderSide(
-                                color: Colors.white.withValues(alpha: .72),
-                                width: 1.1,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(18),
-                              ),
-                            ),
-                            child: const Text(
-                              'Entrar',
-                              style: TextStyle(
-                                fontSize: 17,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 18),
-                        Center(
-                          child: GestureDetector(
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const PassengerTerms(),
-                              ),
-                            ),
-                            child: const Text(
-                              'Termos de uso e privacidade',
-                              style: TextStyle(
-                                color: Colors.white70,
-                                decoration: TextDecoration.underline,
-                                decorationColor: Colors.white24,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
