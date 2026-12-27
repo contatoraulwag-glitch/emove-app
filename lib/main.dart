@@ -222,12 +222,12 @@ class CityWelcomeScreen extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  stops: const [.38, .62, .78, 1],
+                  stops: const [0, .42, .74, 1],
                   colors: [
-                    Colors.transparent,
-                    Colors.transparent,
+                    darkGreen.withValues(alpha: .90),
+                    darkGreen.withValues(alpha: .25),
                     darkGreen.withValues(alpha: .72),
-                    darkGreen,
+                    darkGreen.withValues(alpha: .95),
                   ],
                 ),
               ),
@@ -237,147 +237,193 @@ class CityWelcomeScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(24, 18, 24, 14),
             child: Column(
               children: [
-                SizedBox(
-                  width: 212,
-                  height: 58,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      ImageFiltered(
-                        imageFilter: ui.ImageFilter.blur(
-                          sigmaX: 2.4,
-                          sigmaY: 2.4,
-                        ),
-                        child: ColorFiltered(
-                          colorFilter: const ColorFilter.mode(
-                            darkGreen,
-                            BlendMode.srcIn,
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: SizedBox(
+                    width: 212,
+                    height: 58,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        ImageFiltered(
+                          imageFilter: ui.ImageFilter.blur(
+                            sigmaX: 2.4,
+                            sigmaY: 2.4,
                           ),
-                          child: Image.asset(
-                            'assets/logo_header_white_transparent.png',
-                            width: 212,
-                            height: 58,
-                            fit: BoxFit.contain,
+                          child: ColorFiltered(
+                            colorFilter: const ColorFilter.mode(
+                              darkGreen,
+                              BlendMode.srcIn,
+                            ),
+                            child: Image.asset(
+                              'assets/logo_header_white_transparent.png',
+                              width: 212,
+                              height: 58,
+                              fit: BoxFit.contain,
+                            ),
                           ),
                         ),
-                      ),
-                      Image.asset(
-                        'assets/logo_header_white_transparent.png',
-                        width: 212,
-                        height: 58,
-                        fit: BoxFit.contain,
-                      ),
-                    ],
+                        Image.asset(
+                          'assets/logo_header_white_transparent.png',
+                          width: 212,
+                          height: 58,
+                          fit: BoxFit.contain,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 const Spacer(),
-                const Text(
-                  'Tangará da Serra\nem movimento.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 28,
-                    height: 1.08,
-                    fontWeight: FontWeight.w800,
-                    shadows: [
-                      Shadow(
-                        color: darkGreen,
-                        blurRadius: 2.4,
-                        offset: Offset(0, 1),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 14),
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.location_on, color: green, size: 25),
-                    SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        'Mobilidade inteligente na nossa cidade.',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          height: 1.2,
-                          shadows: [
-                            Shadow(
-                              color: darkGreen,
-                              blurRadius: 2.2,
-                              offset: Offset(0, 1),
+                Flexible(
+                  child: SingleChildScrollView(
+                    reverse: true,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: .10),
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: .25),
                             ),
-                          ],
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(
+                                width: 6,
+                                height: 6,
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    color: green,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: 6),
+                              Text(
+                                'MOBILIDADE URBANA',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.7,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const RegistrationScreen(),
-                      ),
-                    ),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: green,
-                      foregroundColor: darkGreen,
-                      minimumSize: const Size.fromHeight(54),
-                      shape: const StadiumBorder(),
-                    ),
-                    child: const Text(
-                      'Criar conta',
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const LoginScreen()),
-                    ),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      minimumSize: const Size.fromHeight(54),
-                      side: const BorderSide(color: Colors.white, width: 1.2),
-                      shape: const StadiumBorder(),
-                    ),
-                    child: const Text(
-                      'Entrar',
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                GestureDetector(
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const PassengerTerms()),
-                  ),
-                  child: const Text(
-                    'Termos de uso e privacidade',
-                    style: TextStyle(
-                      color: Colors.white,
-                      decoration: TextDecoration.underline,
-                      fontSize: 13,
-                      shadows: [
-                        Shadow(
-                          color: darkGreen,
-                          blurRadius: 2,
-                          offset: Offset(0, 1),
+                        const SizedBox(height: 16),
+                        const Text(
+                          'Tangará da Serra\nem movimento.',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 34,
+                            height: 1.06,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -.85,
+                            shadows: [
+                              Shadow(
+                                color: darkGreen,
+                                blurRadius: 2.4,
+                                offset: Offset(0, 1),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Mobilidade inteligente na nossa cidade.',
+                          style: TextStyle(
+                            color: Colors.white70,
+                            fontSize: 14.5,
+                            height: 1.45,
+                            shadows: [
+                              Shadow(
+                                color: darkGreen,
+                                blurRadius: 2,
+                                offset: Offset(0, 1),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 28),
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const RegistrationScreen(),
+                              ),
+                            ),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: green,
+                              foregroundColor: darkGreen,
+                              minimumSize: const Size.fromHeight(54),
+                              shape: const StadiumBorder(),
+                            ),
+                            child: const Text(
+                              'Criar conta',
+                              style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton(
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const LoginScreen(),
+                              ),
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size.fromHeight(54),
+                              side: BorderSide(
+                                color: Colors.white.withValues(alpha: .9),
+                                width: 1.2,
+                              ),
+                              shape: const StadiumBorder(),
+                            ),
+                            child: const Text(
+                              'Entrar',
+                              style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Center(
+                          child: GestureDetector(
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const PassengerTerms(),
+                              ),
+                            ),
+                            child: const Text(
+                              'Termos de uso e privacidade',
+                              style: TextStyle(
+                                color: Colors.white70,
+                                decoration: TextDecoration.underline,
+                                decorationColor: Colors.white24,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
                         ),
                       ],
                     ),
