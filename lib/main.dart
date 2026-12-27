@@ -234,7 +234,7 @@ class CityWelcomeScreen extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 18, 24, 14),
+            padding: const EdgeInsets.fromLTRB(24, 18, 24, 6),
             child: Column(
               children: [
                 Align(
@@ -419,7 +419,7 @@ class CityWelcomeScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 12),
                         Center(
                           child: GestureDetector(
                             onTap: () => Navigator.push(
