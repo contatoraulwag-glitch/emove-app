@@ -234,7 +234,7 @@ class CityWelcomeScreen extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 18, 24, 6),
+            padding: const EdgeInsets.fromLTRB(24, 18, 24, 30),
             child: Column(
               children: [
                 Align(
@@ -325,7 +325,7 @@ class CityWelcomeScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 16),
                         const Text(
                           'Tangará da Serra\nem movimento.',
                           style: TextStyle(
@@ -333,7 +333,7 @@ class CityWelcomeScreen extends StatelessWidget {
                             fontSize: 34,
                             height: 1.06,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: -.85,
+                            letterSpacing: -.3,
                             shadows: [
                               Shadow(
                                 color: darkGreen,
@@ -343,7 +343,7 @@ class CityWelcomeScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 12),
                         const Text(
                           'Mobilidade inteligente na nossa cidade.',
                           style: TextStyle(
@@ -359,7 +359,7 @@ class CityWelcomeScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: 22),
+                        const SizedBox(height: 26),
                         SizedBox(
                           width: double.infinity,
                           child: FilledButton(
@@ -386,7 +386,7 @@ class CityWelcomeScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 12),
                         SizedBox(
                           width: double.infinity,
                           child: OutlinedButton(
@@ -419,7 +419,7 @@ class CityWelcomeScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 18),
                         Center(
                           child: GestureDetector(
                             onTap: () => Navigator.push(
