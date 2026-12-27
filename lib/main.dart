@@ -274,51 +274,58 @@ class CityWelcomeScreen extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                Flexible(
-                  child: SingleChildScrollView(
-                    reverse: true,
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.bottomLeft,
                     child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: .10),
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: .25),
-                            ),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              SizedBox(
-                                width: 6,
-                                height: 6,
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    color: green,
-                                    shape: BoxShape.circle,
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(30),
+                          child: BackdropFilter(
+                            filter: ui.ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: .12),
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: .25),
+                                ),
+                                borderRadius: BorderRadius.circular(30),
+                              ),
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SizedBox(
+                                    width: 6,
+                                    height: 6,
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        color: green,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
                                   ),
-                                ),
+                                  SizedBox(width: 6),
+                                  Text(
+                                    'MOBILIDADE URBANA',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 1.7,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              SizedBox(width: 6),
-                              Text(
-                                'MOBILIDADE URBANA',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 1.7,
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 14),
                         const Text(
                           'Tangará da Serra\nem movimento.',
                           style: TextStyle(
@@ -336,7 +343,7 @@ class CityWelcomeScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 10),
                         const Text(
                           'Mobilidade inteligente na nossa cidade.',
                           style: TextStyle(
@@ -352,7 +359,7 @@ class CityWelcomeScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: 28),
+                        const SizedBox(height: 22),
                         SizedBox(
                           width: double.infinity,
                           child: FilledButton(
@@ -365,8 +372,10 @@ class CityWelcomeScreen extends StatelessWidget {
                             style: FilledButton.styleFrom(
                               backgroundColor: green,
                               foregroundColor: darkGreen,
-                              minimumSize: const Size.fromHeight(54),
-                              shape: const StadiumBorder(),
+                              minimumSize: const Size.fromHeight(50),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(18),
+                              ),
                             ),
                             child: const Text(
                               'Criar conta',
@@ -377,7 +386,7 @@ class CityWelcomeScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 10),
                         SizedBox(
                           width: double.infinity,
                           child: OutlinedButton(
@@ -389,12 +398,17 @@ class CityWelcomeScreen extends StatelessWidget {
                             ),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: Colors.white,
-                              minimumSize: const Size.fromHeight(54),
-                              side: BorderSide(
-                                color: Colors.white.withValues(alpha: .9),
-                                width: 1.2,
+                              backgroundColor: Colors.white.withValues(
+                                alpha: .10,
                               ),
-                              shape: const StadiumBorder(),
+                              minimumSize: const Size.fromHeight(50),
+                              side: BorderSide(
+                                color: Colors.white.withValues(alpha: .72),
+                                width: 1.1,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(18),
+                              ),
                             ),
                             child: const Text(
                               'Entrar',
@@ -405,7 +419,7 @@ class CityWelcomeScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 16),
                         Center(
                           child: GestureDetector(
                             onTap: () => Navigator.push(
