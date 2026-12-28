@@ -5271,7 +5271,7 @@ class PassengerWallet extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (_) => const PassengerAddBalance(),
+                      builder: (_) => const PassengerAddBalanceBase44(),
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
@@ -5369,6 +5369,313 @@ class PassengerWallet extends StatelessWidget {
       ],
     ),
   );
+}
+
+class PassengerAddBalanceBase44 extends StatefulWidget {
+  const PassengerAddBalanceBase44({super.key});
+
+  @override
+  State<PassengerAddBalanceBase44> createState() =>
+      _PassengerAddBalanceBase44State();
+}
+
+class _PassengerAddBalanceBase44State extends State<PassengerAddBalanceBase44> {
+  final amountController = TextEditingController(text: '50');
+  String paymentMethod = 'pix';
+
+  @override
+  void dispose() {
+    amountController.dispose();
+    super.dispose();
+  }
+
+  void chooseAmount(int amount) {
+    setState(() => amountController.text = amount.toString());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final value =
+        double.tryParse(amountController.text.replaceAll(',', '.')) ?? 0;
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        bottom: true,
+        child: PassengerPageFrame(
+          title: 'Adicionar saldo',
+          showBackButton: true,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(bottom: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF6F8F7),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: const Color(0xFFE4EBE7)),
+                  ),
+                  child: Column(
+                    children: [
+                      const Text(
+                        'VALOR DA RECARGA',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.2,
+                          color: Colors.black54,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          const Padding(
+                            padding: EdgeInsets.only(bottom: 4),
+                            child: Text(
+                              'R\$',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.black54,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          SizedBox(
+                            width: 132,
+                            child: TextField(
+                              controller: amountController,
+                              textAlign: TextAlign.center,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
+                              onChanged: (_) => setState(() {}),
+                              decoration: const InputDecoration(
+                                isDense: true,
+                                border: InputBorder.none,
+                                hintText: '0,00',
+                              ),
+                              style: const TextStyle(
+                                fontSize: 34,
+                                height: 1,
+                                fontWeight: FontWeight.w600,
+                                color: darkGreen,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Saldo disponível: R\$ 86,40',
+                        style: TextStyle(fontSize: 11.5, color: Colors.black54),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [20, 50, 100, 200].map((amount) {
+                    final active = amountController.text == amount.toString();
+                    return Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.only(right: amount == 200 ? 0 : 8),
+                        child: OutlinedButton(
+                          onPressed: () => chooseAmount(amount),
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
+                            foregroundColor: darkGreen,
+                            backgroundColor: active
+                                ? const Color(0xFFE2F7EE)
+                                : Colors.white,
+                            side: BorderSide(
+                              color: active ? green : const Color(0xFFD9E2DD),
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                          ),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('R\$ $amount'),
+                          ),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'FORMA DE PAGAMENTO',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.2,
+                    color: Colors.black54,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                _base44PaymentOption(
+                  id: 'pix',
+                  label: 'Pix',
+                  detail: 'Aprovação imediata',
+                  icon: Icons.pix_outlined,
+                ),
+                _base44PaymentOption(
+                  id: 'debito',
+                  label: 'Cartão de débito',
+                  detail: 'Visa •••• 4417',
+                  icon: Icons.credit_card_outlined,
+                ),
+                _base44PaymentOption(
+                  id: 'credito',
+                  label: 'Cartão de crédito',
+                  detail: 'Mastercard •••• 8820',
+                  icon: Icons.credit_card_outlined,
+                ),
+                const SizedBox(height: 14),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 13,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEAF8F1),
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: const Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.lock_outline, size: 17, color: darkGreen),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'Pagamento seguro. Seus dados são criptografados e o saldo entra na carteira assim que o pagamento for confirmado.',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            height: 1.35,
+                            color: darkGreen,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: value <= 0
+                        ? null
+                        : () {
+                            if (paymentMethod == 'pix') {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => PassengerPixQr(
+                                    amount: amountController.text,
+                                  ),
+                                ),
+                              );
+                            } else {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      const PassengerPaymentMethods(),
+                                ),
+                              );
+                            }
+                          },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: green,
+                      foregroundColor: darkGreen,
+                      minimumSize: const Size.fromHeight(50),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                    ),
+                    child: const Text(
+                      'Continuar',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _base44PaymentOption({
+    required String id,
+    required String label,
+    required String detail,
+    required IconData icon,
+  }) {
+    final active = paymentMethod == id;
+    return InkWell(
+      onTap: () => setState(() => paymentMethod = id),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: const BoxDecoration(
+          border: Border(bottom: BorderSide(color: Color(0xFFE4EBE7))),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 32,
+              height: 32,
+              decoration: const BoxDecoration(
+                color: Color(0xFFEAF8F1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 16, color: darkGreen),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: const TextStyle(fontSize: 13, color: darkGreen),
+                  ),
+                  Text(
+                    detail,
+                    style: const TextStyle(fontSize: 11, color: Colors.black54),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              width: 18,
+              height: 18,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: active ? green : Colors.transparent,
+                border: Border.all(
+                  color: active ? green : const Color(0xFFD9E2DD),
+                ),
+              ),
+              child: active
+                  ? const Icon(Icons.check, size: 12, color: darkGreen)
+                  : null,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class PassengerAddBalance extends StatefulWidget {
