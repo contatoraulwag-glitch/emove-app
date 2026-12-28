@@ -5228,6 +5228,8 @@ class _PassengerInboxState extends State<PassengerInbox> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
         children: [
+          const _InboxAdBanner(),
+          const SizedBox(height: 10),
           _InboxTabs(
             tab: tab,
             onChanged: (value) => setState(() => tab = value),
@@ -5293,6 +5295,41 @@ class _PassengerInboxState extends State<PassengerInbox> {
       ),
     );
   }
+}
+
+class _InboxAdBanner extends StatelessWidget {
+  const _InboxAdBanner();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 54,
+    padding: const EdgeInsets.symmetric(horizontal: 14),
+    decoration: BoxDecoration(
+      color: const Color(0xFFEAF5F0),
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: const Color(0xFFD5E9DF)),
+    ),
+    child: const Row(
+      children: [
+        Icon(Icons.campaign_outlined, size: 20, color: darkGreen),
+        SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            'Espaço publicitário',
+            style: TextStyle(
+              color: darkGreen,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        Text(
+          'Banner reservado para parceiros eMove',
+          style: TextStyle(color: Color(0xFF60756C), fontSize: 9.5),
+        ),
+      ],
+    ),
+  );
 }
 
 class _InboxTabs extends StatelessWidget {
