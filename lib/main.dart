@@ -1743,8 +1743,8 @@ class _PassengerShellState extends State<PassengerShell> {
 
   static const pages = [
     PassengerHome(),
-    PassengerTrips(),
-    PassengerWallet(),
+    PassengerTripsBase44(),
+    PassengerWalletBase44(),
     PassengerInbox(),
   ];
 
@@ -2419,7 +2419,7 @@ class _ProfilePanel extends StatelessWidget {
                       context,
                       Icons.directions_car_outlined,
                       'Minhas viagens',
-                      const PassengerTrips(),
+                      const PassengerTripsBase44(),
                     ),
                     _menuItem(
                       context,
@@ -5516,6 +5516,89 @@ class PassengerMessageDetail extends StatelessWidget {
       ),
     ),
   );
+}
+
+class PassengerTripsBase44 extends StatelessWidget {
+  const PassengerTripsBase44({super.key});
+
+  @override
+  Widget build(BuildContext context) => PassengerPageFrame(
+    title: 'Minhas viagens',
+    showBackButton: true,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Viagens recentes', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1.1, color: Colors.black54)),
+        const SizedBox(height: 6),
+        _Base44TripRow(origin: 'Casa', destination: 'Shopping Ibirapuera', date: '24/12/2026 · 19:42', status: 'Concluída', statusColor: green, statusIcon: Icons.check_circle),
+        _Base44TripRow(origin: 'Trabalho', destination: 'Aeroporto de Congonhas', date: '23/12/2026 · 08:15', status: 'Cancelada', statusColor: Colors.redAccent, statusIcon: Icons.cancel),
+        _Base44TripRow(origin: 'Av. Faria Lima, 2231', destination: 'Casa', date: '22/12/2026 · 18:07', status: 'Em andamento', statusColor: Colors.orange, statusIcon: Icons.schedule),
+        _Base44TripRow(origin: 'Casa', destination: 'Parque Ibirapuera', date: '20/12/2026 · 10:26', status: 'Concluída', statusColor: green, statusIcon: Icons.check_circle),
+        _Base44TripRow(origin: 'Shopping Morumbi', destination: 'Trabalho', date: '18/12/2026 · 07:51', status: 'Concluída', statusColor: green, statusIcon: Icons.check_circle),
+      ],
+    ),
+  );
+}
+
+class _Base44TripRow extends StatelessWidget {
+  final String origin;
+  final String destination;
+  final String date;
+  final String status;
+  final Color statusColor;
+  final IconData statusIcon;
+  const _Base44TripRow({required this.origin, required this.destination, required this.date, required this.status, required this.statusColor, required this.statusIcon});
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: () {},
+    child: Container(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Color(0xFFE3EAE6)))),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.directions_car_outlined, size: 19, color: darkGreen)),
+          const SizedBox(width: 12),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('$origin  →  $destination', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: darkGreen)), const SizedBox(height: 4), Text(date, style: const TextStyle(fontSize: 11, color: Colors.black54)), const SizedBox(height: 6), Row(children: [Icon(statusIcon, size: 15, color: statusColor), const SizedBox(width: 5), Text(status, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: statusColor))])])),
+        ],
+      ),
+    ),
+  );
+}
+
+class PassengerWalletBase44 extends StatelessWidget {
+  const PassengerWalletBase44({super.key});
+
+  @override
+  Widget build(BuildContext context) => PassengerPageFrame(
+    title: 'Carteira',
+    showBackButton: false,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(color: darkGreen, borderRadius: BorderRadius.circular(24)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('SALDO EMOVE', style: TextStyle(fontSize: 11, letterSpacing: 1.2, color: Colors.white60)), const SizedBox(height: 7), const Text('R\$ 100,00', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w600, color: Colors.white)), const SizedBox(height: 16), ElevatedButton.icon(onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerAddBalanceBase44())), icon: const Icon(Icons.add, size: 17), label: const Text('Adicionar saldo'), style: ElevatedButton.styleFrom(backgroundColor: green, foregroundColor: darkGreen, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22))))]),
+        ),
+        const SizedBox(height: 20),
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('Formas de pagamento', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: darkGreen)), TextButton(onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerPaymentMethods())), child: const Text('Gerenciar'))]),
+        _walletRow(context, Icons.credit_card_outlined, 'Visa •••• 4417', 'Cartão de débito'),
+        _walletRow(context, Icons.credit_card_outlined, 'Mastercard •••• 8820', 'Cartão de crédito'),
+        const SizedBox(height: 14),
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [const Text('Últimas transações', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: darkGreen)), TextButton(onPressed: () {}, child: const Text('Ver todas'))]),
+        _walletTransaction(Icons.directions_car_outlined, 'Viagem', '24/12/2026 · R\$ 18,90', green),
+        _walletTransaction(Icons.add_circle_outline, 'Recarga de saldo', '23/12/2026 · + R\$ 100,00', const Color(0xFF1789D5)),
+        _walletTransaction(Icons.directions_car_outlined, 'Viagem', '22/12/2026 · R\$ 24,50', Colors.orange),
+      ],
+    ),
+  );
+
+  Widget _walletRow(BuildContext context, IconData icon, String title, String subtitle) => InkWell(onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PassengerPaymentMethods())), child: Container(padding: const EdgeInsets.symmetric(vertical: 12), decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Color(0xFFE3EAE6)))), child: Row(children: [const CircleAvatar(radius: 18, backgroundColor: Color(0xFFE7F8EC), child: Icon(Icons.credit_card_outlined, size: 17, color: darkGreen)), const SizedBox(width: 10), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: darkGreen)), Text(subtitle, style: const TextStyle(fontSize: 11, color: Colors.black54))])), const Icon(Icons.chevron_right, size: 17, color: Colors.black38)]));
+
+  Widget _walletTransaction(IconData icon, String title, String subtitle, Color color) => Container(padding: const EdgeInsets.symmetric(vertical: 12), decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Color(0xFFE3EAE6)))), child: Row(children: [Icon(icon, size: 19, color: color), const SizedBox(width: 10), Expanded(child: Text(title, style: const TextStyle(fontSize: 13, color: darkGreen))), Text(subtitle, style: const TextStyle(fontSize: 11, color: Colors.black54))]));
 }
 
 class PassengerTrips extends StatelessWidget {
