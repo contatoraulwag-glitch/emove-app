@@ -4781,168 +4781,120 @@ class _PassengerInboxState extends State<PassengerInbox> {
   final messages = const [
     (
       'texto',
-      'Mensagem do eMove',
-      'Seu cadastro está quase completo. Confira as novidades na sua conta.',
+      'Seu reembolso foi processado',
+      'Olá, Ana. O reembolso de R\$ 8,90 da corrida foi confirmado.',
+      'Suporte eMove',
+      '26/12/2026 · 10:24',
       Icons.mail_outline,
+      true,
+    ),
+    (
+      'texto',
+      'Novo acesso à sua conta',
+      'Identificamos um novo acesso à sua conta pelo aparelho atual.',
+      'Segurança eMove',
+      '25/12/2026 · 21:05',
+      Icons.mail_outline,
+      true,
+    ),
+    (
+      'texto',
+      'Mensagem do motorista',
+      'Estou chegando na portaria do prédio. Pode me aguardar?',
+      'Carlos M.',
+      '24/12/2026 · 19:31',
+      Icons.mail_outline,
+      true,
     ),
     (
       'notificacao',
-      'Sua corrida foi aceita',
-      'Seu motorista está a caminho.',
+      'Corrida concluída',
+      'Você chegou ao Shopping Ibirapuera. Total da corrida: R\$ 18,90.',
+      'Corrida',
+      '24/12/2026 · 19:42',
       Icons.directions_car_outlined,
+      false,
     ),
     (
       'notificacao',
-      'Pagamento confirmado',
-      'Sua corrida foi paga com sucesso.',
+      'Motorista a caminho',
+      'Carlos M. está a 4 minutos do ponto de embarque.',
+      'Corrida',
+      '24/12/2026 · 19:16',
+      Icons.directions_car_outlined,
+      false,
+    ),
+    (
+      'notificacao',
+      'Saldo adicionado',
+      'Recarga de R\$ 100,00 confirmada via Pix.',
+      'Carteira',
+      '23/12/2026 · 14:08',
       Icons.account_balance_wallet_outlined,
-    ),
-    (
-      'oferta',
-      'Oferta e novidade',
-      'Ganhe benefícios nas próximas viagens.',
-      Icons.local_offer_outlined,
-    ),
-    (
-      'notificacao',
-      'Dica de segurança',
-      'Confirme os dados do motorista antes de embarcar.',
-      Icons.shield_outlined,
+      false,
     ),
   ];
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: Colors.white,
-    appBar: AppBar(
-      backgroundColor: Colors.white,
-      foregroundColor: darkGreen,
-      title: const Text('Caixa de entrada'),
-      actions: [
-        IconButton(
-          tooltip: 'Mais ações',
-          onPressed: _showActions,
-          icon: const Icon(Icons.more_vert),
+  Widget build(BuildContext context) {
+    final visible = messages.where((message) {
+      if (tab == 1) return message.$1 == 'texto';
+      if (tab == 2) return message.$1 != 'texto';
+      return true;
+    }).toList();
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF3F7F5),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFF3F7F5),
+        foregroundColor: darkGreen,
+        elevation: 0,
+        titleSpacing: 0,
+        title: const Text(
+          'Caixa de entrada',
+          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
         ),
-      ],
-    ),
-    body: ListView(
-      padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
-      children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              for (final entry in const [
-                (0, 'Todas', false),
-                (1, 'Cx de entrada', true),
-                (2, 'Notificações', false),
-              ])
-                Padding(
-                  padding: const EdgeInsets.only(right: 4),
-                  child: Material(
-                    color: tab == entry.$1
-                        ? green.withValues(alpha: .18)
-                        : Colors.transparent,
-                    borderRadius: BorderRadius.circular(20),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(20),
-                      onTap: () => setState(() => tab = entry.$1),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(entry.$2, maxLines: 1),
-                            if (entry.$3) ...[
-                              const SizedBox(width: 6),
-                              Container(
-                                width: 22,
-                                height: 22,
-                                alignment: Alignment.center,
-                                decoration: const BoxDecoration(
-                                  color: Colors.orange,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Text(
-                                  '9',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        for (var i = 0; i < messages.length; i++)
-          if (tab == 0 ||
-              (tab == 1 && messages[i].$1 == 'texto') ||
-              (tab == 2 && messages[i].$1 != 'texto'))
-            Column(
-              children: [
-                SizedBox(
-                  height: 76,
-                  child: InkWell(
-                    onTap: () => _openMessage(messages[i].$2, messages[i].$3),
-                    child: Row(
-                      children: [
-                        Icon(messages[i].$4, color: green, size: 24),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                messages[i].$2,
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 3),
-                              Text(
-                                messages[i].$3,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        const Text(
-                          'Agora',
-                          style: TextStyle(fontSize: 12, color: Colors.black54),
-                        ),
-                        const SizedBox(width: 5),
-                        const Icon(
-                          Icons.chevron_right,
-                          color: darkGreen,
-                          size: 20,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const Divider(height: 1),
-              ],
+        actions: [
+          Container(
+            margin: const EdgeInsets.only(right: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: const Color(0xFFE2F7EE),
+              borderRadius: BorderRadius.circular(20),
             ),
-      ],
-    ),
-  );
+            child: const Text(
+              '3 não lidas',
+              style: TextStyle(
+                color: darkGreen,
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+        children: [
+          _InboxTabs(tab: tab, onChanged: (value) => setState(() => tab = value)),
+          const SizedBox(height: 8),
+          for (final message in visible) ...[
+            _InboxMessageRow(
+              icon: message.$6,
+              title: message.$2,
+              preview: message.$3,
+              sender: message.$4,
+              timestamp: message.$5,
+              unread: message.$7,
+              onTap: () => _openMessage(message.$2, message.$3),
+              onMenu: () => _showActions(),
+            ),
+            const Divider(height: 1, indent: 42, endIndent: 2),
+          ],
+        ],
+      ),
+    );
+  }
 
   void _showActions() {
     showModalBottomSheet<void>(
@@ -4987,6 +4939,162 @@ class _PassengerInboxState extends State<PassengerInbox> {
     );
   }
 }
+
+class _InboxTabs extends StatelessWidget {
+  final int tab;
+  final ValueChanged<int> onChanged;
+  const _InboxTabs({required this.tab, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 42,
+    padding: const EdgeInsets.all(3),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(22),
+    ),
+    child: Row(
+      children: [
+        _tab(0, 'Todas'),
+        _tab(1, 'Cx de entrada'),
+        _tab(2, 'Notificações'),
+      ],
+    ),
+  );
+
+  Widget _tab(int value, String label) => Expanded(
+    child: GestureDetector(
+      onTap: () => onChanged(value),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: tab == value ? const Color(0xFFF7FAF8) : Colors.transparent,
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 10,
+            color: tab == value ? darkGreen : const Color(0xFF53635D),
+            fontWeight: tab == value ? FontWeight.w700 : FontWeight.w500,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _InboxMessageRow extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String preview;
+  final String sender;
+  final String timestamp;
+  final bool unread;
+  final VoidCallback onTap;
+  final VoidCallback onMenu;
+  const _InboxMessageRow({
+    required this.icon,
+    required this.title,
+    required this.preview,
+    required this.sender,
+    required this.timestamp,
+    required this.unread,
+    required this.onTap,
+    required this.onMenu,
+  });
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 72,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SizedBox(
+            width: 34,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: 28,
+                  height: 28,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFE3F8EF),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, size: 16, color: darkGreen),
+                ),
+                if (unread)
+                  Positioned(
+                    right: 1,
+                    top: -1,
+                    child: Container(
+                      width: 7,
+                      height: 7,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF18C98B),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: darkGreen,
+                    fontWeight: unread ? FontWeight.w800 : FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  preview,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 10, color: Color(0xFF65736D)),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '$sender · $timestamp',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 8.5, color: Color(0xFF89938F)),
+                ),
+              ],
+            ),
+          ),
+          PopupMenuButton<String>(
+            padding: EdgeInsets.zero,
+            iconSize: 18,
+            onSelected: (_) => onMenu(),
+            itemBuilder: (context) => const [
+              PopupMenuItem(value: 'read', child: Text('Marcar como lida')),
+              PopupMenuItem(value: 'save', child: Text('Salvar')),
+              PopupMenuItem(value: 'archive', child: Text('Arquivar')),
+              PopupMenuItem(value: 'delete', child: Text('Excluir')),
+            ],
+            child: const Icon(Icons.more_horiz, size: 18, color: darkGreen),
+          ),
+        ],
+      ),
+    ),
+  );
 
 class PassengerMessageDetail extends StatelessWidget {
   final String title;
