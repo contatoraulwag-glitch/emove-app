@@ -7684,25 +7684,49 @@ class PassengerAbout extends StatelessWidget {
     title: 'Sobre o eMove',
     subtitle: 'Informações do aplicativo',
     children: [
-      const Center(
-        child: Text(
-          'eMove',
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.w700,
-            color: darkGreen,
-          ),
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: const Color(0xFFE3EAE6)),
+        ),
+        child: Column(
+          children: [
+            Image.asset(
+              'assets/logo_oficial_transparente.png',
+              width: 112,
+              height: 42,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'VERSÃO 1.0.0',
+              style: TextStyle(
+                fontSize: 11,
+                letterSpacing: 1.6,
+                color: Colors.black54,
+              ),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'Mobilidade inteligente na nossa cidade. O eMove conecta passageiros e motoristas parceiros em Tangará da Serra.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.45,
+                color: Colors.black54,
+              ),
+            ),
+          ],
         ),
       ),
-      const SizedBox(height: 12),
-      const Center(
-        child: Text('Versão 1.0.0', style: TextStyle(color: Colors.black54)),
-      ),
-      const SizedBox(height: 20),
+      const SizedBox(height: 16),
       SecurityTile(
         icon: Icons.description_outlined,
         title: 'Termos de uso',
-        subtitle: 'Leia os termos do eMove',
+        subtitle: 'Regras do uso do aplicativo',
         onTap: () => Navigator.of(
           context,
         ).push(MaterialPageRoute(builder: (_) => const PassengerTerms())),
@@ -7710,10 +7734,18 @@ class PassengerAbout extends StatelessWidget {
       SecurityTile(
         icon: Icons.privacy_tip_outlined,
         title: 'Política de privacidade',
-        subtitle: 'Saiba como cuidamos dos seus dados',
+        subtitle: 'Atualizada em 01/01/2027',
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => const PassengerPrivacyPolicy()),
         ),
+      ),
+      SecurityTile(
+        icon: Icons.headphones_outlined,
+        title: 'Suporte',
+        subtitle: 'WhatsApp e e-mail',
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const PassengerSupport())),
       ),
     ],
   );
@@ -8638,27 +8670,123 @@ class PassengerDevices extends StatelessWidget {
       ),
       const SizedBox(height: 18),
       const Text(
-        'Dispositivos conectados',
+        'DISPOSITIVO ATIVO',
         style: TextStyle(
-          color: darkGreen,
-          fontSize: 18,
+          fontSize: 11,
           fontWeight: FontWeight.w700,
+          letterSpacing: 1.2,
+          color: Colors.black54,
         ),
       ),
-      const SizedBox(height: 8),
-      PassengerListTile(
-        icon: Icons.phone_android_outlined,
-        title: 'Samsung Galaxy',
-        subtitle: 'Este dispositivo',
-        bordered: false,
-        iconColor: green,
+      const SizedBox(height: 6),
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: const Color(0xFFE3EAE6)),
+        ),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                const CircleAvatar(
+                  radius: 20,
+                  backgroundColor: Color(0xFFE7F8EC),
+                  child: Icon(
+                    Icons.phone_android_outlined,
+                    color: darkGreen,
+                    size: 19,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Samsung Galaxy',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: darkGreen,
+                        ),
+                      ),
+                      SizedBox(height: 3),
+                      Text(
+                        'este dispositivo · Android 14',
+                        style: TextStyle(fontSize: 11, color: Colors.black54),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: green,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Text(
+                    'Atual',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      color: darkGreen,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const Divider(height: 26),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Tangará da Serra — MT',
+                  style: TextStyle(fontSize: 11.5, color: Colors.black54),
+                ),
+                Text(
+                  'Último acesso hoje, 14:18',
+                  style: TextStyle(fontSize: 11.5, color: Colors.black54),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
-      const SizedBox(height: 18),
-      const Center(
-        child: Text(
-          'Nenhum outro dispositivo conectado',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.black54, fontSize: 14),
+      const SizedBox(height: 16),
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+        decoration: BoxDecoration(
+          border: Border.all(color: const Color(0xFFE3EAE6)),
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: const Column(
+          children: [
+            Text(
+              'Nenhum outro dispositivo conectado',
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+                color: darkGreen,
+              ),
+            ),
+            SizedBox(height: 5),
+            Text(
+              'Quando você entrar em outro aparelho, ele aparecerá aqui para você acompanhar.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 11.5,
+                height: 1.4,
+                color: Colors.black54,
+              ),
+            ),
+          ],
         ),
       ),
     ],
