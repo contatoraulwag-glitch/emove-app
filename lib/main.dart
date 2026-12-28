@@ -2254,35 +2254,198 @@ class _ProfilePanel extends StatelessWidget {
   Widget build(BuildContext context) => Align(
     alignment: Alignment.centerLeft,
     child: FractionallySizedBox(
-      // O painel ocupa toda a largura ao abrir, mantendo a animação lateral.
-      widthFactor: 1,
-      heightFactor: 1,
+      widthFactor: .86,
       child: Material(
-        color: Theme.of(context).scaffoldBackgroundColor,
-        borderRadius: BorderRadius.zero,
+        color: Colors.white,
+        borderRadius: const BorderRadius.horizontal(right: Radius.circular(28)),
         clipBehavior: Clip.antiAlias,
         child: SafeArea(
           top: true,
           bottom: true,
-          child: Stack(
+          child: Column(
             children: [
-              const PassengerProfile(),
-              Positioned(
-                top: 8,
-                right: 12,
-                child: Material(
-                  color: Colors.white,
-                  shape: const CircleBorder(),
-                  child: IconButton(
-                    tooltip: 'Fechar perfil',
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close, color: darkGreen),
+              Container(
+                width: double.infinity,
+                color: darkGreen,
+                padding: const EdgeInsets.fromLTRB(20, 14, 12, 20),
+                child: ValueListenableBuilder<String?>(
+                  valueListenable: profileImagePath,
+                  builder: (context, path, _) => Row(
+                    children: [
+                      _ProfileNavIcon(path: path, selected: true),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Rafael',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                              ),
+                            ),
+                            SizedBox(height: 3),
+                            Text(
+                              'rafael@email.com',
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                color: Colors.white70,
+                              ),
+                            ),
+                            Text(
+                              '(65) 99999-0000',
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                color: Colors.white54,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Fechar menu',
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: const Icon(Icons.close, color: Colors.white),
+                      ),
+                    ],
                   ),
+                ),
+              ),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
+                  children: [
+                    _menuItem(
+                      context,
+                      Icons.directions_car_outlined,
+                      'Minhas viagens',
+                      const PassengerTrips(),
+                    ),
+                    _menuItem(
+                      context,
+                      Icons.person_outline,
+                      'Dados pessoais',
+                      const PassengerPersonalData(),
+                    ),
+                    _menuItem(
+                      context,
+                      Icons.verified_user_outlined,
+                      'Segurança',
+                      const PassengerSecurity(),
+                    ),
+                    _menuItem(
+                      context,
+                      Icons.shield_outlined,
+                      'Privacidade',
+                      const PassengerPrivacy(),
+                    ),
+                    _menuItem(
+                      context,
+                      Icons.palette_outlined,
+                      'Personalização da interface',
+                      const PassengerAppPreferences(),
+                    ),
+                    _menuItem(
+                      context,
+                      Icons.help_outline,
+                      'Ajuda',
+                      const PassengerSupport(),
+                    ),
+                    _menuItem(
+                      context,
+                      Icons.info_outline,
+                      'Sobre o eMove',
+                      const PassengerAbout(),
+                    ),
+                    _menuItem(
+                      context,
+                      Icons.settings_outlined,
+                      'Configurações',
+                      const PassengerSettings(),
+                    ),
+                    const SizedBox(height: 4),
+                    InkWell(
+                      onTap: () {
+                        Navigator.of(context).pop();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Sessão encerrada.')),
+                        );
+                      },
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 14),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.logout,
+                              size: 18,
+                              color: Colors.redAccent,
+                            ),
+                            SizedBox(width: 12),
+                            Text(
+                              'Sair',
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.redAccent,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.only(top: 8, bottom: 16),
+                      child: Text(
+                        'eMove · versão 1.0.0 · Tangará da Serra — MT',
+                        style: TextStyle(fontSize: 10.5, color: Colors.black45),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
         ),
+      ),
+    ),
+  );
+
+  Widget _menuItem(
+    BuildContext context,
+    IconData icon,
+    String label,
+    Widget page,
+  ) => InkWell(
+    onTap: () {
+      Navigator.of(context).pop();
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+    },
+    child: Container(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: Color(0xFFE3EAE6))),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: green),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              label,
+              style: const TextStyle(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w500,
+                color: darkGreen,
+              ),
+            ),
+          ),
+          const Icon(Icons.chevron_right, size: 17, color: Colors.black38),
+        ],
       ),
     ),
   );
