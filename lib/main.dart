@@ -3313,8 +3313,8 @@ class WaitingDriverScreen extends StatelessWidget {
                               color: Colors.black54,
                             ),
                           ),
-                          Text(
-                            ride.origin,
+                          const Text(
+                            'Sua localização atual',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -3332,8 +3332,8 @@ class WaitingDriverScreen extends StatelessWidget {
                               color: Colors.black54,
                             ),
                           ),
-                          Text(
-                            ride.destination,
+                          const Text(
+                            'Shopping Ibirapuera',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
