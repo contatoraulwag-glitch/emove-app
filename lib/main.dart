@@ -4876,7 +4876,10 @@ class _PassengerInboxState extends State<PassengerInbox> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
         children: [
-          _InboxTabs(tab: tab, onChanged: (value) => setState(() => tab = value)),
+          _InboxTabs(
+            tab: tab,
+            onChanged: (value) => setState(() => tab = value),
+          ),
           const SizedBox(height: 8),
           for (final message in visible) ...[
             _InboxMessageRow(
@@ -5067,14 +5070,20 @@ class _InboxMessageRow extends StatelessWidget {
                   preview,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 10, color: Color(0xFF65736D)),
+                  style: const TextStyle(
+                    fontSize: 10,
+                    color: Color(0xFF65736D),
+                  ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   '$sender · $timestamp',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 8.5, color: Color(0xFF89938F)),
+                  style: const TextStyle(
+                    fontSize: 8.5,
+                    color: Color(0xFF89938F),
+                  ),
                 ),
               ],
             ),
@@ -5095,6 +5104,7 @@ class _InboxMessageRow extends StatelessWidget {
       ),
     ),
   );
+}
 
 class PassengerMessageDetail extends StatelessWidget {
   final String title;
