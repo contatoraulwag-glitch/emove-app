@@ -380,7 +380,7 @@ class CityWelcomeScreen extends StatelessWidget {
                                     context,
                                     MaterialPageRoute(
                                       builder: (_) =>
-                                          const RegistrationScreen(),
+                                          const RegistrationScreenBase44(),
                                     ),
                                   ),
                                   style: FilledButton.styleFrom(
@@ -627,7 +627,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen>
                           onPressed: () => Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => const RegistrationScreen(),
+                              builder: (_) => const RegistrationScreenBase44(),
                             ),
                           ),
                           icon: const Icon(Icons.person_add_alt_1),
@@ -678,6 +678,331 @@ class _CreateAccountScreenState extends State<CreateAccountScreen>
           );
         },
       ),
+    ),
+  );
+}
+
+class RegistrationScreenBase44 extends StatefulWidget {
+  const RegistrationScreenBase44({super.key});
+
+  @override
+  State<RegistrationScreenBase44> createState() =>
+      _RegistrationScreenBase44State();
+}
+
+class _RegistrationScreenBase44State extends State<RegistrationScreenBase44> {
+  final name = TextEditingController();
+  final phone = TextEditingController();
+  final email = TextEditingController();
+  final password = TextEditingController();
+  final confirm = TextEditingController();
+  bool attempted = false;
+  bool obscurePassword = true;
+  bool obscureConfirm = true;
+
+  @override
+  void dispose() {
+    name.dispose();
+    phone.dispose();
+    email.dispose();
+    password.dispose();
+    confirm.dispose();
+    super.dispose();
+  }
+
+  void submit() {
+    setState(() => attempted = true);
+    final valid =
+        name.text.trim().isNotEmpty &&
+        phone.text.trim().isNotEmpty &&
+        RegExp(r'^\S+@\S+\.\S+$').hasMatch(email.text.trim()) &&
+        password.text.length >= 6 &&
+        confirm.text == password.text;
+    if (valid || kDebugMode) {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => PhoneVerificationScreen(phone: phone.text.trim()),
+        ),
+      );
+    }
+  }
+
+  void openHome() {
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const PassengerShell()),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: const Color(0xFFF4F7F5),
+    appBar: AppBar(
+      backgroundColor: const Color(0xFFF4F7F5),
+      foregroundColor: darkGreen,
+      elevation: 0,
+      title: const Text('Criar sua conta'),
+    ),
+    body: SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text(
+              'Menos espera para sair. Leva menos de um minuto.',
+              style: TextStyle(
+                color: Colors.black54,
+                fontSize: 12.5,
+                height: 1.35,
+              ),
+            ),
+            const SizedBox(height: 8),
+            _RegistrationField(
+              label: 'Nome completo',
+              controller: name,
+              hintText: 'Como no seu documento',
+              errorText: attempted && name.text.trim().isEmpty
+                  ? 'Campo obrigatório'
+                  : null,
+              onChanged: (_) => setState(() {}),
+            ),
+            _RegistrationField(
+              label: 'Telefone',
+              controller: phone,
+              hintText: '(65) 99999-0000',
+              keyboardType: TextInputType.phone,
+              errorText: attempted && phone.text.trim().isEmpty
+                  ? 'Campo obrigatório'
+                  : null,
+              onChanged: (_) => setState(() {}),
+            ),
+            _RegistrationField(
+              label: 'E-mail',
+              controller: email,
+              hintText: 'voce@email.com',
+              keyboardType: TextInputType.emailAddress,
+              errorText:
+                  attempted &&
+                      email.text.trim().isNotEmpty &&
+                      !RegExp(r'^\S+@\S+\.\S+$').hasMatch(email.text.trim())
+                  ? 'Informe um e-mail válido'
+                  : attempted && email.text.trim().isEmpty
+                  ? 'Campo obrigatório'
+                  : null,
+              onChanged: (_) => setState(() {}),
+            ),
+            _RegistrationField(
+              label: 'Senha',
+              controller: password,
+              hintText: 'Mínimo de 6 caracteres',
+              obscureText: obscurePassword,
+              suffixIcon: IconButton(
+                onPressed: () =>
+                    setState(() => obscurePassword = !obscurePassword),
+                icon: Icon(
+                  obscurePassword
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
+                ),
+              ),
+              errorText: attempted && password.text.length < 6
+                  ? password.text.isEmpty
+                        ? 'Campo obrigatório'
+                        : 'Mínimo de 6 caracteres'
+                  : null,
+              onChanged: (_) => setState(() {}),
+            ),
+            _RegistrationField(
+              label: 'Confirmação de senha',
+              controller: confirm,
+              hintText: 'Repita a senha',
+              obscureText: obscureConfirm,
+              suffixIcon: IconButton(
+                onPressed: () =>
+                    setState(() => obscureConfirm = !obscureConfirm),
+                icon: Icon(
+                  obscureConfirm
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
+                ),
+              ),
+              errorText: attempted && confirm.text != password.text
+                  ? confirm.text.isEmpty
+                        ? 'Campo obrigatório'
+                        : 'As senhas não coincidem'
+                  : null,
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              height: 48,
+              child: FilledButton(
+                onPressed: submit,
+                style: FilledButton.styleFrom(
+                  backgroundColor: green,
+                  foregroundColor: darkGreen,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: const Text(
+                  'Continuar',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              height: 48,
+              child: OutlinedButton.icon(
+                onPressed: openHome,
+                icon: const Text(
+                  'G',
+                  style: TextStyle(
+                    color: Color(0xFF4285F4),
+                    fontWeight: FontWeight.w800,
+                    fontSize: 18,
+                  ),
+                ),
+                label: const Text(
+                  'Continuar com Google',
+                  style: TextStyle(
+                    color: Colors.black87,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  side: const BorderSide(color: Color(0xFFDDE8E2)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Center(
+              child: Text.rich(
+                TextSpan(
+                  text: 'Ao continuar você concorda com os ',
+                  style: const TextStyle(
+                    color: Colors.black54,
+                    fontSize: 11,
+                    height: 1.35,
+                  ),
+                  children: [
+                    TextSpan(
+                      text: 'Termos de uso',
+                      style: const TextStyle(
+                        color: darkGreen,
+                        fontWeight: FontWeight.w600,
+                        decoration: TextDecoration.underline,
+                        decorationColor: green,
+                      ),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const PassengerTerms(),
+                          ),
+                        ),
+                    ),
+                    const TextSpan(text: ' e a '),
+                    TextSpan(
+                      text: 'Política de privacidade',
+                      style: const TextStyle(
+                        color: darkGreen,
+                        fontWeight: FontWeight.w600,
+                        decoration: TextDecoration.underline,
+                        decorationColor: green,
+                      ),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const PassengerPrivacyPolicy(),
+                          ),
+                        ),
+                    ),
+                    const TextSpan(text: '.'),
+                  ],
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _RegistrationField extends StatelessWidget {
+  const _RegistrationField({
+    required this.label,
+    required this.controller,
+    required this.hintText,
+    required this.onChanged,
+    this.keyboardType,
+    this.obscureText = false,
+    this.suffixIcon,
+    this.errorText,
+  });
+
+  final String label;
+  final TextEditingController controller;
+  final String hintText;
+  final ValueChanged<String> onChanged;
+  final TextInputType? keyboardType;
+  final bool obscureText;
+  final Widget? suffixIcon;
+  final String? errorText;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 7),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            color: darkGreen,
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        const SizedBox(height: 5),
+        TextField(
+          controller: controller,
+          keyboardType: keyboardType,
+          obscureText: obscureText,
+          onChanged: onChanged,
+          decoration: InputDecoration(
+            hintText: hintText,
+            errorText: errorText,
+            suffixIcon: suffixIcon,
+            filled: true,
+            fillColor: Colors.white,
+            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 14,
+              vertical: 13,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: const BorderSide(color: Color(0xFFDDE8E2)),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: const BorderSide(color: Color(0xFFDDE8E2)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: const BorderSide(color: green, width: 1.4),
+            ),
+          ),
+        ),
+      ],
     ),
   );
 }
@@ -1134,7 +1459,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         GestureDetector(
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute(
-                              builder: (_) => const RegistrationScreen(),
+                              builder: (_) => const RegistrationScreenBase44(),
                             ),
                           ),
                           child: const Text(
