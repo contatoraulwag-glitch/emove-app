@@ -1741,7 +1741,12 @@ class PassengerShell extends StatefulWidget {
 class _PassengerShellState extends State<PassengerShell> {
   late int index = widget.initialIndex;
 
-  static const pages = [PassengerHome(), PassengerWallet(), PassengerInbox()];
+  static const pages = [
+    PassengerHome(),
+    PassengerTrips(),
+    PassengerWallet(),
+    PassengerInbox(),
+  ];
 
   @override
   void initState() {
@@ -1784,29 +1789,119 @@ class _PassengerShellState extends State<PassengerShell> {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: IndexedStack(index: index, children: pages),
-    bottomNavigationBar: NavigationBar(
+    bottomNavigationBar: _PassengerBottomNav(
       selectedIndex: index,
-      onDestinationSelected: (value) => setState(() => index = value),
-      indicatorColor: green.withValues(alpha: .14),
-      destinations: [
-        NavigationDestination(
-          icon: Icon(Icons.home_outlined),
-          selectedIcon: Icon(Icons.home),
-          label: 'Início',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.account_balance_wallet_outlined),
-          selectedIcon: Icon(Icons.account_balance_wallet),
-          label: 'Carteira',
-        ),
-        NavigationDestination(
-          icon: const Icon(Icons.notifications_none),
-          selectedIcon: const Icon(Icons.notifications),
-          label: 'Notificações',
-        ),
-      ],
+      onSelected: (value) => setState(() => index = value),
     ),
   );
+}
+
+class _PassengerBottomNav extends StatelessWidget {
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+  const _PassengerBottomNav({
+    required this.selectedIndex,
+    required this.onSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    top: false,
+    child: Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(top: BorderSide(color: Color(0xFFE3EAE6))),
+      ),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
+      child: Row(
+        children: [
+          _item(0, 'Início', Icons.home_outlined, Icons.home),
+          _item(
+            1,
+            'Viagens',
+            Icons.directions_car_outlined,
+            Icons.directions_car,
+          ),
+          _item(
+            2,
+            'Carteira',
+            Icons.account_balance_wallet_outlined,
+            Icons.account_balance_wallet,
+          ),
+          _item(
+            3,
+            'Notificações',
+            Icons.notifications_none,
+            Icons.notifications,
+            unread: true,
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _item(
+    int index,
+    String label,
+    IconData icon,
+    IconData selectedIcon, {
+    bool unread = false,
+  }) {
+    final active = selectedIndex == index;
+    return Expanded(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => onSelected(index),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 56,
+              height: 32,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: active ? const Color(0xFFE7F8EC) : Colors.transparent,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Icon(
+                    active ? selectedIcon : icon,
+                    size: 19,
+                    color: active ? darkGreen : Colors.black54,
+                  ),
+                  if (unread)
+                    Positioned(
+                      right: -2,
+                      top: -2,
+                      child: Container(
+                        width: 8,
+                        height: 8,
+                        decoration: const BoxDecoration(
+                          color: Colors.redAccent,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 10.5,
+                height: 1,
+                fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                color: active ? darkGreen : Colors.black54,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class PassengerHome extends StatefulWidget {
