@@ -735,17 +735,21 @@ class _RegistrationScreenBase44State extends State<RegistrationScreenBase44> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFFF4F7F5),
+    backgroundColor: const Color(0xFFF3F7F5),
     appBar: AppBar(
       backgroundColor: const Color(0xFFF4F7F5),
       foregroundColor: darkGreen,
       elevation: 0,
-      title: const Text('Criar sua conta'),
+      titleSpacing: 0,
+      title: const Text(
+        'Criar sua conta',
+        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+      ),
     ),
     body: SafeArea(
       top: false,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(18, 8, 18, 16),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
